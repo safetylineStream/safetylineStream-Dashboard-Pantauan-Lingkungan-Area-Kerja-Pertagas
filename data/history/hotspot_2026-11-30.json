@@ -1,0 +1,35 @@
+[
+{
+"lat": -3.28123,
+"lon": 104.38406,
+"conf": "medium",
+"sumber": "NASA-MODIS",
+"waktu_utc": "2026-11-29T08:52:00.000000Z",
+"waktu": "Minggu, 29 November 2026 15:52:00",
+"prov": "Sumatera Selatan",
+"kab": "Muara Enim",
+"kec": "Gelumbang",
+"desa": "Midar",
+"jarak_km": 2.33,
+"area": "OSSA",
+"aset": "[SBS] LEMBAK - SIMPANG Y",
+"jenis_aset": "pipa",
+"fasilitas": "Meter Arwana Keramik",
+"jarak_fasilitas_km": 29.0,
+"status": "waspada",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.968,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.968,
+"30": 0.032,
+"40": 0.001
+}
+}
+}
+]
