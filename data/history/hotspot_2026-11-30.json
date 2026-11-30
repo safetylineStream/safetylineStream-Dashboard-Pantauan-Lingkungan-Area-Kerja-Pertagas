@@ -31,5 +31,39 @@
 "40": 0.001
 }
 }
+},
+{
+"lat": 0.09247,
+"lon": 117.46568,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-11-29T17:00:00.000000Z",
+"waktu": "Senin, 30 November 2026 00:00:00",
+"prov": "Kalimantan Timur",
+"kab": "Kota Bontang",
+"kec": "Bontang Selatan",
+"desa": "Kelurahan Satimpo",
+"jarak_km": 4.01,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #17",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 130.2,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 80,
+"label": "Badan air",
+"porsi": 0.438,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"80": 0.438,
+"10": 0.231,
+"95": 0.208,
+"30": 0.108
+}
+}
 }
 ]
