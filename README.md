@@ -275,7 +275,7 @@ Tombol hitam **↓ Unduh …(PDF)** di samping filter kepercayaan hotspot membua
 
 | Tab yang dibuka | Isi PDF |
 |---|---|
-| **Ringkasan semua** | *Laporan Situasi Harian (direksi & manajemen)*: ringkasan hari ini, kartu 8 area operasi, hal yang perlu perhatian manajemen (apa yang terjadi · mengapa penting · yang perlu dilakukan · penanggung jawab · batas waktu), peta situasi 8 area dengan ikon bahaya, sebaran bahaya per area, langkah tindak lanjut, cara membaca status; Lampiran A alasan status tiap area (bahasa awam), Lampiran B status sumber data (±4 halaman). |
+| **Ringkasan semua** | *Laporan Situasi Harian (direksi & manajemen)*: ringkasan hari ini, kartu 8 area operasi, hal yang perlu perhatian (apa yang terjadi · mengapa penting · yang perlu dilakukan · batas waktu), halaman 2 berisi peta situasi 8 area dengan ikon bahaya dan sebaran bahaya per area, lalu langkah tindak lanjut, cara membaca status; Lampiran A alasan status tiap area (bahasa awam), Lampiran B status sumber data (±4 halaman). |
 | **Tab wilayah** (mis. OKA) | *Laporan Area untuk Manager*: ringkasan untuk manager, kondisi setiap jenis bahaya, lokasi yang perlu dicek tim lapangan (titik panas, ruas gerakan tanah & perlintasan sungai berstatus Waspada/Kritis, tautan Google Maps + kolom hasil cek), peta situasi, prakiraan cuaca 3 hari, daftar periksa Manager Area; lampiran daftar titik panas, alasan status, status sumber data (±3–5 halaman). |
 
 Batas waktu: Kritis maks. 6 jam, Waspada 24 jam, Pantau pemantauan rutin. Kode ada di `laporan.js`; pustaka jsPDF/AutoTable (`vendor/`), font Carlito (`fonts/`, lisensi SIL OFL) dan peta dasar daratan Natural Earth (`data/peta_dasar/`, domain publik) disimpan di repositori sendiri dan baru dimuat saat tombol diklik.
