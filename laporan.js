@@ -1035,7 +1035,9 @@
   Laporan.prototype.kotakPenuh = function (t) { this.kotak(t, 0); };
   Laporan.prototype.tabelV2 = function (head, rows, colW, o = {}) { this.tabel(head, rows, colW, { indent: 0, ...o }); };
   Laporan.prototype.penutup = function (teks) {
-    this.perlu(14); this.y += 2;
+    const h = this.teks(teks, 0, CW, { size: 8.6, ukurSaja: true }) + 6;
+    if (this.y + h > BOT) { this.penutupTunda = teks; return; } // tidak membuka halaman hanya untuk penutup; dipindah ke catatan lampiran
+    this.y += 2;
     this.d.setDrawColor(...C.line); this.d.setLineWidth(0.2); this.d.line(M, this.y, PW - M, this.y); this.y += 2.5;
     this.para(teks, { indent: 0, size: 8.6, col: C.grey });
   };
@@ -1222,15 +1224,17 @@
   };
 
   function lampiranSumber(L, X, judul) {
-    L.subjudul(judul);
+    // catatan ditaruh sebelum tabel agar tidak tertinggal sendirian di halaman baru; penutup yang tadi tidak muat ikut di sini
+    L.perlu(62); L.subjudul(judul);
+    L.kotakPenuh('Catatan: laporan ini disusun otomatis dari dashboard PERTAGAS WASPADA saat tombol unduh ditekan. Titik panas adalah deteksi satelit (indikasi), bukan konfirmasi kebakaran; '
+      + 'prakiraan cuaca, kualitas udara, longsor, banjir dan petir berasal dari model prakiraan. Langkah yang diusulkan perlu disesuaikan dengan penilaian di lapangan. '
+      + 'Laporan ini tidak menggantikan peringatan resmi BMKG, PVMBG, BNPB/BPBD dan Kemenhut.' + (L.penutupTunda ? ' ' + L.penutupTunda : ''));
+    L.penutupTunda = null;
     const LBL = { fresh: 'Refresh', delayed: 'On Progress', stale: 'On Progress', none: 'Tidak tersedia' };
     const W = { fresh: C.normal, delayed: C.waspada, stale: C.waspada, none: C.grey };
     L.tabelV2(['Data', 'Sumber', 'Waktu / cakupan data', 'Status'],
       X.sumber.map(r => [{ content: bersih(r.nama), bold: true }, bersih(r.src), bersih(String(r.data || '').replace(/<[^>]+>/g, '')), { content: LBL[r.st] || r.st, bold: true }]),
-      [40, 54, 0, 22], { size: 7.8, warna: (r, c) => (c === 3 ? W[X.sumber[r].st] : null) });
-    L.kotakPenuh('Catatan: laporan ini disusun otomatis dari dashboard PERTAGAS WASPADA saat tombol unduh ditekan. Titik panas adalah deteksi satelit (indikasi), bukan konfirmasi kebakaran; '
-      + 'prakiraan cuaca, kualitas udara, longsor, banjir dan petir berasal dari model prakiraan. Langkah yang diusulkan perlu disesuaikan dengan penilaian di lapangan. '
-      + 'Laporan ini tidak menggantikan peringatan resmi BMKG, PVMBG, BNPB/BPBD dan Kemenhut.');
+      [40, 54, 0, 22], { size: 7.4, warna: (r, c) => (c === 3 ? W[X.sumber[r].st] : null) });
   }
   const PENUTUP = 'Laporan ini disiapkan oleh Fungsi HSSE PT Pertamina Gas sebagai bahan pemantauan harian. Hasil pengecekan lapangan, koreksi data atau pertanyaan dapat disampaikan langsung ke Fungsi HSSE agar laporan berikutnya semakin akurat.';
 
