@@ -16,6 +16,8 @@
   const LIB = { jspdf: 'vendor/jspdf.umd.min.js', autotable: 'vendor/jspdf.plugin.autotable.min.js' };
   const FONT = { normal: 'fonts/Carlito-Regular.ttf', bold: 'fonts/Carlito-Bold.ttf' };
   const LOGO = 'img/logo-pertamina-gas.png';
+  const PETA_DASAR = { detail: 'data/peta_dasar/daratan_detail.json', ringan: 'data/peta_dasar/daratan_ringan.json' };
+  let DARAT = null; // { detail: [{b,c}], ringan: [...] } — garis pantai Natural Earth (domain publik)
 
   // ---------------------------------------------------------------- warna & tata letak (mm, A4 tegak)
   const C = {
@@ -23,6 +25,7 @@
     ink: [29, 35, 48], grey: [95, 102, 114], line: [217, 221, 227], panel: [244, 245, 247], rowhi: [253, 236, 236],
     kritis: [198, 40, 40], waspada: [232, 116, 59], pantau: [240, 180, 41], normal: [46, 125, 50], luar: [154, 161, 171],
     pipa: [11, 78, 162], ungu: [123, 31, 162],
+    laut: [234, 242, 249], darat: [250, 249, 245], pantai: [190, 202, 214], kisi: [214, 224, 234],
   };
   const ST = {
     kritis: { label: 'KRITIS', bg: C.kritis, fg: [255, 255, 255] },
@@ -70,6 +73,11 @@
     if (!ASET) {
       const [n, b, l] = await Promise.all([b64(FONT.normal), b64(FONT.bold), b64(LOGO).catch(() => null)]);
       ASET = { n, b, logo: l };
+    }
+    if (!DARAT) {
+      const ambil = u => fetch(u, { cache: 'force-cache' }).then(r => (r.ok ? r.json() : null)).then(j => (j && j.ring) || []).catch(() => []);
+      const [dt, rg] = await Promise.all([ambil(PETA_DASAR.detail), ambil(PETA_DASAR.ringan)]);
+      DARAT = { detail: dt, ringan: rg };
     }
   }
 
@@ -300,11 +308,15 @@
           const r = a.cell.raw;
           if (r && typeof r === 'object' && r.badge) { a.cell.text = ['']; a.cell.styles.minCellHeight = 6.6; }
           if (r && typeof r === 'object' && r.bold) a.cell.styles.fontStyle = 'bold';
+          if (r && typeof r === 'object' && r.link) a.cell.styles.textColor = C.blue;
+          if (a.section === 'body' && r && typeof r === 'object' && r.ikon) a.cell.styles.cellPadding = { top: 1.6, bottom: 1.6, left: 8.4, right: 1.4 };
           if (a.section === 'body' && o.sorot && o.sorot(a.row.index)) a.cell.styles.fillColor = C.rowhi;
           if (a.section === 'body' && o.warna) { const w = o.warna(a.row.index, a.column.index); if (w) a.cell.styles.textColor = w; }
         },
         didDrawCell(a) {
           const r = a.cell.raw;
+          if (a.section === 'body' && r && typeof r === 'object' && r.ikon) self.ikon(r.ikon, a.cell.x + 3.8, a.cell.y + 3.9, 2.6, r.st);
+          if (a.section === 'body' && r && typeof r === 'object' && r.link) d.link(a.cell.x, a.cell.y, a.cell.width, a.cell.height, { url: r.link });
           if (a.section === 'body' && r && typeof r === 'object' && r.badge) self.lencana(r.badge, a.cell.x + 1.2, a.cell.y + 1.2, Math.min(21, a.cell.width - 2.4), 4.6);
           d.setDrawColor(...(a.section === 'head' ? C.ink : C.line)); d.setLineWidth(a.section === 'head' ? 0.35 : 0.15);
           d.line(a.cell.x, a.cell.y + a.cell.height, a.cell.x + a.cell.width, a.cell.y + a.cell.height);
@@ -313,14 +325,14 @@
       this.y = d.lastAutoTable.finalY + (o.after ?? 2.5);
     }
     catatan(t) { this.para(t, { size: 8.2, col: C.grey, after: 1.6 }); }
-    kotak(t) {
-      const x = M + IND, w = CW - IND, h = this.teks(t, x + 3.5, w - 7, { size: 8.2, ukurSaja: true }) + 6;
+    kotak(t, ind = IND) {
+      const x = M + ind, w = CW - ind, h = this.teks(t, x + 3.5, w - 7, { size: 8.2, ukurSaja: true }) + 6;
       this.perlu(h); this.d.setFillColor(...C.panel); this.d.rect(x, this.y, w, h, 'F');
       const y0 = this.y; this.y += 3; this.teks(t, x + 3.5, w - 7, { size: 8.2, col: C.grey }); this.y = y0 + h + 2;
     }
     // grafik batang bertumpuk hotspot ≤5 km per hari
-    grafik(hari, seri, judul) {
-      const d = this.d, x0 = M + IND, w = CW - IND, h = 52; this.perlu(h + 8);
+    grafik(hari, seri, judul, hTinggi) {
+      const d = this.d, x0 = M + IND, w = CW - IND, h = hTinggi || 52; this.perlu(h + 8);
       this.f('bold', 8.8, C.ink); d.text(judul, x0, this.y + 3); this.y += 5;
       const leg = [['≤ 1 km', C.kritis], ['1–3 km', C.waspada], ['3–5 km', C.pantau]];
       let lx = x0; leg.forEach(([t, c]) => { d.setFillColor(...c); d.rect(lx, this.y + 0.4, 2.6, 2.6, 'F'); this.f('normal', 7.8, C.grey); d.text(t, lx + 3.6, this.y + 2.6); lx += 6 + d.getTextWidth(t) + 4; });
@@ -351,15 +363,15 @@
       const zoom = fokus && urut[X.hsSt(fokus)] >= 1;
       const ukuran = (b, wMax, hMax) => { const kx = Math.cos(((b[1] + b[3]) / 2) * Math.PI / 180), s = Math.min(wMax / ((b[2] - b[0]) * kx), hMax / (b[3] - b[1])); return [(b[2] - b[0]) * kx * s, (b[3] - b[1]) * s]; };
       if (!zoom) {
-        const [mw, mh] = ukuran(bb, w, 120); this.perlu(mh + 16);
-        this.panel(X, k, R, feats, bb, x0 + (w - mw) / 2, this.y, w, 120, 'Seluruh jalur ' + k);
+        const HM = this.petaMaks || 120, [mw, mh] = ukuran(bb, w, HM); this.perlu(mh + 16);
+        this.panel(X, k, R, feats, bb, x0 + (w - mw) / 2, this.y, w, HM, 'Seluruh jalur ' + k);
         this.y += mh + 6;
       } else {
         const r = 0.065, zb = [+fokus.lon - r / Math.cos(fokus.lat * Math.PI / 180), +fokus.lat - r, +fokus.lon + r / Math.cos(fokus.lat * Math.PI / 180), +fokus.lat + r];
-        const wa = (w - 4) * 0.5, [m1w, m1h] = ukuran(bb, wa, 112), [m2w, m2h] = ukuran(zb, wa, 112), h = Math.max(m1h, m2h);
+        const HZ = this.petaMaks || 112, wa = (w - 4) * 0.5, [m1w, m1h] = ukuran(bb, wa, HZ), [m2w, m2h] = ukuran(zb, wa, HZ), h = Math.max(m1h, m2h);
         this.perlu(h + 16);
-        this.panel(X, k, R, feats, bb, x0 + (wa - m1w) / 2, this.y, wa, 112, 'Seluruh jalur ' + k, zb);
-        this.panel(X, k, R, feats, zb, x0 + wa + 4 + (wa - m2w) / 2, this.y, wa, 112, `Perbesaran: ${lokasiHs(fokus).split(',').slice(0, 2).join(',')}`, null, true);
+        this.panel(X, k, R, feats, bb, x0 + (wa - m1w) / 2, this.y, wa, HZ, 'Seluruh jalur ' + k, zb);
+        this.panel(X, k, R, feats, zb, x0 + wa + 4 + (wa - m2w) / 2, this.y, wa, HZ, `Perbesaran: ${lokasiHs(fokus).split(',').slice(0, 2).join(',')}`, null, true);
         this.y += h + 6;
       }
       // legenda
@@ -374,17 +386,23 @@
       });
       this.y += 6;
     }
-    panel(X, k, R, feats, bb, ox, oy, wMax, hMax, judul, kotakZoom, besar) {
+    panel(X, k, R, feats, bb, ox, oy, wMax, hMax, judul, kotakZoom, besar, opsi = {}) {
+      const mini = !!opsi.mini;
       const d = this.d, [a0, b0, a1, b1] = bb, kx = Math.cos(((b0 + b1) / 2) * Math.PI / 180);
       const s = Math.min(wMax / ((a1 - a0) * kx), hMax / (b1 - b0)), mw = (a1 - a0) * kx * s, mh = (b1 - b0) * s;
       const P = (lo, la) => [ox + (lo - a0) * kx * s, oy + (b1 - la) * s];
       const dalam = (lo, la) => lo >= a0 && lo <= a1 && la >= b0 && la <= b1;
-      d.setFillColor(255, 255, 255); d.setDrawColor(...C.line); d.setLineWidth(0.25); d.rect(ox, oy, mw, mh, 'FD');
+      // garis pantai skala 1:10 juta hanya akurat ±1 km: tidak digambar pada perbesaran < ±40 km agar pipa tidak tampak "di laut"
+      const pantai = (a1 - a0) >= 0.4 || opsi.mini;
+      d.setFillColor(...(pantai ? C.laut : [255, 255, 255])); d.setDrawColor(...C.line); d.setLineWidth(0.25); d.rect(ox, oy, mw, mh, 'FD');
+      if (pantai) this.daratan(DARAT && DARAT.detail, bb, P, ox, oy, mw, mh);
       // kisi derajat (label di tepi atas & kiri)
-      d.setDrawColor(236, 238, 241); d.setLineWidth(0.15); this.f('normal', 6.2, C.grey);
+      d.setDrawColor(...C.kisi); d.setLineWidth(0.12); this.f('normal', 6.2, C.grey);
       const step = niceStep(Math.max(a1 - a0, b1 - b0) / 3), dg = step < 0.01 ? 3 : step < 0.1 ? 2 : 1;
-      for (let lo = Math.ceil(a0 / step) * step; lo < a1; lo += step) { const [px] = P(lo, b0); d.line(px, oy, px, oy + mh); d.text(`${nf(lo, dg)}° BT`, px + 0.6, oy + 2.6); }
-      for (let la = Math.ceil(b0 / step) * step; la < b1; la += step) { const [, py] = P(a0, la); d.line(ox, py, ox + mw, py); d.text(`${nf(Math.abs(la), dg)}° ${la < 0 ? 'LS' : 'LU'}`, ox + 0.8, py - 0.6); }
+      if (!mini) {
+        for (let lo = Math.ceil(a0 / step) * step; lo < a1; lo += step) { const [px] = P(lo, b0); d.line(px, oy, px, oy + mh); d.text(`${nf(lo, dg)}° BT`, px + 0.6, oy + 2.6); }
+        for (let la = Math.ceil(b0 / step) * step; la < b1; la += step) { const [, py] = P(a0, la); d.line(ox, py, ox + mw, py); d.text(`${nf(Math.abs(la), dg)}° ${la < 0 ? 'LS' : 'LU'}`, ox + 0.8, py - 0.6); }
+      }
       const garis = c => { let prev = null, pIn = false; for (const p of c) { const q = P(p[0], p[1]), qi = dalam(p[0], p[1]); if (prev && (Math.abs(q[0] - prev[0]) + Math.abs(q[1] - prev[1]) < 0.2)) continue; if (prev && (qi || pIn)) { const cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v)); d.line(cl(prev[0], ox, ox + mw), cl(prev[1], oy, oy + mh), cl(q[0], ox, ox + mw), cl(q[1], oy, oy + mh)); } prev = q; pIn = qi; } };
       d.setDrawColor(...C.ungu); d.setLineWidth(besar ? 2.2 : 1.6);
       ((R.pk && R.pk.segmen) || []).filter(sg => (sg.level === 'tinggi' || sg.level === 'bandang') && Array.isArray(sg.garis)).forEach(sg => garis(sg.garis));
@@ -405,7 +423,7 @@
       else { R.h.filter(h => ['kritis', 'waspada'].includes(X.hsSt(h)) && h.fasilitas).forEach(h => nama.add(h.fasilitas)); ((R.pk && R.pk.fasilitas) || []).filter(f => f.level === 'tinggi' || f.level === 'bandang').forEach(f => nama.add(f.aset)); }
       const dipakai = []; let nL = 0;
       for (const nm of nama) {
-        if (nL >= (besar ? 8 : 5)) break;
+        if (mini || nL >= (besar ? 8 : 5)) break;
         const f = fasDalam.find(x => x.properties.name === nm); if (!f) continue;
         const [px, py] = P(...f.geometry.coordinates); if (dipakai.some(([qx, qy]) => Math.abs(qx - px) < 20 && Math.abs(qy - py) < 3.5)) continue;
         dipakai.push([px, py]); nL++; this.f('bold', 6.4, C.ink); const kanan = px + 28 > ox + mw;
@@ -413,12 +431,13 @@
       }
       if (kotakZoom) { const [zx0, zy0] = P(kotakZoom[0], kotakZoom[3]), [zx1, zy1] = P(kotakZoom[2], kotakZoom[1]); d.setDrawColor(...C.ink); d.setLineWidth(0.35); d.setLineDashPattern([1, 0.8], 0); d.rect(zx0, zy0, Math.max(zx1 - zx0, 1.5), Math.max(zy1 - zy0, 1.5), 'S'); d.setLineDashPattern([], 0); }
       // skala, utara, judul panel
-      const kmPerMm = 111.32 / s, target = niceStep(kmPerMm * Math.min(22, mw * 0.35)), bar = target / kmPerMm;
+      const kmPerMm = 111.32 / s, target = niceStep(kmPerMm * Math.min(mini ? 14 : 22, mw * 0.35)), bar = target / kmPerMm;
       d.setFillColor(255, 255, 255); d.rect(ox + mw - bar - 6.5, oy + mh - 6.6, bar + 5.5, 5.2, 'F');
       d.setDrawColor(...C.ink); d.setLineWidth(0.4); d.line(ox + mw - bar - 4, oy + mh - 2.6, ox + mw - 4, oy + mh - 2.6);
       this.f('normal', 6.4, C.ink); d.text(`${nf(target, target < 1 ? 1 : 0)} km`, ox + mw - 4 - bar / 2, oy + mh - 3.6, { align: 'center' });
       d.setFillColor(...C.ink); d.triangle(ox + mw - 4.5, oy + 4.2, ox + mw - 6, oy + 7.8, ox + mw - 3, oy + 7.8, 'F'); this.f('bold', 6.2, C.ink); d.text('U', ox + mw - 4.5, oy + 10.2, { align: 'center' });
-      this.f('bold', 7.6, C.ink); d.text(d.splitTextToSize(judul, mw)[0], ox, oy + mh + 3.4);
+      if (judul) { this.f('bold', 7.6, C.ink); d.text(d.splitTextToSize(judul, mw)[0], ox, oy + mh + 3.4); }
+      return [mw, mh];
     }
     selesai(namaBerkas, waktuBuat) {
       const d = this.d, n = d.getNumberOfPages();
@@ -763,6 +782,666 @@
     L.selesai(`Rangkuman_PERTAGAS_WASPADA_${stamp(now)}.pdf`, `${tglPendek(now)} ${jamWIB(now)}`);
   }
 
+  // ================================================================ TEMPLATE v2 — bahasa manajemen (ditulis seperti briefing HSSE)
+  // Prinsip: ringkasan di depan, kalimat utuh yang mudah dibaca, setiap isu langsung disertai langkah,
+  // penanggung jawab dan batas waktu; istilah teknis/model dipindah ke lampiran.
+  const KAT = [
+    { id: 'kebakaran', lbl: 'Kebakaran lahan', pendek: 'Kebakaran\nlahan', sebab: 'titik panas di dekat jalur pipa', jenis: ['hotspot'] },
+    { id: 'gempa', lbl: 'Gempa & tsunami', pendek: 'Gempa &\ntsunami', sebab: 'gempa di sekitar aset', jenis: ['gempa', 'gdacs_vo'] },
+    { id: 'tanah', lbl: 'Longsor & gerakan tanah', pendek: 'Longsor &\ngerakan tanah', sebab: 'potensi gerakan tanah di sekitar jalur pipa dan fasilitas', jenis: ['gerakan_tanah'] },
+    { id: 'banjir', lbl: 'Banjir', pendek: 'Banjir', sebab: 'potensi luapan sungai', jenis: ['banjir'] },
+    { id: 'cuaca', lbl: 'Cuaca ekstrem & petir', pendek: 'Cuaca ekstrem\n& petir', sebab: 'cuaca ekstrem dan petir', jenis: ['cuaca_ekstrem', 'petir', 'gdacs', 'cuaca_hujan'] },
+    { id: 'udara', lbl: 'Kualitas udara', pendek: 'Kualitas\nudara', sebab: 'udara yang tidak sehat', jenis: ['cuaca_udara'] },
+  ];
+  const URUT = { normal: 0, pantau: 1, waspada: 2, kritis: 3 };
+  const ARTI = {
+    kritis: { arti: 'Ada ancaman nyata terhadap aset atau pekerja.', aksi: 'Perlu tindakan segera dan laporan hari ini.', target: 'Hari ini (maks. 6 jam)' },
+    waspada: { arti: 'Ada potensi ancaman di dekat aset.', aksi: 'Perlu dicek di lapangan dan disiapkan langkah antisipasi.', target: 'Dalam 24 jam' },
+    pantau: { arti: 'Ada hal yang perlu diperhatikan, tetapi belum mengancam.', aksi: 'Cukup dipantau melalui dashboard dan patroli rutin.', target: 'Pemantauan rutin' },
+    normal: { arti: 'Tidak ada ancaman berarti.', aksi: 'Operasi berjalan seperti biasa.', target: '–' },
+  };
+  const jenisV2 = t => (t.jenis === 'cuaca' ? (/udara|AQI/i.test(t.teks) ? 'cuaca_udara' : 'cuaca_hujan') : t.jenis === 'gdacs' && t.gdJenis === 'VO' ? 'gdacs_vo' : t.jenis);
+  const TK_V2 = { sangat_tinggi: 'sangat tinggi', tinggi: 'tinggi', sedang: 'sedang', rendah: 'rendah', zona: 'zona' };
+  const katDari = t => KAT.find(k => k.jenis.includes(jenisV2(t)));
+  const stMax = arr => arr.reduce((a, b) => (URUT[b] > URUT[a] ? b : a), 'normal');
+  const mapsUrl = (la, lo) => `https://www.google.com/maps?q=${(+la).toFixed(5)},${(+lo).toFixed(5)}`;
+  const kecil = s => s ? s[0].toLowerCase() + s.slice(1) : s;
+  const daftarKata = a => a.length <= 1 ? (a[0] || '') : `${a.slice(0, -1).join(', ')} dan ${a[a.length - 1]}`;
+  const angka = s => String(s).replace(/(\d)\.(\d)/g, '$1,$2');
+
+  // ---- cerita: kalimat utuh untuk satu temuan / klaster; ringkas: frasa pendek untuk kartu
+  function urai(t) {
+    const j = jenisV2(t), s = bersih(t.teks), o = { j };
+    if (j === 'hotspot' && t.ref) {
+      const h = t.ref; o.n = t.n || 1; o.jr = nf(t.jMin ?? h.jarak_km, 1); o.aset = bersih(h.aset);
+      o.tempat = h.kec ? `${bersih(h.kec)}, ${bersih(h.kab)}` : lokasiHs(h); o.ulang = h.persisten ? h.berulang_hari : 0;
+      o.lahan = h.tutupan ? bersih(String(h.tutupan.label || '').split(' (')[0]).toLowerCase() : ''; o.bangun = !!(h.risiko && h.risiko.nonVegetasi);
+    } else if (j === 'gerakan_tanah' && t.tingkat) { // model terpadu (WASPADA 2.0)
+      let m; o.tingkat = TK_V2[t.tingkat] || t.tingkat; o.besok = t.produk === 'besok'; o.terpadu = true;
+      if (t.tingkat === 'zona') { m = s.match(/^(?:(.+?) dan )?([\d.,]+) km pipa di zona prakiraan (banjir bandang|tinggi) PVMBG/); if (m) { o.fas = m[1]; o.km = m[2]; o.bandang = m[3] === 'banjir bandang'; o.zona = true; } }
+      else if ((m = s.match(/^([\d.,]+) km pipa gerakan tanah .+? — (.+?):/))) { o.km = m[1]; o.ruas = m[2]; }
+      else if ((m = s.match(/^(.+?) — gerakan tanah [^·(]+(?:· ([\d.,]+) km pipa)?/))) { o.fas = m[1].trim(); o.km = m[2]; o.diFas = true; }
+    } else if (j === 'gerakan_tanah') {
+      const m = s.match(/^(?:(.+?) dan )?([\d.,]+) km pipa di zona prakiraan (gerakan tanah (tinggi|menengah)|banjir bandang) PVMBG(?: · model longsor LHASA (\w+))?/);
+      if (m) { o.fas = m[1]; o.km = m[2]; o.bandang = m[3] === 'banjir bandang'; o.tingkat = m[4]; o.lhasa = m[5]; }
+    } else if (j === 'banjir') { const m = s.match(/(\d+) sel sungai, ([\d.,]+) km pipa/); if (m) { o.n = m[1]; o.km = m[2]; } }
+    else if (j === 'petir') {
+      let m = s.match(/petir (\w+) hari ini \(model\) di (.+?)(?: · jam rawan (.+))?$/); if (m) { o.lvl = m[1]; o.stasiun = m[2]; o.jam = m[3]; }
+      else if ((m = s.match(/petir (\w+) hari ini.*?: ([\d.,]+) km pipa(?: & (\d+) fasilitas)?/))) { o.lvl = m[1]; o.km = m[2]; o.fas = m[3]; }
+    }
+    else if (j === 'cuaca_ekstrem') { const m = s.match(/Peringatan dini BMKG: (.+?) — ([\d.,]+) km pipa(?: & (\d+) fasilitas)?.*?(?:\(s\.d\. (.+?)\))?$/); if (m) { o.ev = m[1]; o.km = m[2]; o.fas = m[3]; o.s_d = m[4]; } }
+    else if (j === 'cuaca_udara') { const m = s.match(/\(US AQI (\d+)\) di (.+)$/); if (m) { o.aqi = +m[1]; o.lok = m[2]; } }
+    else if (j === 'cuaca_hujan') { const m = s.match(/([\d.,]+) mm.* di (.+)$/) || s.match(/Angin ([\d.,]+) km\/jam di (.+)$/); if (m) { o.mm = m[1]; o.lok = m[2]; o.angin = /^Angin/.test(s); } }
+    else if (j === 'gempa') { const m = s.match(/M ([\d.,]+) berjarak ([\d.,]+) km/); if (m) { o.m = m[1]; o.km = m[2]; o.tsu = /tsunami/.test(s); } }
+    o.teks = s; return o;
+  }
+  function cerita(t) {
+    const o = urai(t);
+    switch (o.j) {
+      case 'hotspot': return `Satelit mendeteksi ${o.n > 1 ? `${o.n} titik panas` : 'satu titik panas'} sekitar ${o.jr} km dari ${o.aset} di ${o.tempat}.`
+        + (o.bangun ? ' Lokasinya berada di kawasan terbangun, sehingga kemungkinan berasal dari sumber panas tetap (industri/permukiman), bukan kebakaran lahan.'
+          : o.lahan ? ` Lahan di sekitarnya berupa ${o.lahan}, sehingga api dapat merambat bila tidak segera ditangani.` : '')
+        + (o.ulang ? ` Titik ini sudah muncul ${o.ulang} hari dalam sepekan terakhir.` : '');
+      case 'gerakan_tanah': if (o.terpadu && !o.zona && (o.km || o.fas)) {
+          const kapan = o.besok ? 'besok' : 'hari ini', dasar = ' Penilaian ini menggabungkan peta rawan Badan Geologi (PVMBG), kemiringan lereng, tutupan lahan dan curah hujan beberapa hari terakhir.';
+          return (o.diFas ? `Lokasi ${o.fas}${o.km ? ` dan sekitar ${o.km} km pipa di sekitarnya` : ''} berpotensi mengalami gerakan tanah tingkat ${o.tingkat} ${kapan}.`
+            : `Sekitar ${o.km} km pipa, terutama di ruas ${o.ruas}, berpotensi mengalami gerakan tanah tingkat ${o.tingkat} ${kapan}.`) + dasar;
+        }
+        if (!o.km) break;
+        if (o.zona) return o.bandang ? `Sekitar ${o.km} km pipa${o.fas ? ` dan lokasi ${o.fas}` : ''} berada di alur yang menurut Badan Geologi (PVMBG) rawan banjir bandang bulan ini, tetapi hujan beberapa hari terakhir belum cukup untuk memicunya.`
+          : `Sekitar ${o.km} km pipa${o.fas ? ` dan lokasi ${o.fas}` : ''} berada di zona yang menurut Badan Geologi (PVMBG) rawan gerakan tanah tinggi bulan ini, tetapi hujan beberapa hari terakhir belum cukup untuk memicu longsor.`;
+        return o.bandang ? `Sekitar ${o.km} km pipa berada di alur yang menurut Badan Geologi (PVMBG) rawan banjir bandang bulan ini.`
+          : `Sekitar ${o.km} km pipa${o.fas ? ` dan lokasi ${o.fas}` : ''} berada di zona yang menurut Badan Geologi (PVMBG) rawan gerakan tanah ${o.tingkat} bulan ini.`
+            + (o.lhasa ? ' Hujan beberapa hari terakhir juga menaikkan potensi longsor di ruas tersebut.' : '');
+      case 'banjir': if (!o.n) break; return `Aliran sungai diperkirakan naik cukup tinggi di ${o.n} titik perlintasan sungai, dengan panjang pipa terkait sekitar ${o.km} km.`;
+      case 'petir': if (o.stasiun) return `Potensi petir hari ini tergolong ${o.lvl} di stasiun ${o.stasiun}${o.jam ? `, terutama pada pukul ${o.jam}` : ''}.`;
+        if (!o.km) break; return `Potensi petir hari ini tergolong ${o.lvl} di sepanjang ±${o.km} km pipa${o.fas ? ` dan ${o.fas} fasilitas` : ''}.`;
+      case 'cuaca_ekstrem': if (!o.ev) break; return `BMKG mengeluarkan peringatan dini ${kecil(o.ev)} untuk wilayah yang mencakup ±${o.km} km pipa${o.fas ? ` dan ${o.fas} fasilitas` : ''}${o.s_d ? `, berlaku sampai pukul ${o.s_d}` : ''}.`;
+      case 'cuaca_udara': if (!o.aqi) break; return `Kualitas udara di ${o.lok} sedang ${o.aqi > 150 ? 'tidak sehat' : 'kurang sehat'} (indeks AQI ${o.aqi}).`;
+      case 'cuaca_hujan': if (!o.lok) break; return o.angin ? `Angin kencang hingga ${o.mm} km/jam diprakirakan di sekitar ${o.lok}.` : `Hujan sekitar ${o.mm} mm diprakirakan hari ini di sekitar ${o.lok}.`;
+      case 'gempa': if (!o.m) break; return `${o.tsu ? 'Gempa berpotensi tsunami' : 'Gempa'} berkekuatan M ${o.m} terjadi sekitar ${o.km} km dari aset. Sejauh ini belum ada laporan kerusakan.`;
+    }
+    return angka(o.teks) + '.';
+  }
+  function ringkas(t) {
+    const o = urai(t);
+    switch (o.j) {
+      case 'hotspot': return `${o.n > 1 ? `${o.n} titik panas` : '1 titik panas'} ±${o.jr} km dari ${o.aset.replace(/^Jalur Pipa /, 'Jalur ')}${o.bangun ? ' (kawasan terbangun)' : ''}`;
+      case 'gerakan_tanah': if (o.terpadu && !o.zona && (o.km || o.fas)) return o.diFas ? `${o.fas} berpotensi gerakan tanah ${o.tingkat}${o.besok ? ' besok' : ''}` : `${o.km} km pipa berpotensi gerakan tanah ${o.tingkat}${o.besok ? ' besok' : ''}`;
+        if (o.zona && o.km) return o.bandang ? `${o.km} km pipa di alur rawan banjir bandang (belum terpicu hujan)` : `${o.km} km pipa di zona rawan longsor (belum terpicu hujan)`;
+        if (o.km) return o.bandang ? `${o.km} km pipa di alur rawan banjir bandang` : `${o.km} km pipa di zona rawan longsor ${o.tingkat}${o.lhasa ? ', dipicu hujan' : ''}`; break;
+      case 'banjir': if (o.n) return `Sungai berpotensi meluap di ${o.n} titik perlintasan pipa`; break;
+      case 'petir': if (o.stasiun) return `Potensi petir ${o.lvl} di ${o.stasiun}`; if (o.km) return `Potensi petir ${o.lvl} di ±${o.km} km pipa`; break;
+      case 'cuaca_ekstrem': if (o.ev) return `Peringatan dini BMKG: ${kecil(o.ev)}`; break;
+      case 'cuaca_udara': if (o.aqi) return `Udara ${o.aqi > 150 ? 'tidak sehat' : 'kurang sehat'} (AQI ${o.aqi}) di ${o.lok}`; break;
+      case 'cuaca_hujan': if (o.lok) return o.angin ? `Angin kencang ${o.mm} km/jam` : `Hujan ±${o.mm} mm hari ini`; break;
+      case 'gempa': if (o.m) return `Gempa M ${o.m}, ±${o.km} km dari aset`; break;
+    }
+    return angka(o.teks);
+  }
+  const labelTemuan = t => (urai(t).bandang ? 'Banjir bandang' : (katDari(t) || {}).lbl || JL[t.jenis] || t.jenis);
+  const DAMPAK = {
+    hotspot: 'Bila benar ada kebakaran, api dapat merambat ke ROW, merusak fasilitas di atas tanah dan menghambat akses pemeliharaan.',
+    gempa: 'Guncangan dapat merusak pipa, sambungan atau fasilitas di sekitarnya.',
+    gerakan_tanah: 'Tanah yang bergerak dapat menekan atau menggeser pipa, dan longsoran dapat menutup akses ROW.',
+    banjir: 'Arus deras dapat mengikis tanah penutup pipa di perlintasan sungai sehingga pipa terbuka atau menggantung.',
+    petir: 'Pekerja di area stasiun berisiko tersambar, dan peralatan listrik/instrumen dapat terganggu.',
+    gdacs_vo: 'Abu vulkanik dan guncangan dapat mengganggu operasi serta kesehatan pekerja.',
+    cuaca_ekstrem: 'Pekerja lapangan berisiko celaka dan operasi bisa terganggu.',
+    gdacs: 'Operasi dan logistik bisa terganggu.',
+    cuaca_hujan: 'Jalan akses menjadi licin dan tergenang; lereng ROW lebih mudah longsor.',
+    cuaca_udara: 'Pekerja lapangan dapat mengalami gangguan pernapasan.',
+  };
+  function tindakan(t) {
+    const j = jenisV2(t), s = t.status, o = urai(t);
+    if (j === 'hotspot') return o.bangun ? 'Mohon pastikan sumber panasnya (industri/permukiman) dan catat sebagai sumber panas tetap bila memang bukan kebakaran.'
+      : s === 'kritis' ? 'Mohon segera kirim tim ke lokasi untuk memastikan ada tidaknya api; bila ada, koordinasikan pemadaman dengan Manggala Agni/BPBD setempat.'
+        : s === 'waspada' ? 'Mohon tim patroli ROW mengecek lokasi dan melaporkan apakah ada api.' : 'Cukup dipantau; cek sekilas saat patroli rutin.';
+    if (j === 'gempa') return 'Mohon lakukan pengecekan visual ROW dan fasilitas terdekat, serta pastikan tekanan dan aliran gas normal.';
+    if (j === 'gerakan_tanah') return o.bandang ? 'Mohon cek alur sungai dan saluran air di sekitar ruas tersebut, pastikan tidak tersumbat.'
+      : s === 'pantau' ? 'Perhatikan tanda retakan atau amblesan tanah saat patroli rutin.' : 'Mohon jadwalkan patroli lereng di ruas rawan, terutama setelah hujan lebat, dan laporkan bila ada retakan atau amblesan.';
+    if (j === 'banjir') return 'Mohon cek kondisi perlintasan sungai dan tanggul ROW, serta siapkan langkah antisipasi bila air naik.';
+    if (j === 'petir') return `Mohon jadwalkan pekerjaan panas dan pekerjaan di ketinggian di luar jam rawan${o.jam ? ` (${o.jam})` : ''}, terapkan aturan 30-30, dan pastikan sistem proteksi petir stasiun berfungsi.`;
+    if (j === 'gdacs_vo') return 'Mohon ikuti informasi PVMBG/BPBD setempat, siapkan masker dan rencana evakuasi pekerja.';
+    if (j === 'gerakan_tanah' && o.zona && !o.bandang) return 'Perhatikan tanda retakan atau amblesan tanah saat patroli rutin, terutama setelah hujan lebat.';
+    if (j === 'petir' || j === 'cuaca_ekstrem' || j === 'gdacs') return 'Mohon tunda pekerjaan di ketinggian dan ruang terbuka saat cuaca buruk, dan pastikan sistem proteksi petir berfungsi.';
+    if (j === 'cuaca_hujan') return 'Mohon waspadai jalan licin dan genangan; tunda pekerjaan galian saat hujan lebat.';
+    if (j === 'cuaca_udara') return 'Mohon pastikan pekerja lapangan memakai masker partikulat dan kurangi pekerjaan berat di luar ruang.';
+    return 'Mohon pantau perkembangannya.';
+  }
+  function isuArea(X, k) {
+    const R = ringkasArea(X, k), semua = kelompok((R.A.temuan || []).filter(t => t.R >= 1).map(t => ({ ...t, area: k })));
+    const perKat = {};
+    for (const t of semua) { const c = katDari(t); if (!c) continue; (perKat[c.id] = perKat[c.id] || []).push(t); }
+    return { R, semua, perKat, stKat: Object.fromEntries(KAT.map(c => [c.id, perKat[c.id] ? stMax(perKat[c.id].map(t => t.status)) : null])) };
+  }
+  function trenArea(X, k) {
+    const per = {}; for (const r of X.HIST) { if (k && r.area !== k) continue; per[r.tanggal] = (per[r.tanggal] || 0) + (+r.kritis || 0) + (+r.waspada || 0) + (+r.pantau || 0); }
+    const t = Object.keys(per).sort(), kini = t[t.length - 1], kmrn = t[t.length - 2];
+    return { kini: per[kini] ?? 0, kemarin: kmrn ? per[kmrn] : null };
+  }
+  function kalimatTren(t, tempat) {
+    const n = t.kini, b = t.kemarin, dasar = n ? `Ada ${n} titik panas dalam radius 5 km dari ${tempat}` : `Tidak ada titik panas dalam radius 5 km dari ${tempat}`;
+    if (b == null) return dasar + '.';
+    if (n === b) return n ? `${dasar}, sama seperti kemarin.` : `${dasar}, sama seperti kemarin.`;
+    return `${dasar}, ${n > b ? 'naik' : 'turun'} dari ${b} titik kemarin.`;
+  }
+  function kalimatData(X) {
+    const belum = X.sumber.filter(r => r.st !== 'fresh').map(r => bersih(r.nama).toLowerCase());
+    return belum.length ? `Catatan: ${belum.length} dari ${X.sumber.length} sumber data masih dalam proses pembaruan, sehingga sebagian angka dapat sedikit berubah (rincian di lampiran).` : 'Seluruh sumber data sudah diperbarui saat laporan ini dibuat.';
+  }
+
+  // ---- komponen gambar
+  Laporan.prototype.kotakRingkas = function (st, label, judul, paragraf) {
+    const d = this.d, s = ST[st] || ST.normal, x = M, w = CW, pad = 5, wt = w - 2 * pad - 3;
+    const isi = paragraf.filter(Boolean), hs = isi.map(t => this.teks(t, 0, wt, { size: 10, lh: 1.38, ukurSaja: true }));
+    const h = 4.5 + 7.5 + hs.reduce((a, b) => a + b + 2, 0) + 2.5;
+    this.perlu(h);
+    d.setFillColor(...s.bg); d.rect(x, this.y, 3, h, 'F');
+    d.setFillColor(...C.panel); d.rect(x + 3, this.y, w - 3, h, 'F');
+    const y0 = this.y; this.y += 4.6;
+    this.f('bold', 8, C.grey); d.text(label, x + pad + 3, this.y + 2.4); const wK = d.getTextWidth(label);
+    this.f('bold', 12.5, s.bg === C.pantau ? [176, 122, 0] : s.bg); d.text(judul, x + pad + 3 + wK + 4, this.y + 2.7);
+    this.y += 7.5;
+    isi.forEach((t, i) => { this.teks(t, x + pad + 3, wt, { size: 10, lh: 1.38 }); this.y += hs[i] + 2; });
+    this.y = y0 + h + 4;
+  };
+  Laporan.prototype.subjudul = function (t, ket) {
+    this.perlu(16); this.y += 2;
+    this.f('bold', 11.5, C.blue); this.d.text(t.toUpperCase(), M, this.y + 4);
+    if (ket) { this.f('normal', 8, C.grey); this.d.text(ket, PW - M, this.y + 4, { align: 'right' }); }
+    this.d.setDrawColor(...C.blue); this.d.setLineWidth(0.4); this.d.line(M, this.y + 5.8, PW - M, this.y + 5.8);
+    this.y += 8.6;
+  };
+  Laporan.prototype.kartuArea = function (items) {
+    const d = this.d, kol = 4, gap = 2.6, w = (CW - gap * (kol - 1)) / kol;
+    const tinggiIsi = it => this.teks(it.sebab, 0, w - 6, { size: 8, ukurSaja: true });
+    for (let r = 0; r < items.length; r += kol) {
+      const baris = items.slice(r, r + kol), h = 17 + Math.max(...baris.map(tinggiIsi)) + (baris.some(x => x.tren) ? 7 : 2);
+      this.perlu(h + gap);
+      baris.forEach((it, i) => {
+        const x = M + i * (w + gap), y = this.y, s = ST[it.status];
+        d.setDrawColor(...C.line); d.setLineWidth(0.25); d.setFillColor(255, 255, 255); d.roundedRect(x, y, w, h, 1.4, 1.4, 'FD');
+        d.setFillColor(...s.bg); d.roundedRect(x, y, w, 7, 1.4, 1.4, 'F'); d.rect(x, y + 4, w, 3, 'F');
+        this.lencanaIkon(it.status, x + 4.2, y + 3.6, s.fg);
+        this.f('bold', 9.5, s.fg); d.text(s.label, x + 7.6, y + 4.9);
+        (it.ikon || []).slice(0, 5).forEach((ic, n) => this.glyph(ic, x + w - 3.6 - n * 4.6, y + 3.6, 1.65, s.fg, s.bg));
+        this.f('bold', 13, C.ink); d.text(it.k, x + 3, y + 13); const wk = d.getTextWidth(it.k);
+        this.f('normal', 7.4, C.grey); d.text(d.splitTextToSize(it.nama, w - 8 - wk)[0] || '', x + 5 + wk, y + 12.8);
+        const y0 = this.y; this.y = y + 15.2; this.teks(it.sebab, x + 3, w - 6, { size: 8 }); this.y = y0;
+        if (it.tren) { this.f('normal', 7, C.grey); d.text(it.tren, x + 3, y + h - 2.4); }
+      });
+      this.y += h + gap;
+    }
+  };
+  Laporan.prototype.matriks = function (baris) {
+    const d = this.d, self = this, wA = 26, w = (CW - wA) / KAT.length;
+    this.perlu(10 + baris.length * 7);
+    d.autoTable({
+      startY: this.y, margin: { left: M, right: M, top: TOPN, bottom: PH - BOT }, tableWidth: CW, theme: 'plain',
+      head: [['Area', ...KAT.map(c => c.pendek)]], body: baris.map(b => [b.k, ...KAT.map(c => ({ dot: b.stKat[c.id] }))]),
+      styles: { font: 'Carlito', fontSize: 8.6, cellPadding: { top: 1.6, bottom: 1.6, left: 1.5, right: 1.5 }, textColor: C.ink, valign: 'middle', halign: 'center', minCellHeight: 6.6 },
+      headStyles: { fontStyle: 'bold', textColor: C.grey, fontSize: 7.8, valign: 'bottom', cellPadding: { top: 9.5, bottom: 1.6, left: 1.5, right: 1.5 } },
+      columnStyles: { 0: { cellWidth: wA, halign: 'left', fontStyle: 'bold' }, ...Object.fromEntries(KAT.map((_, i) => [i + 1, { cellWidth: w }])) },
+      didParseCell(a) { if (a.cell.raw && typeof a.cell.raw === 'object' && 'dot' in a.cell.raw) a.cell.text = ['']; },
+      didDrawCell(a) {
+        const r = a.cell.raw;
+        if (a.section === 'head' && a.column.index > 0) self.ikon(KAT[a.column.index - 1].id, a.cell.x + a.cell.width / 2, a.cell.y + 4.6, 3, 'normal');
+        if (a.section === 'body' && r && typeof r === 'object' && 'dot' in r) {
+          const cx = a.cell.x + a.cell.width / 2, cy = a.cell.y + a.cell.height / 2;
+          if (!r.dot || r.dot === 'normal') { self.f('normal', 8, C.line); d.text('—', cx, cy + 1, { align: 'center' }); }
+          else { const s = ST[r.dot]; d.setFillColor(...s.bg); d.roundedRect(cx - 9, cy - 2.4, 18, 4.8, 2.4, 2.4, 'F'); self.f('bold', 6.8, s.fg); d.text(s.label, cx, cy + 0.85, { align: 'center' }); }
+        }
+        d.setDrawColor(...(a.section === 'head' ? C.ink : C.line)); d.setLineWidth(a.section === 'head' ? 0.35 : 0.15);
+        d.line(a.cell.x, a.cell.y + a.cell.height, a.cell.x + a.cell.width, a.cell.y + a.cell.height);
+      },
+    });
+    this.y = d.lastAutoTable.finalY + 2;
+  };
+  Laporan.prototype.legendaStatus = function () {
+    const w = (CW - 3 * 2) / 4; this.perlu(22);
+    ['kritis', 'waspada', 'pantau', 'normal'].forEach((st, i) => {
+      const x = M + i * (w + 2), a = ARTI[st];
+      this.lencana(st, x, this.y, 22, 5);
+      const y0 = this.y; this.y = y0 + 6.4;
+      this.teks(`${a.arti} **${a.aksi}**`, x, w - 1, { size: 7.8, col: C.ink }); this.y = y0;
+    });
+    this.y += 6.4 + 12;
+  };
+  Laporan.prototype.isuKunci = function (isu) {
+    const d = this.d;
+    isu.forEach((t, i) => {
+      const wT = CW - 10, s = ST[t.status], baris = [
+        `**Apa yang terjadi.** ${t.apa}`,
+        `**Mengapa penting.** ${t.dampak}`,
+        `**Yang perlu dilakukan.** ${t.aksi}`,
+      ];
+      const hs = baris.map(b => this.teks(b, 0, wT, { size: 9, ukurSaja: true })), h = 6 + hs.reduce((a, b) => a + b + 0.6, 0) + 5.2;
+      this.perlu(h + 2);
+      d.setFillColor(...s.bg); d.circle(M + 3.4, this.y + 2.8, 3, 'F');
+      this.f('bold', 9.5, s.fg); d.text(String(i + 1), M + 3.4, this.y + 4, { align: 'center' });
+      const y0 = this.y;
+      const kid = (KAT.find(c => c.lbl === t.kat) || {}).id;
+      if (kid) this.ikon(kid, M + 11.4, this.y + 2.8, 2.4, t.status);
+      const tx = M + 9 + (kid ? 5.4 : 0);
+      this.f('bold', 10, C.ink); d.text(`${t.area} — ${t.kat}`, tx, this.y + 4); const wj = d.getTextWidth(`${t.area} — ${t.kat}`);
+      this.lencana(t.status, tx + wj + 3, this.y + 1.2, 21, 4.4);
+      this.y += 6;
+      baris.forEach((b, j) => { this.teks(b, M + 9, wT, { size: 9 }); this.y += hs[j] + 0.6; });
+      this.f('normal', 8.2, C.grey); d.text(`Penanggung jawab: ${t.pic}   ·   Batas waktu: ${t.target}`, M + 9, this.y + 2.8);
+      this.y = y0 + h; d.setDrawColor(...C.line); d.setLineWidth(0.15); d.line(M + 9, this.y - 1.4, PW - M, this.y - 1.4);
+    });
+  };
+  Laporan.prototype.kotakPenuh = function (t) { this.kotak(t, 0); };
+  Laporan.prototype.tabelV2 = function (head, rows, colW, o = {}) { this.tabel(head, rows, colW, { indent: 0, ...o }); };
+  Laporan.prototype.penutup = function (teks) {
+    const h = this.teks(teks, 0, CW, { size: 8.6, ukurSaja: true }) + 6;
+    if (this.y + h > BOT) { this.penutupTunda = teks; return; } // tidak membuka halaman hanya untuk penutup; dipindah ke catatan lampiran
+    this.y += 2;
+    this.d.setDrawColor(...C.line); this.d.setLineWidth(0.2); this.d.line(M, this.y, PW - M, this.y); this.y += 2.5;
+    this.para(teks, { indent: 0, size: 8.6, col: C.grey });
+  };
+
+  // ================================================================ VISUAL: peta dasar, ikon bahaya, peta situasi
+  // daratan (garis pantai) digambar di dalam bingkai peta dengan clipping
+  Laporan.prototype.daratan = function (ring, bb, P, ox, oy, mw, mh) {
+    if (!ring || !ring.length) return;
+    const d = this.d, [a0, b0, a1, b1] = bb;
+    d.saveGraphicsState();
+    d.rect(ox, oy, mw, mh, null); d.clip(); d.discardPath();
+    d.setFillColor(...C.darat); d.setDrawColor(...C.pantai); d.setLineWidth(0.15);
+    for (const r of ring) {
+      const b = r.b; if (b[2] < a0 || b[0] > a1 || b[3] < b0 || b[1] > b1) continue;
+      const c = r.c, seg = []; let [px, py] = P(c[0], c[1]); const x0 = px, y0 = py;
+      for (let i = 2; i < c.length; i += 2) {
+        const [qx, qy] = P(c[i], c[i + 1]);
+        if (Math.abs(qx - px) + Math.abs(qy - py) < 0.18 && i < c.length - 2) continue;
+        seg.push([qx - px, qy - py]); px = qx; py = qy;
+      }
+      if (seg.length >= 2) d.lines(seg, x0, y0, [1, 1], 'FD', true);
+    }
+    d.restoreGraphicsState();
+  };
+  // jalur bezier sederhana dalam koordinat satuan [-1, 1] → d.lines (relatif)
+  function jalur(d, cmd, cx, cy, s, gaya, tutup = true) {
+    let [x, y] = [cmd[0][1], cmd[0][2]]; const seg = [];
+    for (const c of cmd.slice(1)) {
+      if (c[0] === 'L') { seg.push([(c[1] - x) * s, (c[2] - y) * s]); x = c[1]; y = c[2]; }
+      else { seg.push([(c[1] - x) * s, (c[2] - y) * s, (c[3] - x) * s, (c[4] - y) * s, (c[5] - x) * s, (c[6] - y) * s]); x = c[5]; y = c[6]; }
+    }
+    d.lines(seg, cx + cmd[0][1] * s, cy + cmd[0][2] * s, [1, 1], gaya, tutup);
+  }
+  // glyph bahaya (warna isi = col, warna latar = bg untuk potongan dalam)
+  Laporan.prototype.glyph = function (id, cx, cy, s, col, bg = [255, 255, 255]) {
+    const d = this.d; d.setFillColor(...col); d.setDrawColor(...col);
+    if (id === 'kebakaran') {
+      jalur(d, [['M', 0, 1], ['C', -0.62, 1, -0.8, 0.42, -0.52, -0.02], ['C', -0.38, -0.25, -0.2, -0.42, -0.1, -1], ['C', 0.28, -0.62, 0.74, -0.25, 0.7, 0.32], ['C', 0.66, 0.78, 0.38, 1, 0, 1]], cx, cy, s, 'F');
+      d.setFillColor(...bg);
+      jalur(d, [['M', 0, 0.9], ['C', -0.28, 0.9, -0.36, 0.58, -0.22, 0.36], ['C', -0.12, 0.2, -0.04, 0.08, 0, -0.14], ['C', 0.16, 0.08, 0.32, 0.3, 0.3, 0.54], ['C', 0.28, 0.8, 0.16, 0.9, 0, 0.9]], cx, cy, s, 'F');
+    } else if (id === 'gempa') {
+      d.setLineWidth(s * 0.2); d.setLineJoin && d.setLineJoin('round');
+      const p = [[-0.95, 0.05], [-0.58, 0.05], [-0.38, -0.6], [-0.14, 0.75], [0.1, -0.85], [0.32, 0.5], [0.52, 0.05], [0.95, 0.05]];
+      d.lines(p.slice(1).map((q, i) => [(q[0] - p[i][0]) * s, (q[1] - p[i][1]) * s]), cx + p[0][0] * s, cy + p[0][1] * s, [1, 1], 'S', false);
+    } else if (id === 'tanah') {
+      jalur(d, [['M', -0.98, 0.82], ['L', -0.2, -0.72], ['L', 0.32, 0.12], ['L', 0.08, 0.82]], cx, cy, s, 'F');
+      [[0.46, 0.64, 0.17], [0.78, 0.7, 0.13], [0.62, 0.36, 0.11]].forEach(([x, y, r]) => d.circle(cx + x * s, cy + y * s, r * s, 'F'));
+    } else if (id === 'banjir') {
+      jalur(d, [['M', 0, -0.98], ['C', 0.36, -0.52, 0.4, -0.32, 0.4, -0.2], ['C', 0.4, 0.04, 0.2, 0.2, 0, 0.2], ['C', -0.2, 0.2, -0.4, 0.04, -0.4, -0.2], ['C', -0.4, -0.32, -0.36, -0.52, 0, -0.98]], cx, cy, s, 'F');
+      d.setLineWidth(s * 0.17);
+      [0.5, 0.86].forEach(yy => jalur(d, [['M', -0.92, yy], ['C', -0.7, yy - 0.2, -0.5, yy - 0.2, -0.3, yy], ['C', -0.1, yy + 0.2, 0.1, yy + 0.2, 0.3, yy], ['C', 0.5, yy - 0.2, 0.7, yy - 0.2, 0.92, yy]], cx, cy, s, 'S', false));
+    } else if (id === 'cuaca') {
+      jalur(d, [['M', 0.24, -1], ['L', -0.52, 0.12], ['L', -0.04, 0.12], ['L', -0.26, 1], ['L', 0.56, -0.22], ['L', 0.08, -0.22], ['L', 0.44, -1]], cx, cy, s, 'F');
+    } else if (id === 'udara') {
+      d.circle(cx - 0.38 * s, cy - 0.02 * s, 0.32 * s, 'F'); d.circle(cx + 0.02 * s, cy - 0.26 * s, 0.42 * s, 'F'); d.circle(cx + 0.42 * s, cy + 0.02 * s, 0.3 * s, 'F');
+      d.rect(cx - 0.38 * s, cy - 0.02 * s, 0.8 * s, 0.32 * s, 'F');
+      d.setLineWidth(s * 0.14); d.line(cx - 0.75 * s, cy + 0.62 * s, cx + 0.45 * s, cy + 0.62 * s); d.line(cx - 0.4 * s, cy + 0.88 * s, cx + 0.8 * s, cy + 0.88 * s);
+    }
+    d.setLineWidth(0.2);
+  };
+  // ikon bundar: lingkaran warna status + glyph putih
+  Laporan.prototype.ikon = function (id, cx, cy, r, st) {
+    const bg = st && ST[st] ? ST[st].bg : [176, 184, 194];
+    this.d.setFillColor(...bg); this.d.circle(cx, cy, r, 'F');
+    this.glyph(id, cx, cy, r * 0.58, st === 'pantau' ? C.ink : [255, 255, 255], bg);
+  };
+  Laporan.prototype.panahTren = function (x, y, naik, col) {
+    const d = this.d; d.setFillColor(...col);
+    if (naik) d.triangle(x, y + 1.2, x + 2, y + 1.2, x + 1, y - 0.6, 'F'); else d.triangle(x, y - 0.6, x + 2, y - 0.6, x + 1, y + 1.2, 'F');
+  };
+
+  // strip indikator: satu ubin per jenis bahaya
+  Laporan.prototype.indikatorBahaya = function (items) {
+    const d = this.d, gap = 2, n = items.length, w = (CW - gap * (n - 1)) / n;
+    const h = 8 + 4 + 8 + Math.max(...items.map(it => this.teks(it.sub, 0, w - 5, { size: 7.2, ukurSaja: true }))) + 3;
+    this.perlu(h + 2);
+    items.forEach((it, i) => {
+      const x = M + i * (w + gap), y = this.y;
+      d.setFillColor(...C.panel); d.roundedRect(x, y, w, h, 1.4, 1.4, 'F');
+      this.ikon(it.id, x + 6, y + 6.2, 3.8, it.st);
+      this.f('bold', 7.2, C.grey); d.text(d.splitTextToSize(it.lbl.toUpperCase(), w - 13), x + 11.2, y + 5.2);
+      this.f('bold', 15, it.st && URUT[it.st] >= 2 ? ST[it.st].bg : C.ink); d.text(it.val, x + 3, y + 17.4); const wv = d.getTextWidth(it.val);
+      this.f('normal', 7.4, C.grey); d.text(it.satuan || '', x + 4.2 + wv, y + 17.4);
+      const y0 = this.y; this.y = y + 19.4; this.teks(it.sub, x + 3, w - 5, { size: 7.2, col: C.grey }); this.y = y0;
+    });
+    this.y += h + 3;
+  };
+
+  // peta situasi nasional: daratan, jalur pipa diwarnai status area, titik panas berisiko, gempa 7 hari, label area
+  Laporan.prototype.petaNasional = function (X, AR) {
+    const d = this.d, bb = [95.0, -9.0, 119.6, 6.6], [a0, b0, a1, b1] = bb, kx = Math.cos(((b0 + b1) / 2) * Math.PI / 180);
+    const w = CW, s = w / ((a1 - a0) * kx), mh = (b1 - b0) * s, boxH = 14.5, gapL = 5;
+    this.perlu(mh + 2 * (boxH + gapL) + 12);
+    const ox = M, oy = this.y + boxH + gapL, P = (lo, la) => [ox + (lo - a0) * kx * s, oy + (b1 - la) * s];
+    d.setFillColor(...C.laut); d.setDrawColor(...C.line); d.setLineWidth(0.25); d.rect(ox, oy, w, mh, 'FD');
+    this.daratan(DARAT && (DARAT.ringan.length ? DARAT.ringan : DARAT.detail), bb, P, ox, oy, w, mh);
+    // label geografis
+    this.f('bold', 7.4, [168, 176, 186]);
+    [['SUMATERA', 99.6, -0.6], ['KALIMANTAN', 113.2, 0.9], ['JAWA', 110.9, -7.55], ['SEMENANJUNG MALAYSIA', 101.7, 4.6]].forEach(([t, lo, la]) => { const [px, py] = P(lo, la); d.text(t, px, py, { align: 'center', charSpace: 0.6 }); });
+    this.f('normal', 7.2, [140, 166, 194]);
+    [['Laut Jawa', 111.3, -4.9], ['Samudra Hindia', 99.2, -6.3], ['Laut Natuna', 108.2, 3.4], ['Selat Makassar', 118.6, -3.2]].forEach(([t, lo, la]) => { const [px, py] = P(lo, la); d.text(t, px, py, { align: 'center' }); });
+    // gempa 7 hari
+    X.qs.forEach(g => { if (g.lon < a0 || g.lon > a1 || g.lat < b0 || g.lat > b1) return; const [px, py] = P(+g.lon, +g.lat); d.setDrawColor(...C.ungu); d.setLineWidth(0.35); d.circle(px, py, 0.9 + Math.max(0, (+g.mag || 0) - 3) * 0.55, 'S'); });
+    // jalur pipa: lapisan putih lalu warna status area
+    const garis = (c, lw, col) => { d.setDrawColor(...col); d.setLineWidth(lw); let prev = null; for (const p of c) { const q = P(p[0], p[1]); if (prev && Math.abs(q[0] - prev[0]) + Math.abs(q[1] - prev[1]) < 0.25) continue; if (prev) d.line(prev[0], prev[1], q[0], q[1]); prev = q; } };
+    const geom = k => (X.ASSETS.features || []).filter(f => f.properties && f.properties.area === k && f.geometry && /LineString/.test(f.geometry.type))
+      .flatMap(f => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates));
+    AR.forEach(a => geom(a.R.k).forEach(c => garis(c, 1.9, [255, 255, 255])));
+    AR.forEach(a => geom(a.R.k).forEach(c => garis(c, 1.0, ST[a.R.status].bg)));
+    // titik panas berisiko
+    AR.forEach(a => a.R.h.filter(h => URUT[X.hsSt(h)] >= 1).forEach(h => { const [px, py] = P(+h.lon, +h.lat); d.setFillColor(...C.kritis); d.setDrawColor(255, 255, 255); d.setLineWidth(0.15); d.circle(px, py, 0.75, 'FD'); }));
+    // label area: baris atas (utara) dan bawah (selatan), urut bujur, dengan garis penunjuk
+    const titik = AR.map(a => {
+      const pts = geom(a.R.k).flat(); if (!pts.length) return null;
+      const cx = pts.reduce((t, p) => t + p[0], 0) / pts.length, cy = pts.reduce((t, p) => t + p[1], 0) / pts.length;
+      const near = pts.reduce((m, p) => ((p[0] - cx) ** 2 + (p[1] - cy) ** 2 < (m[0] - cx) ** 2 + (m[1] - cy) ** 2 ? p : m), pts[0]);
+      return { a, lon: near[0], lat: near[1], xy: P(near[0], near[1]) };
+    }).filter(Boolean);
+    const med = titik.map(t => t.lat).sort((p, q) => p - q)[Math.floor(titik.length / 2)];
+    const atas = titik.filter(t => t.lat >= med).sort((p, q) => p.lon - q.lon), bawah = titik.filter(t => t.lat < med).sort((p, q) => p.lon - q.lon);
+    const bw = Math.min(42, (w - 3 * 3) / Math.max(atas.length, bawah.length, 1));
+    const susun = (row, y, keAtas) => {
+      let xs = row.map(t => Math.min(Math.max(t.xy[0] - bw / 2, ox), ox + w - bw));
+      for (let i = 1; i < xs.length; i++) xs[i] = Math.max(xs[i], xs[i - 1] + bw + 3);
+      for (let i = xs.length - 1; i >= 0; i--) { const batas = i === xs.length - 1 ? ox + w - bw : xs[i + 1] - bw - 3; xs[i] = Math.min(xs[i], batas); }
+      row.forEach((t, i) => {
+        const x = xs[i], st = t.a.R.status, S = ST[st];
+        const ax = Math.min(Math.max(t.xy[0], x + 3), x + bw - 3), ay = keAtas ? y + boxH : y;
+        d.setDrawColor(...C.grey); d.setLineWidth(0.25); d.line(ax, ay, t.xy[0], t.xy[1]);
+        d.setFillColor(...C.ink); d.circle(t.xy[0], t.xy[1], 0.7, 'F');
+        d.setFillColor(255, 255, 255); d.setDrawColor(...S.bg); d.setLineWidth(0.5); d.roundedRect(x, y, bw, boxH, 1.2, 1.2, 'FD');
+        d.setFillColor(...S.bg); d.rect(x, y, 1.6, boxH, 'F');
+        this.f('bold', 9.6, C.ink); d.text(t.a.R.k, x + 3.4, y + 4.8);
+        this.lencana(st, x + bw - 19.4, y + 1.4, 18, 4.4);
+        const akt = KAT.filter(c => t.a.stKat[c.id] && URUT[t.a.stKat[c.id]] >= 1);
+        if (akt.length) akt.slice(0, 6).forEach((c, j) => this.ikon(c.id, x + 5.2 + j * 5.6, y + 10.2, 2.3, t.a.stKat[c.id]));
+        else { this.f('normal', 7.2, C.grey); d.text('Tidak ada ancaman', x + 3.4, y + 11); }
+      });
+    };
+    susun(atas, this.y, true); susun(bawah, oy + mh + gapL, false);
+    this.y = oy + mh + gapL + boxH + 3;
+    // legenda
+    const leg = [['ln', ST.kritis.bg, 'Pipa area Kritis'], ['ln', ST.waspada.bg, 'Waspada'], ['ln', ST.pantau.bg, 'Pantau'], ['ln', ST.normal.bg, 'Normal'], ['dot', C.kritis, 'Titik panas berisiko'], ['ring', C.ungu, 'Gempa 7 hari (ukuran = magnitudo)']];
+    let lx = M; this.f('normal', 7.2, C.grey);
+    leg.forEach(([t, c, l]) => {
+      d.setDrawColor(...c); d.setFillColor(...c);
+      if (t === 'ln') { d.setLineWidth(1); d.line(lx, this.y + 1.6, lx + 5, this.y + 1.6); } else if (t === 'dot') d.circle(lx + 2.2, this.y + 1.6, 0.9, 'F'); else { d.setLineWidth(0.4); d.circle(lx + 2.2, this.y + 1.6, 1.4, 'S'); }
+      this.f('normal', 7.2, C.grey); d.text(l, lx + 6.4, this.y + 2.6); lx += d.getTextWidth(l) + 11;
+    });
+    this.y += 5;
+    // legenda ikon
+    lx = M; KAT.forEach(c => { this.ikon(c.id, lx + 2.2, this.y + 1.8, 2.1, 'waspada'); this.f('normal', 7.2, C.grey); d.text(c.lbl, lx + 5.4, this.y + 2.7); lx += d.getTextWidth(c.lbl) + 9.5; });
+    this.y += 6.5;
+  };
+
+  // sorotan per area: peta kecil tiap area (2 kolom)
+  Laporan.prototype.sorotanArea = function (X, AR) {
+    const d = this.d, kol = 2, gap = 5, w = (CW - gap) / kol, mapH = 41, cellH = 7.5 + mapH + 1.6 + 7.6;
+    for (let i = 0; i < AR.length; i += kol) {
+      this.perlu(cellH + 3);
+      AR.slice(i, i + kol).forEach((a, j) => {
+        const x = M + j * (w + gap), y = this.y, k = a.R.k, S = ST[a.R.status];
+        this.f('bold', 10.5, C.ink); d.text(k, x, y + 4.4); const wk = d.getTextWidth(k);
+        this.f('normal', 7.6, C.grey); d.text(bersih(a.R.nama.replace('Operation ', '')), x + wk + 2, y + 4.3);
+        this.lencana(a.R.status, x + w - 21, y + 0.8, 21, 4.8);
+        const akt = KAT.filter(c => a.stKat[c.id] && URUT[a.stKat[c.id]] >= 1);
+        akt.slice(0, 6).forEach((c, n) => this.ikon(c.id, x + w - 25 - n * 5.6, y + 3.2, 2.3, a.stKat[c.id]));
+        // peta kecil
+        const feats = (X.ASSETS.features || []).filter(f => f.properties && f.properties.area === k);
+        const pts = []; feats.forEach(f => { const g = f.geometry; if (!g) return; if (g.type === 'Point') pts.push(g.coordinates); else (g.type === 'LineString' ? [g.coordinates] : g.coordinates).forEach(c => c.forEach(p => pts.push(p))); });
+        a.R.h.forEach(h => pts.push([+h.lon, +h.lat]));
+        let bb = [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))];
+        const pl = (bb[2] - bb[0]) * 0.08 + 0.05, pa = (bb[3] - bb[1]) * 0.08 + 0.05; bb = [bb[0] - pl, bb[1] - pa, bb[2] + pl, bb[3] + pa];
+        const kxx = Math.cos(((bb[1] + bb[3]) / 2) * Math.PI / 180), rasio = w / mapH, sx = (bb[2] - bb[0]) * kxx, sy = bb[3] - bb[1];
+        if (sx / sy < rasio) { const tambah = (sy * rasio - sx) / kxx / 2; bb[0] -= tambah; bb[2] += tambah; } else { const tambah = (sx / rasio - sy) / 2; bb[1] -= tambah; bb[3] += tambah; }
+        d.setDrawColor(...S.bg); d.setLineWidth(0.6);
+        this.panel(X, k, a.R, feats, bb, x, y + 7.5, w, mapH, null, null, false, { mini: true });
+        d.setDrawColor(...S.bg); d.setLineWidth(0.8); d.rect(x, y + 7.5, w, mapH, 'S');
+        const catat = a.semua[0] && a.R.status !== 'normal' ? ringkas(a.semua[0]) + '.' : 'Tidak ada ancaman berarti yang terpantau.';
+        const y0 = this.y; this.y = y + 7.5 + mapH + 1.6; this.teks(catat, x, w, { size: 8 }); this.y = y0;
+      });
+      this.y += cellH + 2.4;
+    }
+  };
+
+  function lampiranSumber(L, X, judul) {
+    // catatan ditaruh sebelum tabel agar tidak tertinggal sendirian di halaman baru; penutup yang tadi tidak muat ikut di sini
+    L.perlu(62); L.subjudul(judul);
+    L.kotakPenuh('Catatan: laporan ini disusun otomatis dari dashboard PERTAGAS WASPADA saat tombol unduh ditekan. Titik panas adalah deteksi satelit (indikasi), bukan konfirmasi kebakaran; '
+      + 'prakiraan cuaca, kualitas udara, longsor, banjir dan petir berasal dari model prakiraan. Langkah yang diusulkan perlu disesuaikan dengan penilaian di lapangan. '
+      + 'Laporan ini tidak menggantikan peringatan resmi BMKG, PVMBG, BNPB/BPBD dan Kemenhut.' + (L.penutupTunda ? ' ' + L.penutupTunda : ''));
+    L.penutupTunda = null;
+    const LBL = { fresh: 'Refresh', delayed: 'On Progress', stale: 'On Progress', none: 'Tidak tersedia' };
+    const W = { fresh: C.normal, delayed: C.waspada, stale: C.waspada, none: C.grey };
+    L.tabelV2(['Data', 'Sumber', 'Waktu / cakupan data', 'Status'],
+      X.sumber.map(r => [{ content: bersih(r.nama), bold: true }, bersih(r.src), bersih(String(r.data || '').replace(/<[^>]+>/g, '')), { content: LBL[r.st] || r.st, bold: true }]),
+      [40, 54, 0, 22], { size: 7.4, warna: (r, c) => (c === 3 ? W[X.sumber[r].st] : null) });
+  }
+  const PENUTUP = 'Laporan ini disiapkan oleh Fungsi HSSE PT Pertamina Gas sebagai bahan pemantauan harian. Hasil pengecekan lapangan, koreksi data atau pertanyaan dapat disampaikan langsung ke Fungsi HSSE agar laporan berikutnya semakin akurat.';
+
+  // ================================================================ LAPORAN SITUASI HARIAN — DIREKSI
+  function laporanRingkasanV2(X) {
+    const now = X.now, AR = X.AREAS.map(k => isuArea(X, k));
+    const rk = { kritis: [], waspada: [], pantau: [], normal: [] }; AR.forEach(a => rk[a.R.status].push(a.R.k));
+    const ter = rk.kritis.length ? 'kritis' : rk.waspada.length ? 'waspada' : rk.pantau.length ? 'pantau' : 'normal';
+    const JUDUL = { kritis: 'PERLU TINDAKAN SEGERA', waspada: 'AMAN, DENGAN BEBERAPA CATATAN', pantau: 'AMAN DAN TERKENDALI', normal: 'AMAN' };
+    const L = new Laporan('Laporan Situasi Harian', `Laporan Situasi Harian PERTAGAS WASPADA — ${tglPanjang(now)}`);
+    L.X = X;
+    L.kepala('LAPORAN SITUASI HARIAN · DIREKSI & MANAJEMEN', 'Laporan Situasi Harian Jalur Pipa', 'Kondisi geohazard dan lingkungan di 8 area operasi Pertamina Gas',
+      [`${tglPanjang(now)}, pukul ${jamWIB(now)} · disiapkan oleh Fungsi HSSE dari dashboard PERTAGAS WASPADA`, kalimatData(X)]);
+
+    const perlu = AR.filter(a => ['kritis', 'waspada'].includes(a.R.status)).sort((a, b) => URUT[b.R.status] - URUT[a.R.status] || b.R.R - a.R.R);
+    const sebabArea = a => (katDari(a.semua[0]) || {}).sebab || 'temuan bahaya';
+    const kelompokSebab = {}; perlu.forEach(a => (kelompokSebab[sebabArea(a)] = kelompokSebab[sebabArea(a)] || []).push(a.R.k));
+    const frasa = Object.entries(kelompokSebab).map(([s, ks]) => `${daftarKata(ks)} karena ${s}`);
+    const tAll = trenArea(X, null), tsunami = X.qs.some(g => g.tsunami), gempaBahaya = AR.some(a => a.stKat.gempa && URUT[a.stKat.gempa] >= 2);
+    const udara = AR.filter(a => a.stKat.udara && URUT[a.stKat.udara] >= 2).map(a => a.R.k);
+    const p1 = ter === 'kritis' ? `Hari ini ada kondisi yang **memerlukan tindakan segera** di ${daftarKata(rk.kritis)}. ${perlu.length > rk.kritis.length ? `Selain itu, ${daftarKata(rk.waspada)} perlu dicek di lapangan dalam 24 jam.` : ''}`
+      : ter === 'waspada' ? `Secara umum operasi jalur pipa hari ini berjalan aman. Namun ada **${perlu.length} area yang perlu dicek di lapangan dalam 24 jam**, yaitu ${daftarKata(frasa)}.${rk.pantau.length ? ` ${daftarKata(rk.pantau)} cukup dipantau, sedangkan area lainnya normal.` : ' Area lainnya normal.'}`
+        : ter === 'pantau' ? `Secara umum kondisi seluruh area aman dan terkendali. Beberapa hal kecil tetap kami pantau di ${daftarKata(rk.pantau)}.` : 'Seluruh area operasi dalam kondisi aman; tidak ada ancaman berarti yang terpantau.';
+    const p2 = `${kalimatTren(tAll, 'aset Pertagas')} ${gempaBahaya || tsunami ? '**Ada gempa yang perlu dicek dampaknya terhadap aset.**' : 'Tidak ada gempa yang mengancam aset dan tidak ada potensi tsunami.'}`
+      + (udara.length ? ` Udara di ${daftarKata(udara)} sedang tidak sehat, sehingga pekerja lapangan perlu memakai masker.` : '');
+    L.kotakRingkas(ter, 'RINGKASAN HARI INI', JUDUL[ter], [p1, p2]);
+
+    L.subjudul('Gambaran 8 area operasi', `${rk.kritis.length} Kritis · ${rk.waspada.length} Waspada · ${rk.pantau.length} Pantau · ${rk.normal.length} Normal`);
+    const ord = AR.slice().sort((a, b) => URUT[b.R.status] - URUT[a.R.status] || b.R.R - a.R.R || X.AREAS.indexOf(a.R.k) - X.AREAS.indexOf(b.R.k));
+    L.kartuArea(ord.map(a => {
+      const t = trenArea(X, a.R.k);
+      return { k: a.R.k, nama: bersih(a.R.nama.replace('Operation ', '').replace(' Area', '')), status: a.R.status,
+        sebab: a.semua[0] && a.R.status !== 'normal' ? ringkas(a.semua[0]) + '.' : 'Tidak ada ancaman terpantau.',
+        ikon: KAT.filter(c => a.stKat[c.id] && URUT[a.stKat[c.id]] >= 1).sort((p, q) => URUT[a.stKat[q.id]] - URUT[a.stKat[p.id]]).map(c => c.id),
+        tren: t.kini || t.kemarin ? `Titik panas ≤ 5 km: ${t.kini}${t.kemarin != null ? ` (kemarin ${t.kemarin})` : ''}` : '' };
+    }));
+
+    const isu = [];
+    for (const a of perlu) for (const t of a.semua.filter(t => URUT[t.status] >= 2)) {
+      const kat = (katDari(t) || {}).lbl;
+      if (isu.some(x => x.area === a.R.k && x.kat === kat)) continue;
+      isu.push({ area: a.R.k, kat, status: t.status, apa: cerita(t), dampak: DAMPAK[jenisV2(t)] || '', aksi: tindakan(t), pic: `Manager ${a.R.k}, didampingi Fungsi HSSE`, target: ARTI[t.status].target });
+    }
+    // isu sejenis (kategori & status sama) di beberapa area digabung menjadi satu butir
+    const gab = [];
+    for (const x of isu) {
+      const g = gab.find(y => y.kat === x.kat && y.status === x.status);
+      if (!g) { gab.push({ ...x, areas: [x.area], apas: [x.apa], aksis: [x.aksi] }); continue; }
+      g.areas.push(x.area); g.apas.push(x.apa); if (!g.aksis.includes(x.aksi)) g.aksis.push(x.aksi);
+    }
+    gab.forEach(g => { if (g.areas.length > 1) { g.area = daftarKata(g.areas); g.apa = g.areas.map((a, i) => `Di ${a}, ${kecil(g.apas[i])}`).join(' '); g.aksi = g.aksis.join(' '); g.pic = `Manager ${daftarKata(g.areas)}, didampingi Fungsi HSSE`; } });
+    gab.sort((a, b) => URUT[b.status] - URUT[a.status]);
+    L.subjudul('Hal yang perlu perhatian manajemen', gab.length > 3 ? `3 teratas dari ${gab.length}; selengkapnya di halaman berikut` : '');
+    const hal0 = L.d.getNumberOfPages();
+    if (gab.length) L.isuKunci(gab.slice(0, 3)); else L.para('Hari ini tidak ada hal yang memerlukan perhatian khusus manajemen.', { indent: 0 });
+
+    // HALAMAN 2 — PETA SITUASI
+    if (L.d.getNumberOfPages() === hal0) L.halamanBaru();
+    L.subjudul('Peta situasi 8 area operasi', 'jalur pipa diwarnai sesuai status area');
+    const sumT = AR.reduce((t, a) => t + a.R.h.length, 0), sumRisk = AR.reduce((t, a) => t + a.R.nRisk, 0);
+    const qDekat = X.qs.slice().sort((p, q) => p.jarak_km - q.jarak_km)[0];
+    const kmTinggi = X.TP ? AR.reduce((t, a) => t + (a.R.tpH ? kmLv(a.R.tpH, 'sangat_tinggi') + kmLv(a.R.tpH, 'tinggi') : 0), 0)
+      : AR.reduce((t, a) => t + (a.R.pk ? kmLv(a.R.pk, 'tinggi') + kmLv(a.R.pk, 'bandang') : 0), 0);
+    const nSungai = AR.reduce((t, a) => t + (a.perKat.banjir || []).reduce((u, x) => u + (+urai(x).n || 0), 0), 0);
+    const nPd = AR.reduce((t, a) => t + a.R.pd.length, 0), nPt = AR.filter(a => (a.R.ptH && a.R.ptH.terburuk === 'tinggi') || (!X.PT && a.R.pt && a.R.pt.terburuk === 'tinggi')).length;
+    const aqiTop = AR.filter(a => a.R.aqiMax != null).sort((p, q) => q.R.aqiMax - p.R.aqiMax)[0];
+    const terdampak = id => { const xs = AR.filter(a => a.stKat[id] && URUT[a.stKat[id]] >= 1); return { val: String(xs.length), st: xs.length ? stMax(xs.map(a => a.stKat[id])) : 'normal' }; };
+    L.indikatorBahaya([
+      { id: 'kebakaran', lbl: 'Kebakaran lahan', satuan: 'area', ...terdampak('kebakaran'), sub: `${sumT} titik panas ≤ 5 km dari aset, ${sumRisk} berisiko` },
+      { id: 'gempa', lbl: 'Gempa & tsunami', satuan: 'area', ...terdampak('gempa'), sub: qDekat ? `Terdekat M ${nf(qDekat.mag, 1)}, ±${nf(qDekat.jarak_km)} km dari aset` : 'Tidak ada gempa dalam 7 hari' },
+      { id: 'tanah', lbl: 'Longsor & gerakan tanah', satuan: 'area', ...terdampak('tanah'), sub: X.TP ? (kmTinggi ? `${nf(kmTinggi, 1)} km pipa berpotensi tinggi hari ini` : 'Tidak ada ruas berpotensi tinggi hari ini') : `${nf(kmTinggi, 1)} km pipa di zona rawan tinggi` },
+      { id: 'banjir', lbl: 'Banjir', satuan: 'area', ...terdampak('banjir'), sub: nSungai ? `${nSungai} titik sungai berpotensi meluap` : 'Tidak ada potensi luapan sungai' },
+      { id: 'cuaca', lbl: 'Cuaca ekstrem & petir', satuan: 'area', ...terdampak('cuaca'), sub: `${nPd} peringatan BMKG aktif; petir tinggi di ${nPt} area${X.PT ? ' (stasiun)' : ''}` },
+      { id: 'udara', lbl: 'Kualitas udara', satuan: 'area', ...terdampak('udara'), sub: aqiTop ? `AQI tertinggi ${nf(aqiTop.R.aqiMax)} di ${aqiTop.R.k}` : 'Data tidak tersedia' },
+    ]);
+    L.petaNasional(X, AR);
+    L.h2('', 'Yang terlihat di peta');
+    const PULAU = [['Sumatera', ['ONSA', 'ODA', 'ORA', 'OCSA', 'OSSA']], ['Jawa', ['OWJA', 'OEJA']], ['Kalimantan', ['OKA']]];
+    const kalPulau = PULAU.map(([pl, ks]) => {
+      const ada = AR.filter(a => ks.includes(a.R.k)); if (!ada.length) return null;
+      const grup = ['kritis', 'waspada', 'pantau', 'normal'].map(st => [st, ada.filter(a => a.R.status === st).map(a => a.R.k)]).filter(g => g[1].length);
+      if (grup.length === 1) return `di ${pl}, ${ada.length > 1 ? `seluruh area (${daftarKata(grup[0][1])})` : grup[0][1][0]} berstatus ${grup[0][0]}`;
+      return `di ${pl}, ` + grup.map(([st, ks2], i) => `${daftarKata(ks2)} ${i === 0 ? 'berstatus' : ''} ${st}`.replace(/\s+/g, ' ')).join(', sedangkan ');
+    }).filter(Boolean);
+    const hsArea = AR.filter(a => a.R.nRisk).map(a => `${a.R.k} (${a.R.nRisk} titik)`);
+    L.butir([
+      `Secara sebaran, ${kalPulau.join('; ')}.`.replace('Secara sebaran, di', 'Secara sebaran, di'),
+      hsArea.length ? `Titik panas yang perlu diperhatikan hanya terpantau di sekitar ${daftarKata(hsArea)}; jalur pipa di area lain bersih dari titik panas berisiko.` : 'Tidak ada titik panas berisiko di sekitar jalur pipa mana pun.',
+      qDekat ? `Dalam 7 hari terakhir tercatat ${X.qs.length} gempa; yang paling dekat dengan aset berkekuatan M ${nf(qDekat.mag, 1)}, sekitar ${nf(qDekat.jarak_km)} km dari ${bersih(qDekat.aset)} (${qDekat.area}).` : 'Tidak ada gempa yang tercatat dalam 7 hari terakhir.',
+    ]);
+
+    // HALAMAN 4
+    L.halamanBaru();
+    L.subjudul('Sebaran bahaya per area', 'status tertinggi setiap jenis bahaya');
+    L.matriks(ord.map(a => ({ k: a.R.k, stKat: a.stKat })));
+    L.catatan('Tanda — berarti tidak ada ancaman yang terpantau untuk jenis bahaya tersebut.');
+
+    L.subjudul('Langkah tindak lanjut', 'untuk diteruskan kepada Manager Area');
+    const rows = [];
+    for (const a of ord) for (const t of a.semua.filter(t => URUT[t.status] >= 1)) {
+      const c = katDari(t); if (!c || rows.some(r => r.k === a.R.k && r.kat === c.lbl)) continue;
+      rows.push({ k: a.R.k, kat: c.lbl, status: t.status, apa: ringkas(t), aksi: tindakan(t), target: ARTI[t.status].target });
+    }
+    rows.sort((a, b) => URUT[b.status] - URUT[a.status]);
+    const nPantau = rows.filter(r => r.status === 'pantau').length, utama = rows.filter(r => URUT[r.status] >= 2), tampil = utama.length ? utama : rows;
+    if (tampil.length) L.tabelV2(['No', 'Area', 'Status', 'Situasi', 'Langkah yang diminta', 'Penanggung jawab', 'Batas waktu'],
+      tampil.map((r, i) => [String(i + 1), { content: r.k, bold: true }, { badge: r.status }, `${r.kat}: ${kecil(r.apa)}`, r.aksi, `Manager ${r.k}`, r.target]),
+      [8, 13, 24, 0, 52, 20, 19], { size: 8, sorot: i => tampil[i].status === 'kritis' });
+    else L.para('Tidak ada langkah khusus; pemantauan rutin tetap berjalan.', { indent: 0 });
+    if (utama.length && nPantau) L.catatan(`Selain itu ada ${nPantau} hal berstatus Pantau yang cukup ditangani lewat pemantauan rutin di masing-masing area (rinciannya di laporan area).`);
+
+
+    L.subjudul('Cara membaca status');
+    L.legendaStatus();
+    L.penutup(PENUTUP);
+
+    // LAMPIRAN
+    L.halamanBaru();
+    L.subjudul('Lampiran A — Mengapa setiap area mendapat status tersebut');
+    L.tabelV2(['Area', 'Status', 'Skor risiko', 'Penjelasan'], ord.map(a => {
+      const u = a.semua[0];
+      return [{ content: a.R.k, bold: true }, { badge: a.R.status }, a.R.R ? String(a.R.R) : '–',
+        !u || a.R.status === 'normal' ? 'Tidak ada ancaman berarti yang terpantau di sekitar jalur pipa dan fasilitas.' : cerita(u)];
+    }), [16, 24, 16, 0], { size: 8.2 });
+    L.catatan('Skor risiko menggabungkan dua hal: seberapa besar kemungkinan bahaya tersebut mengenai aset (nilai 1–5) dan seberapa besar dampaknya bila terjadi (nilai 1–5). Kedua nilai dikalikan; makin tinggi skornya, makin serius kondisinya. Skor 15–25 = Kritis, 8–14 = Waspada, 3–7 = Pantau, 1–2 = Normal.');
+    lampiranSumber(L, X, 'Lampiran B — Status sumber data');
+    L.selesai(`Laporan_Situasi_Harian_PERTAGAS_WASPADA_${stamp(now)}.pdf`, `${tglPendek(now)} ${jamWIB(now)}`);
+  }
+
+  // ================================================================ LAPORAN AREA — MANAGER AREA
+  function laporanAreaV2(X, k) {
+    const now = X.now, I = isuArea(X, k), R = I.R;
+    const L = new Laporan(`Laporan Area ${k}`, `Laporan Area ${k} — PERTAGAS WASPADA — ${tglPanjang(now)}`);
+    L.X = X;
+    L.kepala(`LAPORAN AREA · UNTUK MANAGER ${k}`, `${bersih(R.nama)} (${k})`, 'Kondisi geohazard dan lingkungan di sekitar jalur pipa dan fasilitas',
+      [`${tglPanjang(now)}, pukul ${jamWIB(now)} · disiapkan oleh Fungsi HSSE dari dashboard PERTAGAS WASPADA`, kalimatData(X)]);
+    const JUDUL = { kritis: 'PERLU TINDAKAN SEGERA', waspada: 'PERLU DICEK DI LAPANGAN', pantau: 'AMAN, TETAP DIPANTAU', normal: 'AMAN' };
+    const t = trenArea(X, k), top = I.semua[0], lain = I.semua.slice(1).filter(x => URUT[x.status] >= 1);
+    const lokasiCek = [
+      ...I.semua.filter(x => x.jenis === 'hotspot' && x.ref && URUT[x.status] >= 1),
+      // WASPADA 2.0: temuan gerakan tanah / banjir sungai membawa titik fokus → ikut dicek bila Waspada/Kritis
+      ...I.semua.filter(x => ['gerakan_tanah', 'banjir'].includes(x.jenis) && x.fokus && Number.isFinite(+x.fokus.lat) && URUT[x.status] >= 2),
+    ].sort((a, b) => URUT[b.status] - URUT[a.status]);
+    const p1 = !top || R.status === 'normal' ? `Kondisi ${k} hari ini **aman**; tidak ada ancaman berarti yang terpantau di sekitar jalur pipa dan fasilitas.`
+      : `Kondisi ${k} hari ini berstatus **${ST[R.status].label.toLowerCase()}**. Hal utama yang perlu diperhatikan: ${kecil(cerita(top))}`;
+    const p2 = top && URUT[R.status] >= 1 ? `${tindakan(top)} Batas waktu: **${kecil(ARTI[R.status].target)}**.` : null;
+    const p3 = `${kalimatTren(t, 'aset ' + k)}${lokasiCek.length ? ` ${lokasiCek.length} lokasi masuk daftar cek lapangan di bawah.` : ''}${lain.length ? ` Hal lain yang dipantau: ${daftarKata(lain.slice(0, 3).map(x => kecil(ringkas(x))))}.` : ''}`;
+    L.kotakRingkas(R.status, `RINGKASAN UNTUK MANAGER ${k}`, JUDUL[R.status], [p1, p2, p3]);
+
+    L.subjudul('Kondisi setiap jenis bahaya');
+    L.tabelV2(['Bahaya', 'Status', 'Apa yang terjadi', 'Yang perlu dilakukan'],
+      KAT.map(c => { const ts = I.perKat[c.id] || [], u = ts.slice().sort((a, b) => URUT[b.status] - URUT[a.status] || b.R - a.R)[0];
+        const aman = !u || u.status === 'normal';
+        return [{ content: c.lbl, bold: true, ikon: c.id, st: aman ? null : u.status }, { badge: aman ? 'normal' : u.status }, aman ? 'Aman, tidak ada ancaman berarti yang terpantau.' : cerita(u), aman ? '–' : tindakan(u)]; }),
+      [30, 24, 0, 62], { size: 8.4 });
+
+    L.subjudul('Lokasi yang perlu dicek tim lapangan', lokasiCek.length ? 'klik koordinat untuk membuka Google Maps' : '');
+    if (lokasiCek.length) {
+      const tampil = lokasiCek.slice(0, 8);
+      L.tabelV2(['No', 'Status', 'Lokasi', 'Aset terdekat', 'Keterangan', 'Koordinat', 'Hasil cek lapangan'],
+        tampil.map((x, i) => { const h = x.ref, o = urai(x);
+          if (x.jenis !== 'hotspot') { const fk = x.fokus, gt = x.jenis === 'gerakan_tanah';
+            return [String(i + 1), { badge: x.status }, gt ? 'Ruas/fasilitas berpotensi gerakan tanah' : 'Perlintasan sungai (titik debit tertinggi)', bersih(String(fk.judul || '').split(' — ')[0]) || '–', ringkas(x),
+              { content: `${nf(fk.lat, 4)}, ${nf(fk.lon, 4)}`, link: mapsUrl(fk.lat, fk.lon) }, gt ? '□ Ada retakan\n□ Kondisi baik\n□ Tak terjangkau' : '□ Ada gerusan/air naik\n□ Kondisi baik\n□ Tak terjangkau']; }
+          return [String(i + 1), { badge: x.status }, lokasiHs(h), `${bersih(h.aset)}\n±${nf(x.jMin ?? h.jarak_km, 1)} km`,
+          `${o.n > 1 ? `${o.n} titik` : '1 titik'}${o.lahan ? `, ${o.lahan}` : ''}${o.ulang ? `, muncul ${o.ulang} hari` : ''}`,
+          { content: `${nf(h.lat, 4)}, ${nf(h.lon, 4)}`, link: mapsUrl(h.lat, h.lon) }, '□ Ada api\n□ Tidak ada api\n□ Tak terjangkau']; }),
+        [8, 23, 0, 34, 30, 22, 25], { size: 7.8, sorot: i => tampil[i].status === 'kritis' });
+      L.catatan('Mohon kolom hasil cek diisi oleh tim lapangan dan dikirim kembali ke Fungsi HSSE.' + (lokasiCek.length > tampil.length ? ` ${lokasiCek.length - tampil.length} lokasi lain tercantum di lampiran.` : ''));
+    } else L.para('Hari ini tidak ada lokasi yang perlu dicek khusus; pengecekan cukup melalui patroli rutin.', { indent: 0 });
+
+    // HALAMAN 2
+    if (L.d.getNumberOfPages() === 1) L.halamanBaru(); // bila tabel lokasi sudah meluber ke halaman 2, peta langsung menyusul di halaman itu
+    L.subjudul('Peta situasi');
+    L.petaMaks = L.d.getNumberOfPages() > 1 ? 74 : 92; L.peta(X, k, R);
+    L.subjudul('Prakiraan cuaca 3 hari ke depan');
+    if (R.wx.length) {
+      const tg = (R.wx[0].prakiraan || []).slice(0, 3).map(p => p.tanggal), kat = mm => mm == null ? '–' : mm < 0.5 ? 'Cerah / berawan' : mm < 20 ? 'Hujan ringan' : mm < 50 ? 'Hujan sedang' : mm < 100 ? 'Hujan lebat' : 'Hujan sangat lebat';
+      L.tabelV2(['Titik pantau', ...tg.map(hariTgl), 'Kualitas udara'],
+        R.wx.map(w => [{ content: bersih(w.nama), bold: true }, ...tg.map((_, i) => { const p = (w.prakiraan || [])[i] || {}; return `${kat(num(p.hujan_mm))}\n±${nf(p.hujan_mm, 0)} mm, peluang ${nf(p.peluang_hujan)}%`; }),
+          num(w.aqi_us) == null ? '–' : `${aqiKat(+w.aqi_us).replace('tidak sehat bagi kelompok sensitif', 'kurang sehat')} (${nf(w.aqi_us)})`]),
+        [46, 0, 0, 0, 32], { size: 8, warna: (r, c) => (c === 4 && num(R.wx[r].aqi_us) > 150 ? C.kritis : null) });
+    }
+    L.subjudul('Daftar periksa Manager Area');
+    const ck = [];
+    for (const x of I.semua.filter(x => URUT[x.status] >= 1)) { const a = tindakan(x); if (/^Cukup dipantau/.test(a) || ck.some(c => c.a === a)) continue; ck.push({ a, st: x.status, kat: (katDari(x) || {}).lbl }); }
+    ck.push({ a: 'Sampaikan hasil pengecekan ke Fungsi HSSE.', st: 'normal', kat: 'Pelaporan' });
+    L.tabelV2(['', 'Langkah', 'Terkait', 'Batas waktu', 'Paraf'], ck.map(c => ['□', c.a, c.kat, c.st === 'normal' ? 'Setelah pengecekan' : ARTI[c.st].target, '']), [7, 0, 34, 30, 18], { size: 8.4 });
+    L.penutup(PENUTUP);
+
+    // LAMPIRAN
+    L.halamanBaru();
+    L.subjudul('Lampiran A — Daftar titik panas ≤ 5 km dari aset');
+    if (R.h.length) {
+      const hs = R.h.slice().sort((a, b) => (URUT[X.hsSt(b)] || 0) - (URUT[X.hsSt(a)] || 0) || a.jarak_km - b.jarak_km).slice(0, 40);
+      L.tabelV2(['No', 'Status', 'Jarak', 'Aset terdekat', 'Lokasi', 'Satelit · waktu', 'Koordinat'],
+        hs.map((h, i) => [String(i + 1), { badge: ST[X.hsSt(h)] ? X.hsSt(h) : 'normal' }, `${nf(h.jarak_km, 2)} km`, bersih(h.aset), lokasiHs(h), `${bersih(String(h.sumber || '').replace('NASA-', ''))} · ${waktu(h.waktu_utc)}`, { content: `${nf(h.lat, 4)}, ${nf(h.lon, 4)}`, link: mapsUrl(h.lat, h.lon) }]),
+        [8, 23, 14, 38, 0, 30, 22], { size: 7.4 });
+      if (R.h.length > 40) L.catatan(`Ditampilkan 40 dari ${R.h.length} titik.`);
+    } else L.para('Tidak ada titik panas dalam radius 5 km.', { indent: 0 });
+    L.subjudul('Lampiran B — Mengapa area ini mendapat status tersebut');
+    L.tabelV2(['Jenis bahaya', 'Status', 'Skor risiko', 'Penjelasan'], kelompok((R.A.temuan || []).filter(x => x.R >= 1).map(x => ({ ...x, area: k }))).slice(0, 12).map(x => [labelTemuan(x), { badge: x.status }, String(x.R), cerita(x)]), [34, 24, 16, 0], { size: 7.8 });
+    L.catatan('Skor risiko menggabungkan dua hal: seberapa besar kemungkinan bahaya tersebut mengenai aset (nilai 1–5) dan seberapa besar dampaknya bila terjadi (nilai 1–5). Kedua nilai dikalikan; makin tinggi skornya, makin serius kondisinya. Skor 15–25 = Kritis, 8–14 = Waspada, 3–7 = Pantau, 1–2 = Normal.');
+    lampiranSumber(L, X, 'Lampiran C — Status sumber data');
+    L.selesai(`Laporan_Area_${k}_PERTAGAS_WASPADA_${stamp(now)}.pdf`, `${tglPendek(now)} ${jamWIB(now)}`);
+  }
+
   const stamp = d => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { ...tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(d).map(x => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}_${p.hour}${p.minute}`; };
   const tglPendek = d => d.toLocaleDateString('id-ID', { ...tz, day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -774,7 +1453,7 @@
       await siapkan();
       const X = konteks();
       if (!X.AREAS.length) throw new Error('data dashboard belum dimuat');
-      if (target && X.AREAS.includes(target)) laporanArea(X, target); else laporanRingkasan(X);
+      if (target && X.AREAS.includes(target)) laporanAreaV2(X, target); else laporanRingkasanV2(X);
     } catch (e) {
       console.error('laporan PDF', e);
       alert('Laporan PDF gagal dibuat: ' + (e && e.message ? e.message : e));

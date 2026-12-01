@@ -271,14 +271,14 @@ Tiga modul terakhir dijalankan workflow **Update Bahaya Tambahan (petir, banjir 
 
 ### B8c. Unduh laporan PDF saat ini
 
-Tombol hitam **↓ Unduh …(PDF)** di samping filter kepercayaan hotspot membuat laporan PDF seketika dari data yang sedang tampil — tanpa server dan tanpa menunggu jadwal:
+Tombol hitam **↓ Unduh …(PDF)** di samping filter kepercayaan hotspot membuat laporan PDF seketika dari data yang sedang tampil — kapan pun, tanpa server dan tanpa menunggu jadwal. Bahasanya ditulis untuk manajemen: ringkasan di depan, kalimat utuh, setiap hal langsung disertai langkah, penanggung jawab dan batas waktu; istilah teknis dipindah ke lampiran.
 
 | Tab yang dibuka | Isi PDF |
 |---|---|
-| **Ringkasan semua** | *Rangkuman direksi*: status keseluruhan, status & pemicu tiap area, geohazard (model gerakan tanah terpadu), petir di stasiun, lokasi prioritas (hotspot berdekatan digabung per klaster), tren 8 hari, rekomendasi, status sumber data (±3–4 halaman). |
-| **Tab wilayah** (mis. OKA) | *Laporan detail area*: status & penentu status (P × K = R), peta skematis, daftar hotspot ≤ 5 km, gempa 7 hari, **gerakan tanah & longsor terpadu** (ruas & fasilitas dengan SK, faktor penentu, koordinat) + rincian sumber LHASA & PVMBG, cuaca & udara per titik pantau, peringatan BMKG/banjir/GDACS, **petir per stasiun** (jam rawan), tren, rekomendasi yang menyebut lokasi (±5–7 halaman). |
+| **Ringkasan semua** | *Laporan Situasi Harian (direksi & manajemen)*: ringkasan hari ini, kartu 8 area operasi, hal yang perlu perhatian manajemen (apa yang terjadi · mengapa penting · yang perlu dilakukan · penanggung jawab · batas waktu), peta situasi 8 area dengan ikon bahaya, sebaran bahaya per area, langkah tindak lanjut, cara membaca status; Lampiran A alasan status tiap area (bahasa awam), Lampiran B status sumber data (±4 halaman). |
+| **Tab wilayah** (mis. OKA) | *Laporan Area untuk Manager*: ringkasan untuk manager, kondisi setiap jenis bahaya, lokasi yang perlu dicek tim lapangan (titik panas, ruas gerakan tanah & perlintasan sungai berstatus Waspada/Kritis, tautan Google Maps + kolom hasil cek), peta situasi, prakiraan cuaca 3 hari, daftar periksa Manager Area; lampiran daftar titik panas, alasan status, status sumber data (±3–5 halaman). |
 
-Subjudul bernomor dan berhuruf kapital, dengan sub-poin. Rekomendasi adalah usulan otomatis dari data — sesuaikan dengan penilaian lapangan sebelum diteruskan. Kode ada di `laporan.js`; pustaka jsPDF/AutoTable (`vendor/`) dan font Carlito (`fonts/`, lisensi SIL OFL) disimpan di repositori sendiri dan baru dimuat saat tombol diklik.
+Batas waktu: Kritis maks. 6 jam, Waspada 24 jam, Pantau pemantauan rutin. Kode ada di `laporan.js`; pustaka jsPDF/AutoTable (`vendor/`), font Carlito (`fonts/`, lisensi SIL OFL) dan peta dasar daratan Natural Earth (`data/peta_dasar/`, domain publik) disimpan di repositori sendiri dan baru dimuat saat tombol diklik.
 
 ### B9. Waktu, cek langsung & uji otomatis
 - Semua waktu di dashboard ditampilkan dalam **WIB**, juga bila komputer pengguna memakai WITA/WIT.
