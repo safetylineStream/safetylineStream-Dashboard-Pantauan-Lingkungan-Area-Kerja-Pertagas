@@ -1353,9 +1353,9 @@
     }
     rows.sort((a, b) => URUT[b.status] - URUT[a.status]);
     const nPantau = rows.filter(r => r.status === 'pantau').length, utama = rows.filter(r => URUT[r.status] >= 2), tampil = utama.length ? utama : rows;
-    if (tampil.length) L.tabelV2(['No', 'Area', 'Status', 'Situasi', 'Langkah yang diminta', 'Penanggung jawab', 'Batas waktu'],
-      tampil.map((r, i) => [String(i + 1), { content: r.k, bold: true }, { badge: r.status }, `${r.kat}: ${kecil(r.apa)}`, r.aksi, `Manager ${r.k}`, r.target]),
-      [8, 13, 24, 0, 52, 20, 19], { size: 8, sorot: i => tampil[i].status === 'kritis' });
+    if (tampil.length) L.tabelV2(['No', 'Area', 'Status', 'Situasi', 'Langkah yang diminta', 'Batas waktu'],
+      tampil.map((r, i) => [String(i + 1), { content: r.k, bold: true }, { badge: r.status }, `${r.kat}: ${kecil(r.apa)}`, r.aksi, r.target]),
+      [8, 13, 24, 0, 62, 20], { size: 8, sorot: i => tampil[i].status === 'kritis' });
     else L.para('Tidak ada langkah khusus; pemantauan rutin tetap berjalan.', { indent: 0 });
     if (utama.length && nPantau) L.catatan(`Selain itu ada ${nPantau} hal berstatus Pantau yang cukup ditangani lewat pemantauan rutin di masing-masing area (rinciannya di laporan area).`);
 
@@ -1365,7 +1365,8 @@
     L.penutup(PENUTUP);
 
     // LAMPIRAN
-    if (BOT - L.y < 120) L.halamanBaru(); else L.y += 4; // lampiran langsung menyusul bila halaman masih lapang
+    // LAMPIRAN A & B: satu halaman terakhir
+    L.halamanBaru();
     L.subjudul('Lampiran A — Mengapa setiap area mendapat status tersebut');
     L.tabelV2(['Area', 'Status', 'Skor risiko', 'Penjelasan'], ord.map(a => {
       const u = a.semua[0];
