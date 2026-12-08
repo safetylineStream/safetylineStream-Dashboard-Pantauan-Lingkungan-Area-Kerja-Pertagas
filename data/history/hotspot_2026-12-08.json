@@ -68,40 +68,6 @@
 }
 },
 {
-"lat": -2.63066,
-"lon": 104.10658,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-07T06:50:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 13:50:00",
-"prov": "Sumatera Selatan",
-"kab": "Musi Banyuasin",
-"kec": "Sungai Lilin",
-"desa": "Pinang Banjar",
-"jarak_km": 0.39,
-"area": "OCSA",
-"aset": "Segment 8 KP 129-102",
-"jenis_aset": "pipa",
-"fasilitas": "Manifold KM 123+800",
-"jarak_fasilitas_km": 0.8,
-"status": "kritis",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.715,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.715,
-"30": 0.225,
-"50": 0.044,
-"20": 0.009
-}
-}
-},
-{
 "lat": 0.72765,
 "lon": 101.47151,
 "conf": "medium",
@@ -170,72 +136,6 @@
 }
 },
 {
-"lat": -3.40248,
-"lon": 103.86773,
-"conf": "medium",
-"sumber": "NASA-NOAA20",
-"waktu_utc": "2026-12-07T06:05:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 13:05:00",
-"prov": "Sumatera Selatan",
-"kab": "Muara Enim",
-"kec": "Gunung Megang",
-"desa": "Gunung Megang Luar",
-"jarak_km": 0.48,
-"area": "OSSA",
-"aset": "16\" RBT-BTG",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 5",
-"jarak_fasilitas_km": 73.7,
-"status": "kritis",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.982,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.982,
-"50": 0.015,
-"30": 0.003,
-"60": 0.001
-}
-}
-},
-{
-"lat": -0.04184,
-"lon": 117.40084,
-"conf": "medium",
-"sumber": "NASA-NOAA20",
-"waktu_utc": "2026-12-07T06:05:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 13:05:00",
-"prov": "Kalimantan Timur",
-"kab": "Kutai Kartanegara",
-"kec": "Marang Kayu",
-"desa": "Semangko",
-"jarak_km": 0.51,
-"area": "OKA",
-"aset": "Jalur Pipa OKA #19",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 113.8,
-"status": "kritis",
-"berulang_hari": 2,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.921,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.921,
-"30": 0.079
-}
-}
-},
-{
 "lat": 0.78773,
 "lon": 101.38905,
 "conf": "medium",
@@ -266,38 +166,6 @@
 "50": 0.092,
 "30": 0.031,
 "60": 0.011
-}
-}
-},
-{
-"lat": -0.04126,
-"lon": 117.39748,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-07T05:10:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 12:10:00",
-"prov": "Kalimantan Timur",
-"kab": "Kutai Kartanegara",
-"kec": "Marang Kayu",
-"desa": "Semangko",
-"jarak_km": 0.88,
-"area": "OKA",
-"aset": "Jalur Pipa OKA #19",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 113.8,
-"status": "kritis",
-"berulang_hari": 2,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.94,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.94,
-"30": 0.06
 }
 }
 },
@@ -370,38 +238,6 @@
 }
 },
 {
-"lat": -2.65271,
-"lon": 104.06184,
-"conf": "medium",
-"sumber": "NASA-NOAA20",
-"waktu_utc": "2026-12-07T06:05:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 13:05:00",
-"prov": "Sumatera Selatan",
-"kab": "Musi Banyuasin",
-"kec": "Babat Supat",
-"desa": "Suka Maju",
-"jarak_km": 1.68,
-"area": "OSSA",
-"aset": "20 Grisik - Pusri",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 4",
-"jarak_fasilitas_km": 1.9,
-"status": "waspada",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.904,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.904,
-"30": 0.096
-}
-}
-},
-{
 "lat": -3.4227,
 "lon": 103.86863,
 "conf": "medium",
@@ -430,39 +266,6 @@
 "persen": {
 "10": 0.999,
 "30": 0.001
-}
-}
-},
-{
-"lat": -2.65252,
-"lon": 104.05721,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-07T06:50:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 13:50:00",
-"prov": "Sumatera Selatan",
-"kab": "Musi Banyuasin",
-"kec": "Babat Supat",
-"desa": "Suka Maju",
-"jarak_km": 2.05,
-"area": "OSSA",
-"aset": "20 Grisik - Pusri",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 4",
-"jarak_fasilitas_km": 2.4,
-"status": "waspada",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.923,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.923,
-"30": 0.075,
-"20": 0.001
 }
 }
 },
@@ -497,39 +300,6 @@
 "30": 0.038,
 "50": 0.003,
 "60": 0.002
-}
-}
-},
-{
-"lat": -2.65074,
-"lon": 104.05621,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-07T06:50:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 13:50:00",
-"prov": "Sumatera Selatan",
-"kab": "Musi Banyuasin",
-"kec": "Babat Supat",
-"desa": "Suka Maju",
-"jarak_km": 2.27,
-"area": "OSSA",
-"aset": "20 Grisik - Pusri",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 4",
-"jarak_fasilitas_km": 2.6,
-"status": "waspada",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.908,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.908,
-"30": 0.069,
-"20": 0.024
 }
 }
 },
@@ -670,71 +440,6 @@
 }
 },
 {
-"lat": 0.12466,
-"lon": 117.39372,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-07T05:10:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 12:10:00",
-"prov": "Kalimantan Timur",
-"kab": "Kutai Timur",
-"kec": "Teluk Pandan",
-"desa": "Suka Rahmat",
-"jarak_km": 3.71,
-"area": "OKA",
-"aset": "Jalur Pipa OKA #18",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 131.5,
-"status": "pantau",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.996,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.996,
-"30": 0.004
-}
-}
-},
-{
-"lat": 0.12616,
-"lon": 117.39721,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-07T05:10:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 12:10:00",
-"prov": "Kalimantan Timur",
-"kab": "Kutai Timur",
-"kec": "Teluk Pandan",
-"desa": "Suka Rahmat",
-"jarak_km": 3.71,
-"area": "OKA",
-"aset": "Jalur Pipa OKA #18",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 131.7,
-"status": "pantau",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.987,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.987,
-"30": 0.013,
-"40": 0.0
-}
-}
-},
-{
 "lat": -1.05306,
 "lon": 116.90421,
 "conf": "medium",
@@ -764,38 +469,6 @@
 "10": 0.998,
 "30": 0.001,
 "50": 0.0
-}
-}
-},
-{
-"lat": 0.12552,
-"lon": 117.39301,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-07T05:10:00.000000Z",
-"waktu": "Senin, 07 Desember 2026 12:10:00",
-"prov": "Kalimantan Timur",
-"kab": "Kutai Timur",
-"kec": "Teluk Pandan",
-"desa": "Suka Rahmat",
-"jarak_km": 3.83,
-"area": "OKA",
-"aset": "Jalur Pipa OKA #18",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 131.6,
-"status": "pantau",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 1.0,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 1.0,
-"30": 0.0
 }
 }
 },
