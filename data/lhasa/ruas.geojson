@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[]}
+{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"LineString","coordinates":[[106.92892,-6.45853],[106.92747,-6.45712]]},"properties":{"area":"OWJA","aset":"Jalur Pipa OWJA #6","level":"rendah","km":0.22,"rasio":0.78,"ari":27.4,"ari95":35.3,"kerentanan":3,"produk":"besok"}}]}
