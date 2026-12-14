@@ -34,6 +34,40 @@
 }
 },
 {
+"lat": 1.67384,
+"lon": 101.47335,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:20:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:20:00",
+"prov": "Riau",
+"kab": "Kota Dumai",
+"kec": "Dumai Timur",
+"desa": "Kelurahan Tanjung Palas",
+"jarak_km": 0.13,
+"area": "ODA",
+"aset": "Metering Station Dumai",
+"jenis_aset": "fasilitas",
+"fasilitas": "Metering Station Dumai",
+"jarak_fasilitas_km": 0.1,
+"status": "kritis",
+"berulang_hari": 4,
+"persisten": true,
+"tutupan": {
+"kode": 50,
+"label": "Lahan terbangun (permukiman/industri)",
+"porsi": 0.73,
+"kategori": "non_vegetasi",
+"kategori_label": "Non-vegetasi (terbangun, terbuka, air)",
+"persen": {
+"50": 0.73,
+"30": 0.171,
+"10": 0.088,
+"60": 0.009
+}
+}
+},
+{
 "lat": 0.78901,
 "lon": 101.38862,
 "conf": "medium",
@@ -102,38 +136,6 @@
 }
 },
 {
-"lat": -0.04341,
-"lon": 117.40025,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-13T04:55:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 11:55:00",
-"prov": "Kalimantan Timur",
-"kab": "Kutai Kartanegara",
-"kec": "Marang Kayu",
-"desa": "Semangko",
-"jarak_km": 0.51,
-"area": "OKA",
-"aset": "Jalur Pipa OKA #19",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 113.6,
-"status": "kritis",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.938,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.938,
-"30": 0.062
-}
-}
-},
-{
 "lat": 5.22262,
 "lon": 97.06951,
 "conf": "medium",
@@ -164,38 +166,6 @@
 "30": 0.21,
 "90": 0.061,
 "50": 0.017
-}
-}
-},
-{
-"lat": -0.04398,
-"lon": 117.39859,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-13T04:55:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 11:55:00",
-"prov": "Kalimantan Timur",
-"kab": "Kutai Kartanegara",
-"kec": "Marang Kayu",
-"desa": "Semangko",
-"jarak_km": 0.66,
-"area": "OKA",
-"aset": "Jalur Pipa OKA #19",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 113.5,
-"status": "kritis",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.948,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.948,
-"30": 0.052
 }
 }
 },
@@ -234,6 +204,39 @@
 }
 },
 {
+"lat": -0.0053,
+"lon": 117.39035,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:18:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:18:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Ulu",
+"jarak_km": 1.03,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 117.4,
+"status": "waspada",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 30,
+"label": "Padang rumput/alang-alang",
+"porsi": 0.626,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"30": 0.626,
+"10": 0.343,
+"40": 0.031
+}
+}
+},
+{
 "lat": -6.18153,
 "lon": 106.35545,
 "conf": "medium",
@@ -264,6 +267,72 @@
 "10": 0.133,
 "30": 0.049,
 "80": 0.03
+}
+}
+},
+{
+"lat": 0.01387,
+"lon": 117.40495,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Ulu",
+"jarak_km": 1.37,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 119.9,
+"status": "waspada",
+"berulang_hari": 2,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.632,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.632,
+"30": 0.368
+}
+}
+},
+{
+"lat": -0.06935,
+"lon": 117.43275,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Semangko",
+"jarak_km": 1.4,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #20",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 112.0,
+"status": "waspada",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.838,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.838,
+"30": 0.125,
+"60": 0.037,
+"50": 0.0
 }
 }
 },
@@ -301,68 +370,99 @@
 }
 },
 {
-"lat": 0.00112,
-"lon": 117.41224,
+"lat": 0.01549,
+"lon": 117.40524,
 "conf": "medium",
-"sumber": "NASA-NOAA20",
-"waktu_utc": "2026-12-13T05:54:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 12:54:00",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:18:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:18:00",
 "prov": "Kalimantan Timur",
 "kab": "Kutai Kartanegara",
 "kec": "Marang Kayu",
 "desa": "Santan Ulu",
 "jarak_km": 1.48,
 "area": "OKA",
-"aset": "Jalur Pipa OKA #19",
+"aset": "Jalur Pipa OKA #18",
 "jenis_aset": "pipa",
 "fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 118.8,
+"jarak_fasilitas_km": 120.1,
 "status": "waspada",
-"berulang_hari": 3,
-"persisten": true,
+"berulang_hari": 2,
+"persisten": false,
 "tutupan": {
 "kode": 10,
 "label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.624,
+"porsi": 0.702,
 "kategori": "vegetasi_lebat",
 "kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
 "persen": {
-"10": 0.624,
-"30": 0.365,
-"20": 0.011
+"10": 0.702,
+"30": 0.298
 }
 }
 },
 {
-"lat": 0.00166,
-"lon": 117.41226,
+"lat": 0.00758,
+"lon": 117.40967,
 "conf": "medium",
 "sumber": "NASA-NOAA20",
-"waktu_utc": "2026-12-13T05:54:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 12:54:00",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
 "prov": "Kalimantan Timur",
 "kab": "Kutai Kartanegara",
 "kec": "Marang Kayu",
 "desa": "Santan Ulu",
-"jarak_km": 1.51,
+"jarak_km": 1.53,
 "area": "OKA",
 "aset": "Jalur Pipa OKA #19",
 "jenis_aset": "pipa",
 "fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 118.8,
+"jarak_fasilitas_km": 119.4,
 "status": "waspada",
 "berulang_hari": 3,
 "persisten": true,
 "tutupan": {
 "kode": 10,
 "label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.641,
+"porsi": 0.808,
 "kategori": "vegetasi_lebat",
 "kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
 "persen": {
-"10": 0.641,
-"30": 0.349,
-"20": 0.01
+"10": 0.808,
+"30": 0.187,
+"20": 0.005
+}
+}
+},
+{
+"lat": 0.01813,
+"lon": 117.40578,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:18:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:18:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Ulu",
+"jarak_km": 1.66,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #18",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 120.4,
+"status": "waspada",
+"berulang_hari": 2,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.781,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.781,
+"30": 0.219
 }
 }
 },
@@ -400,68 +500,135 @@
 }
 },
 {
-"lat": -0.01743,
-"lon": 117.38702,
+"lat": -0.01798,
+"lon": 117.38777,
 "conf": "medium",
 "sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-13T04:55:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 11:55:00",
+"waktu_utc": "2026-12-14T06:18:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:18:00",
 "prov": "Kalimantan Timur",
 "kab": "Kutai Kartanegara",
 "kec": "Marang Kayu",
 "desa": "Santan Ulu",
-"jarak_km": 1.87,
+"jarak_km": 1.82,
 "area": "OKA",
 "aset": "Jalur Pipa OKA #19",
 "jenis_aset": "pipa",
 "fasilitas": "LBCV 1 SENBAL",
 "jarak_fasilitas_km": 116.0,
 "status": "waspada",
-"berulang_hari": 1,
+"berulang_hari": 2,
 "persisten": false,
 "tutupan": {
 "kode": 30,
 "label": "Padang rumput/alang-alang",
-"porsi": 0.874,
+"porsi": 0.831,
 "kategori": "vegetasi_rendah",
 "kategori_label": "Vegetasi rendah (pertanian, rumput)",
 "persen": {
-"30": 0.874,
-"10": 0.124,
-"20": 0.001
+"30": 0.831,
+"10": 0.168,
+"20": 0.002
 }
 }
 },
 {
-"lat": -0.02043,
-"lon": 117.38688,
+"lat": -0.02031,
+"lon": 117.38736,
 "conf": "medium",
 "sumber": "NASA-NOAA20",
-"waktu_utc": "2026-12-13T05:54:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 12:54:00",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
 "prov": "Kalimantan Timur",
 "kab": "Kutai Kartanegara",
 "kec": "Marang Kayu",
 "desa": "Santan Ulu",
-"jarak_km": 2.01,
+"jarak_km": 1.95,
 "area": "OKA",
 "aset": "Jalur Pipa OKA #19",
 "jenis_aset": "pipa",
 "fasilitas": "LBCV 1 SENBAL",
 "jarak_fasilitas_km": 115.7,
 "status": "waspada",
-"berulang_hari": 1,
+"berulang_hari": 2,
 "persisten": false,
 "tutupan": {
 "kode": 30,
 "label": "Padang rumput/alang-alang",
-"porsi": 0.794,
+"porsi": 0.8,
 "kategori": "vegetasi_rendah",
 "kategori_label": "Vegetasi rendah (pertanian, rumput)",
 "persen": {
-"30": 0.794,
-"10": 0.201,
+"30": 0.8,
+"10": 0.194,
 "20": 0.005
+}
+}
+},
+{
+"lat": 0.00186,
+"lon": 117.4181,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Ulu",
+"jarak_km": 2.12,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 119.0,
+"status": "waspada",
+"berulang_hari": 4,
+"persisten": true,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.911,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.911,
+"30": 0.088,
+"20": 0.001
+}
+}
+},
+{
+"lat": -6.00398,
+"lon": 105.97917,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:16:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:16:00",
+"prov": "Banten",
+"kab": "Kota Cilegon",
+"kec": "Ciwandan",
+"desa": "Kubangsari",
+"jarak_km": 2.96,
+"area": "OWJA",
+"aset": "Jalur Pipa OWJA #26",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 22 Cisem",
+"jarak_fasilitas_km": 241.6,
+"status": "waspada",
+"berulang_hari": 5,
+"persisten": true,
+"tutupan": {
+"kode": 50,
+"label": "Lahan terbangun (permukiman/industri)",
+"porsi": 0.938,
+"kategori": "non_vegetasi",
+"kategori_label": "Non-vegetasi (terbangun, terbuka, air)",
+"persen": {
+"50": 0.938,
+"60": 0.025,
+"80": 0.017,
+"30": 0.011
 }
 }
 },
@@ -500,68 +667,36 @@
 }
 },
 {
-"lat": -0.90739,
-"lon": 117.14731,
+"lat": -6.01135,
+"lon": 105.97649,
 "conf": "medium",
-"sumber": "NASA-MODIS",
-"waktu_utc": "2026-12-13T07:54:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 14:54:00",
-"prov": "Ikn",
-"kab": "Kutai Kartanegara",
-"kec": "Samboja",
-"desa": "Kelurahan Handil Baru",
-"jarak_km": 3.82,
-"area": "OKA",
-"aset": "Pipa Senipah-Balikpapan #45",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:16:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:16:00",
+"prov": "Banten",
+"kab": "Kota Cilegon",
+"kec": "Ciwandan",
+"desa": "Kubangsari",
+"jarak_km": 3.57,
+"area": "OWJA",
+"aset": "Jalur Pipa OWJA #26",
 "jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 13.5,
+"fasilitas": "LBCV 22 Cisem",
+"jarak_fasilitas_km": 241.7,
 "status": "pantau",
-"berulang_hari": 1,
-"persisten": false,
+"berulang_hari": 5,
+"persisten": true,
 "tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.918,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"kode": 50,
+"label": "Lahan terbangun (permukiman/industri)",
+"porsi": 0.712,
+"kategori": "non_vegetasi",
+"kategori_label": "Non-vegetasi (terbangun, terbuka, air)",
 "persen": {
-"10": 0.918,
-"30": 0.081,
-"20": 0.001
-}
-}
-},
-{
-"lat": -1.12112,
-"lon": 116.92622,
-"conf": "medium",
-"sumber": "NASA-NOAA20",
-"waktu_utc": "2026-12-13T05:54:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 12:54:00",
-"prov": "Kalimantan Timur",
-"kab": "Kota Balikpapan",
-"kec": "Balikpapan Timur",
-"desa": "Kelurahan Lamaru",
-"jarak_km": 3.85,
-"area": "OKA",
-"aset": "Pipa Senipah-Balikpapan #28",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 3 SENBAL",
-"jarak_fasilitas_km": 4.1,
-"status": "pantau",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.949,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.949,
-"30": 0.051,
-"40": 0.0
+"50": 0.712,
+"10": 0.109,
+"80": 0.056,
+"40": 0.05
 }
 }
 },
@@ -595,6 +730,137 @@
 "10": 0.992,
 "30": 0.008,
 "50": 0.0
+}
+}
+},
+{
+"lat": 0.01553,
+"lon": 117.42919,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:18:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:18:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Tengah",
+"jarak_km": 3.87,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 120.8,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.906,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.906,
+"30": 0.094
+}
+}
+},
+{
+"lat": 0.01435,
+"lon": 117.43132,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Tengah",
+"jarak_km": 4.02,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 120.8,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.861,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.861,
+"30": 0.139
+}
+}
+},
+{
+"lat": -6.34068,
+"lon": 107.56177,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:16:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:16:00",
+"prov": "Jawa Barat",
+"kab": "Karawang",
+"kec": "Banyusari",
+"desa": "Cicinde Selatan",
+"jarak_km": 4.35,
+"area": "OWJA",
+"aset": "Jalur Pipa OWJA #21",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 22 Cisem",
+"jarak_fasilitas_km": 62.9,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 40,
+"label": "Lahan pertanian (sawah/tegalan)",
+"porsi": 0.888,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"40": 0.888,
+"10": 0.083,
+"50": 0.021,
+"30": 0.008
+}
+}
+},
+{
+"lat": 0.01491,
+"lon": 117.43501,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Tengah",
+"jarak_km": 4.41,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 121.0,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.883,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.883,
+"30": 0.117,
+"20": 0.0
 }
 }
 },
@@ -633,38 +899,6 @@
 }
 },
 {
-"lat": -2.96345,
-"lon": 104.425,
-"conf": "medium",
-"sumber": "NASA-NOAA21",
-"waktu_utc": "2026-12-13T06:35:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 13:35:00",
-"prov": "Sumatera Selatan",
-"kab": "Banyuasin",
-"kec": "Rantau Bayur",
-"desa": "Lebung",
-"jarak_km": 4.52,
-"area": "OSSA",
-"aset": "20 Grisik - Pusri",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 8",
-"jarak_fasilitas_km": 5.8,
-"status": "pantau",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.994,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.994,
-"30": 0.006
-}
-}
-},
-{
 "lat": 0.84832,
 "lon": 101.39169,
 "conf": "medium",
@@ -699,6 +933,103 @@
 }
 },
 {
+"lat": 0.01547,
+"lon": 117.43871,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Tengah",
+"jarak_km": 4.81,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 121.1,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.908,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.908,
+"30": 0.092,
+"20": 0.0
+}
+}
+},
+{
+"lat": 0.02046,
+"lon": 117.43651,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-14T06:18:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 13:18:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Tengah",
+"jarak_km": 4.84,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 121.6,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.817,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.817,
+"30": 0.183
+}
+}
+},
+{
+"lat": 0.01888,
+"lon": 117.43819,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-14T05:35:00.000000Z",
+"waktu": "Senin, 14 Desember 2026 12:35:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Tengah",
+"jarak_km": 4.93,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 121.5,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.753,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.753,
+"30": 0.247
+}
+}
+},
+{
 "lat": 0.01112,
 "lon": 117.44171,
 "conf": "medium",
@@ -716,7 +1047,7 @@
 "fasilitas": "LBCV 1 SENBAL",
 "jarak_fasilitas_km": 120.8,
 "status": "pantau",
-"berulang_hari": 2,
+"berulang_hari": 1,
 "persisten": false,
 "tutupan": {
 "kode": 10,
@@ -728,39 +1059,6 @@
 "10": 0.933,
 "30": 0.067,
 "20": 0.001
-}
-}
-},
-{
-"lat": -0.90904,
-"lon": 117.1363,
-"conf": "medium",
-"sumber": "NASA-MODIS",
-"waktu_utc": "2026-12-13T07:54:00.000000Z",
-"waktu": "Minggu, 13 Desember 2026 14:54:00",
-"prov": "Ikn",
-"kab": "Kutai Kartanegara",
-"kec": "Samboja",
-"desa": "Kelurahan Sanipah",
-"jarak_km": 4.97,
-"area": "OKA",
-"aset": "Pipa Senipah-Balikpapan #45",
-"jenis_aset": "pipa",
-"fasilitas": "LBCV 1 SENBAL",
-"jarak_fasilitas_km": 13.0,
-"status": "pantau",
-"berulang_hari": 1,
-"persisten": false,
-"tutupan": {
-"kode": 10,
-"label": "Tutupan pohon (hutan/kebun berkayu)",
-"porsi": 0.846,
-"kategori": "vegetasi_lebat",
-"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
-"persen": {
-"10": 0.846,
-"30": 0.153,
-"60": 0.001
 }
 }
 }
