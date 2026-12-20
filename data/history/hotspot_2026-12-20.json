@@ -1,0 +1,70 @@
+[
+{
+"lat": -1.24312,
+"lon": 116.81921,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-19T18:21:00.000000Z",
+"waktu": "Minggu, 20 Desember 2026 01:21:00",
+"prov": "Kalimantan Timur",
+"kab": "Kota Balikpapan",
+"kec": "Balikpapan Tengah",
+"desa": "Kelurahan Karang Jati",
+"jarak_km": 0.16,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #11",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 5 SENBAL",
+"jarak_fasilitas_km": 6.8,
+"status": "kritis",
+"berulang_hari": 4,
+"persisten": true,
+"tutupan": {
+"kode": 50,
+"label": "Lahan terbangun (permukiman/industri)",
+"porsi": 0.58,
+"kategori": "non_vegetasi",
+"kategori_label": "Non-vegetasi (terbangun, terbuka, air)",
+"persen": {
+"50": 0.58,
+"60": 0.282,
+"80": 0.089,
+"30": 0.037
+}
+}
+},
+{
+"lat": 5.22529,
+"lon": 97.09938,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-19T06:26:00.000000Z",
+"waktu": "Sabtu, 19 Desember 2026 13:26:00",
+"prov": "Aceh",
+"kab": "Kota Lhokseumawe",
+"kec": "Muara Satu",
+"desa": "Meuria Paloh",
+"jarak_km": 2.41,
+"area": "ONSA",
+"aset": "Jalur Pipa ONSA #2",
+"jenis_aset": "pipa",
+"fasilitas": "SM Arun",
+"jarak_fasilitas_km": 2.4,
+"status": "waspada",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 80,
+"label": "Badan air",
+"porsi": 0.577,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"80": 0.577,
+"10": 0.265,
+"30": 0.079,
+"50": 0.059
+}
+}
+}
+]
