@@ -1,0 +1,66 @@
+[
+{
+"lat": 0.07887,
+"lon": 117.39886,
+"conf": "medium",
+"sumber": "NASA-MODIS",
+"waktu_utc": "2026-12-21T08:02:00.000000Z",
+"waktu": "Senin, 21 Desember 2026 15:02:00",
+"prov": "Kalimantan Timur",
+"kab": "Kota Bontang",
+"kec": "Bontang Selatan",
+"desa": "Kelurahan Bontang Lestari",
+"jarak_km": 0.26,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #18",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 126.7,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.947,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.947,
+"30": 0.053
+}
+}
+},
+{
+"lat": -0.07652,
+"lon": 117.41622,
+"conf": "medium",
+"sumber": "NASA-MODIS",
+"waktu_utc": "2026-12-21T08:02:00.000000Z",
+"waktu": "Senin, 21 Desember 2026 15:02:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Semangko",
+"jarak_km": 0.29,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #20",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 110.6,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.841,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.841,
+"30": 0.159
+}
+}
+}
+]
