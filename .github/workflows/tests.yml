@@ -29,3 +29,5 @@ jobs:
       - run: python -m pytest tests -q
       - name: Uji rumusan klasifikasi multi-bahaya (klasifikasi.js)
         run: node tests/klasifikasi.test.js
+      - name: Uji penerima laporan verifikasi lapangan (Apps Script)
+        run: node tests/verifikasi.test.js

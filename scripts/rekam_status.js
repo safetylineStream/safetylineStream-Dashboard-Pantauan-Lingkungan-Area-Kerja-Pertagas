@@ -39,7 +39,7 @@ function main() {
   const pd = baca('data/peringatan_cuaca/peringatan.json');
   const r = K.hitung({
     data, lhasa: baca('data/lhasa/lhasa.json'), ruasLhasa: baca('data/lhasa/ruas.geojson'), terpadu,
-    dikenal: (dk && Array.isArray(dk.lokasi)) ? dk.lokasi : [], now: NOW,
+    dikenal: (dk && Array.isArray(dk.lokasi)) ? dk.lokasi : [], verifikasi: baca('data/verifikasi/verifikasi.json'), now: NOW,
     tambahan: { peringatan: pd, banjir: baca('data/banjir/banjir.json'), petir: baca('data/petir_model/petir.json'), gdacs: baca('data/gdacs/gdacs.json') },
   });
   const area = {};

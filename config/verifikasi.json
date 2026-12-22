@@ -1,0 +1,4 @@
+{
+  "_petunjuk": "Verifikasi lapangan hotspot. endpoint = URL Web App Apps Script (berakhiran /exec) dari scripts/verifikasi/verifikasi_apps_script.gs — lihat README bagian B8e. Kosong = tombol verifikasi di dashboard menampilkan petunjuk pemasangan. Aturan pengaruhnya ke status ada di klasifikasi.js (ATURAN.verifikasi).",
+  "endpoint": ""
+}
