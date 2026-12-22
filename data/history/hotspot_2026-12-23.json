@@ -1,0 +1,104 @@
+[
+{
+"lat": 5.22196,
+"lon": 97.07365,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-21T19:23:00.000000Z",
+"waktu": "Selasa, 22 Desember 2026 02:23:00",
+"prov": "Aceh",
+"kab": "Kota Lhokseumawe",
+"kec": "Muara Satu",
+"desa": "Meuria Paloh",
+"jarak_km": 0.38,
+"area": "ONSA",
+"aset": "Jalur Pipa ONSA #32",
+"jenis_aset": "pipa",
+"fasilitas": "SM Arun",
+"jarak_fasilitas_km": 0.4,
+"status": "kritis",
+"berulang_hari": 3,
+"persisten": true,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.768,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.768,
+"30": 0.139,
+"50": 0.089,
+"80": 0.004
+}
+}
+},
+{
+"lat": 5.2258,
+"lon": 97.07427,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-21T19:23:00.000000Z",
+"waktu": "Selasa, 22 Desember 2026 02:23:00",
+"prov": "Aceh",
+"kab": "Kota Lhokseumawe",
+"kec": "Muara Satu",
+"desa": "Meuria Paloh",
+"jarak_km": 0.55,
+"area": "ONSA",
+"aset": "Jalur Pipa ONSA #32",
+"jenis_aset": "pipa",
+"fasilitas": "SM Arun",
+"jarak_fasilitas_km": 0.6,
+"status": "kritis",
+"berulang_hari": 3,
+"persisten": true,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.555,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.555,
+"30": 0.279,
+"50": 0.141,
+"80": 0.024
+}
+}
+},
+{
+"lat": -6.97064,
+"lon": 110.52243,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-22T06:24:00.000000Z",
+"waktu": "Selasa, 22 Desember 2026 13:24:00",
+"prov": "Jawa Tengah",
+"kab": "Demak",
+"kec": "Sayung",
+"desa": "Karangasem",
+"jarak_km": 3.53,
+"area": "OEJA",
+"aset": "Pipa OEJA 12\"",
+"jenis_aset": "pipa",
+"fasilitas": "Arkof Station",
+"jarak_fasilitas_km": 3.8,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 40,
+"label": "Lahan pertanian (sawah/tegalan)",
+"porsi": 0.569,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"40": 0.569,
+"50": 0.295,
+"10": 0.101,
+"30": 0.029
+}
+}
+}
+]
