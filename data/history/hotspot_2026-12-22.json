@@ -62,5 +62,73 @@
 "30": 0.159
 }
 }
+},
+{
+"lat": 5.22196,
+"lon": 97.07365,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-21T19:23:00.000000Z",
+"waktu": "Selasa, 22 Desember 2026 02:23:00",
+"prov": "Aceh",
+"kab": "Kota Lhokseumawe",
+"kec": "Muara Satu",
+"desa": "Meuria Paloh",
+"jarak_km": 0.38,
+"area": "ONSA",
+"aset": "Jalur Pipa ONSA #32",
+"jenis_aset": "pipa",
+"fasilitas": "SM Arun",
+"jarak_fasilitas_km": 0.4,
+"status": "kritis",
+"berulang_hari": 4,
+"persisten": true,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.768,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.768,
+"30": 0.139,
+"50": 0.089,
+"80": 0.004
+}
+}
+},
+{
+"lat": 5.2258,
+"lon": 97.07427,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-21T19:23:00.000000Z",
+"waktu": "Selasa, 22 Desember 2026 02:23:00",
+"prov": "Aceh",
+"kab": "Kota Lhokseumawe",
+"kec": "Muara Satu",
+"desa": "Meuria Paloh",
+"jarak_km": 0.55,
+"area": "ONSA",
+"aset": "Jalur Pipa ONSA #32",
+"jenis_aset": "pipa",
+"fasilitas": "SM Arun",
+"jarak_fasilitas_km": 0.6,
+"status": "kritis",
+"berulang_hari": 4,
+"persisten": true,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.555,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.555,
+"30": 0.279,
+"50": 0.141,
+"80": 0.024
+}
+}
 }
 ]
