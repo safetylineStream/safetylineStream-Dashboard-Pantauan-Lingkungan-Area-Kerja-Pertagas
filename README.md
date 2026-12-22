@@ -280,6 +280,47 @@ Tombol hitam **↓ Unduh …(PDF)** di samping filter kepercayaan hotspot membua
 
 Batas waktu: Kritis maks. 6 jam, Waspada 24 jam, Pantau pemantauan rutin. Kode ada di `laporan.js`; pustaka jsPDF/AutoTable (`vendor/`), font Carlito (`fonts/`, lisensi SIL OFL) dan peta dasar daratan Natural Earth (`data/peta_dasar/`, domain publik) disimpan di repositori sendiri dan baru dimuat saat tombol diklik.
 
+### B8d. Laporan harian otomatis ke Telegram (07:00 WIB)
+
+Workflow **Laporan Harian ke Telegram** memperbarui semua data, membuat 9 PDF (rangkuman direksi + 8 area) dengan `laporan.js` yang sama dengan tombol unduh, lalu mengirim teks briefing dan seluruh PDF ke grup Telegram pada pukul 07:00 WIB. Area baru otomatis ikut.
+
+**Langkah 1 — Buat bot (±2 menit).** Di Telegram buka **@BotFather** (centang biru) → kirim `/newbot` → isi nama (mis. *Pertagas Waspada*) dan username berakhiran `bot`. BotFather memberi **token**. Token = kunci bot: jangan dibagikan atau ditulis di repositori/chat.
+
+**Langkah 2 — Masukkan bot ke grup & ambil ID grup.**
+1. Tambahkan bot sebagai anggota grup, lalu kirim `/start@username_bot_anda` di grup.
+2. Di browser buka `https://api.telegram.org/bot<TOKEN>/getUpdates` (ganti `<TOKEN>`).
+3. Cari `"chat":{"id":-100…`. Angka itu, **termasuk tanda minus**, adalah ID grup.
+
+**Langkah 3 — Simpan di GitHub.** Repositori → **Settings → Secrets and variables → Actions → New repository secret**, buat dua:
+
+| Name | Secret |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | token dari langkah 1 |
+| `TELEGRAM_CHAT_ID` | ID grup dari langkah 2 (beberapa grup: pisahkan dengan koma; topik tertentu: `idgrup:idtopik`) |
+
+**Langkah 4 — Coba.** **Actions → Laporan Harian ke Telegram → Run workflow** → *kirim sekarang*. Laporan masuk ke grup setelah data selesai diperbarui (paling lama ±20 menit). *Uji tanpa kirim* hanya membuat PDF tanpa mengirim.
+
+**Langkah 5 — Pasang pemicu tepat waktu.** Jadwal GitHub sering telat berjam-jam, jadi pemicunya memakai Google Apps Script (gratis).
+1. GitHub → foto profil → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. *Repository access*: **Only select repositories** → repositori ini. *Permissions → Repository permissions → Actions*: **Read and write**. Catat tanggal kedaluwarsanya.
+2. Buka **script.google.com → New project**, hapus isinya, tempel isi `scripts/laporan_harian/pemicu_apps_script.gs`, simpan.
+3. **Project Settings (ikon gerigi) → Script Properties → Add script property**: `GITHUB_TOKEN` = token dari nomor 1.
+4. Kembali ke editor, pilih fungsi **pasangPemicu** → **Run** → setujui izin. Cukup sekali.
+5. Pilih **picuLaporan** → **Run** untuk menguji (sebelum pukul 12:00 WIB; akan mengirim laporan hari itu bila belum terkirim).
+
+Google memicu antara 06:00–06:30, data diperbarui, lalu workflow menunggu sampai 07:00. Jadwal GitHub (01:23–05:23 WIB) tetap terpasang sebagai cadangan; penanda harian mencegah kiriman dobel. Bila token GitHub kedaluwarsa, Google mengirim email galat: buat token baru dan ganti `GITHUB_TOKEN`.
+
+| Gejala | Solusi |
+|---|---|
+| `chat not found` | ID grup salah/kurang tanda minus, atau bot belum masuk grup |
+| `Unauthorized` | Token bot salah atau sudah diganti |
+| "perbarui secret TELEGRAM_CHAT_ID" di log | Grup berubah menjadi supergrup; ulangi langkah 2 |
+| `getUpdates` kosong | Kirim lagi `/start@username_bot_anda` di grup, lalu muat ulang |
+| Ada catatan "pembaruan data pagi ini belum masuk" | Sumber data gagal diperbarui; laporan memakai data terakhir. Cek workflow **Update Data Harian** |
+
+PDF tidak disimpan di GitHub karena repositori ini publik.
+
+---
+
 ### B9. Waktu, cek langsung & uji otomatis
 - Semua waktu di dashboard ditampilkan dalam **WIB**, juga bila komputer pengguna memakai WITA/WIT.
 - Browser pengguna mengecek langsung **gempa terbaru BMKG** tiap 10 menit dan **cuaca/kualitas udara** titik pantau saat tab wilayah dibuka. Bila cek langsung gagal (mis. jaringan kantor memblokir), dashboard otomatis memakai data terjadwal dan menuliskannya.
