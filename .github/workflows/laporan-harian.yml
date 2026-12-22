@@ -1,0 +1,115 @@
+name: Laporan Harian ke Telegram
+
+# Setiap hari 07:00 WIB: memperbarui data, membuat seluruh laporan PDF (rangkuman direksi + tiap area) dengan
+# laporan.js yang sama dengan tombol unduh, lalu mengirimnya ke grup Telegram.
+# Pemicu utama: Google Apps Script (scripts/laporan_harian/pemicu_apps_script.gs), 06:00-06:30 WIB.
+# Jadwal di bawah hanya CADANGAN: jadwal GitHub sering telat berjam-jam, jadi dipasang lebih awal lalu menunggu.
+# Jam GitHub = UTC: 18:23, 19:53, 21:23, 22:23 UTC = 01:23, 02:53, 04:23, 05:23 WIB.
+# PDF sengaja TIDAK disimpan sebagai artifact/commit karena repositori ini publik.
+on:
+  schedule:
+    - cron: "23 18,21,22 * * *"
+    - cron: "53 19 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Pilih tindakan"
+        type: choice
+        options:
+          - kirim sekarang
+          - uji tanpa kirim
+          - terjadwal
+        default: kirim sekarang
+
+permissions:
+  contents: read
+  actions: write   # menjalankan workflow pembaruan data
+
+concurrency:
+  group: laporan-harian
+  cancel-in-progress: false
+
+env:
+  MODE: ${{ inputs.mode || 'terjadwal' }}
+  OUT: /tmp/laporan_keluar
+
+jobs:
+  laporan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Tentukan jadwal
+        id: jadwal
+        run: node scripts/laporan_harian/jadwal.js
+
+      # penanda "sudah terkirim hari ini" supaya pemicu cadangan tidak mengirim dua kali
+      - name: Cek apakah laporan hari ini sudah terkirim
+        id: penanda
+        if: steps.jadwal.outputs.aksi == 'jalan'
+        uses: actions/cache/restore@v5
+        with:
+          path: penanda.txt
+          key: laporan-terkirim-${{ steps.jadwal.outputs.tanggal }}
+          lookup-only: true
+
+      - name: Putuskan
+        id: lanjut
+        env:
+          AKSI: ${{ steps.jadwal.outputs.aksi }}
+          SUDAH: ${{ steps.penanda.outputs.cache-hit }}
+        run: |
+          if [ "$AKSI" = "berhenti" ] || [ "$SUDAH" = "true" ]; then echo "Tidak ada yang perlu dikirim."; echo "ya=false" >> "$GITHUB_OUTPUT"
+          else echo "ya=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Tunggu 06:20 WIB
+        if: steps.lanjut.outputs.ya == 'true' && steps.jadwal.outputs.segarkan != ''
+        run: |
+          d=$(( $(date -d "${{ steps.jadwal.outputs.segarkan }}" +%s) - $(date +%s) ))
+          if [ "$d" -gt 0 ]; then echo "Menunggu $((d/60)) menit"; sleep "$d"; fi
+
+      - name: Perbarui semua data
+        if: steps.lanjut.outputs.ya == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KIRIM: ${{ steps.jadwal.outputs.kirim }}
+        run: node scripts/laporan_harian/segarkan.js
+        continue-on-error: true
+
+      - name: Ambil data terbaru
+        if: steps.lanjut.outputs.ya == 'true'
+        run: git fetch -q --depth=1 origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
+
+      - name: Buat seluruh laporan PDF
+        if: steps.lanjut.outputs.ya == 'true'
+        timeout-minutes: 12
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core@1.66.1
+          node scripts/laporan_harian/buat.js || { echo "Percobaan ulang..."; sleep 15; node scripts/laporan_harian/buat.js; }
+
+      - name: Tunggu 07:00 WIB
+        if: steps.lanjut.outputs.ya == 'true' && steps.jadwal.outputs.kirim != ''
+        run: |
+          d=$(( $(date -d "${{ steps.jadwal.outputs.kirim }}" +%s) - $(date +%s) ))
+          if [ "$d" -gt 0 ]; then echo "Menunggu $d detik"; sleep "$d"; fi
+
+      - name: Kirim ke grup Telegram
+        id: kirim
+        if: steps.lanjut.outputs.ya == 'true' && env.MODE != 'uji tanpa kirim'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELAT: ${{ steps.jadwal.outputs.telat }}
+        run: node scripts/laporan_harian/kirim_telegram.js
+
+      - name: Catat sudah terkirim
+        if: always() && steps.kirim.outputs.terkirim == 'true' && env.MODE == 'terjadwal'
+        run: date > penanda.txt
+      - uses: actions/cache/save@v5
+        if: always() && steps.kirim.outputs.terkirim == 'true' && env.MODE == 'terjadwal'
+        with:
+          path: penanda.txt
+          key: laporan-terkirim-${{ steps.jadwal.outputs.tanggal }}
