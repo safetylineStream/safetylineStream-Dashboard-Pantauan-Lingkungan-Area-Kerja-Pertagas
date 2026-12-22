@@ -534,6 +534,52 @@ div.tile{cursor:default}
 @media (max-width:1100px){.brief{grid-template-columns:1fr}.brief .act{flex-direction:row;flex-wrap:wrap;min-width:0}}
 @media (max-width:560px){.brief h2{font-size:19px}.pg{padding:7px 10px;font-size:12.5px}.hist{grid-template-columns:44px minmax(0,1fr)}.hist .sum{display:none}}
 @media print{.pages-row,.brief .act,.pi .loc button{display:none!important}.hal[hidden]{display:block!important}}
+.vf-btns{display:inline-flex;gap:6px;flex-wrap:wrap}.vf-btns.sm{gap:4px}
+.vf-b{border-radius:8px;padding:5px 10px;font-weight:700;font-size:12px;cursor:pointer;border:1px solid;white-space:nowrap;line-height:1.2}
+.vf-btns.sm .vf-b{padding:3px 8px;font-size:11.5px}
+.vf-b.vf-api{background:color-mix(in srgb,var(--critical) 10%,var(--surface));border-color:color-mix(in srgb,var(--critical) 45%,transparent);color:var(--critical)}
+.vf-b.vf-bukan{background:color-mix(in srgb,var(--good) 10%,var(--surface));border-color:color-mix(in srgb,var(--good) 45%,transparent);color:color-mix(in srgb,var(--good) 75%,var(--ink))}
+.vf-b:hover{filter:brightness(.96)}.vf-b:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.vf-chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}.vf-chip.sm{font-size:11px;padding:1px 7px}
+.vf-chip.vf-api{background:color-mix(in srgb,var(--critical) 14%,transparent);color:var(--critical)}
+.vf-chip.vf-bukan{background:color-mix(in srgb,var(--good) 14%,transparent);color:color-mix(in srgb,var(--good) 70%,var(--ink))}
+.vf-done{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.vf-meta{color:var(--muted);font-size:11.5px}
+.vf-ulang,.lnk{background:none;border:0;padding:0;color:var(--brand);font-weight:600;font-size:12px;cursor:pointer;text-decoration:underline}
+.vf-pop{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface-2);border:1px dashed var(--axis)}
+.vf-pop.done{border-style:solid}.vf-pop.done.vf-bukan{border-color:color-mix(in srgb,var(--good) 45%,transparent)}.vf-pop.done.vf-api{border-color:color-mix(in srgb,var(--critical) 45%,transparent)}
+.vf-pop .vf-row{margin-top:6px}
+.vf-kpi{padding:10px 14px 0;grid-template-columns:repeat(4,minmax(0,1fr))}.vf-kpi .tile{box-shadow:none}
+tr.vf-mati td{opacity:.55}
+.vf-pin{width:20px;height:20px;border-radius:50%;background:var(--surface);border:2px solid var(--muted);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted);box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.vf-pin.api{border-color:var(--critical)}
+.vf-dlg{border:0;border-radius:14px;padding:0;width:min(560px,94vw);max-height:92vh;background:var(--surface);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.vf-dlg::backdrop{background:rgba(10,17,29,.45)}
+.vf-dlg-in{padding:16px 18px;display:flex;flex-direction:column}
+.vf-dlg-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.vf-dlg-hd h3{margin:0;font-size:16px}
+.vf-x{background:none;border:0;font-size:22px;line-height:1;cursor:pointer;color:var(--muted)}
+.vf-hs{background:var(--surface-2);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.45}
+.vf-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.vf-seg button{border-radius:10px;padding:11px 10px;font-weight:700;font-size:13.5px;border:2px solid var(--grid);background:var(--surface);cursor:pointer;color:var(--ink-2)}
+.vf-seg button.vf-api.on{border-color:var(--critical);color:var(--critical);background:color-mix(in srgb,var(--critical) 8%,var(--surface))}
+.vf-seg button.vf-bukan.on{border-color:var(--good);color:color-mix(in srgb,var(--good) 70%,var(--ink));background:color-mix(in srgb,var(--good) 8%,var(--surface))}
+.vf-lbl{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin:10px 0 4px}
+.vf-kat{display:flex;flex-wrap:wrap;gap:6px}
+.vf-kat button{border-radius:999px;padding:6px 12px;font-size:12.5px;border:1px solid var(--axis);background:var(--surface);cursor:pointer;color:var(--ink);text-align:left}
+.vf-kat button small{display:block;font-size:10.5px;color:var(--muted);font-weight:500}
+.vf-kat button.on{background:var(--ink);color:var(--page);border-color:var(--ink)}.vf-kat button.on small{color:var(--page);opacity:.75}
+.vf-efek{margin-top:10px;font-size:12.5px;line-height:1.45;padding:8px 10px;border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 6%,transparent);border-radius:0 8px 8px 0}
+.vf-dlg textarea,.vf-dlg input:not([type=checkbox]){width:100%;box-sizing:border-box;border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px;background:var(--surface);color:var(--ink)}
+.vf-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vf-ingat{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);margin-top:4px}
+.vf-msg{min-height:18px;font-size:12.5px;font-weight:600;color:var(--critical);margin-top:8px}
+.vf-dlg-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.vf-dlg-ft button{border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.vf-primary{background:var(--navy,var(--brand));color:#fff;border:0}.vf-primary.danger{background:var(--critical)}.vf-primary:disabled{opacity:.45;cursor:not-allowed}
+.vf-dlg .warn{margin-top:10px}
+@media (max-width:720px){#vfKpi.vf-kpi{grid-template-columns:1fr 1fr!important}#vfKpi .tile .hint{display:none}
+  #vfTable thead{display:none}#vfTable,#vfTable tbody{display:block;width:100%;min-width:0!important}
+  #vfTable tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:10px 12px;border-bottom:1px solid var(--grid)}
+  #vfTable td{display:block;padding:0!important;border:0!important}#vfTable td.vf-full{flex-basis:100%}#vfTable td.num::before{content:'R '}
+  .vf-2{grid-template-columns:1fr}.vf-seg button{font-size:12.5px;padding:10px 6px}}
 </style>
 </head>
 <body>
@@ -601,7 +647,7 @@ div.tile{cursor:default}
       <details class="klas-info"><summary>Cara status dihitung</summary>
       <ul>
         <li><b>Skor risiko R = P × K.</b> P (1–5) = peluang bahaya benar-benar mengenai aset dalam 24–72 jam; K (1–5) = konsekuensi bila aset terkena. Kritis R 15–25 · Waspada 8–14 · Pantau 3–7 · Normal 1–2. Status area = skor tertinggi di area itu; status satu area tidak memengaruhi area lain. Bila ≥ 2 jenis bahaya berstatus Waspada berdekatan (≤ 5 km), status naik satu tingkat.</li>
-        <li><b>Api &amp; Udara — hotspot:</b> jarak ke aset hanya titik awal (≤ 0,5 km = 4 · ≤ 1 km = 3 · ≤ 3 km = 2 · ≤ 5 km = 1), lalu dikoreksi keyakinan satelit (±1), kondisi kering (+1), hujan (−1), klaster ≥ 3 titik (+1), berulang ≥ 3 hari (−2) dan tutupan lahan (vegetasi lebat +1; kawasan terbangun/terbuka/air = sumber panas non-vegetasi, P maks. 2). Pipa tertanam K = 2, fasilitas ≤ 1 km K = 4. Sumber panas yang sudah diverifikasi (config/sumber_panas_dikenal.json) P = 1. Kualitas udara tidak sehat K = 2.</li>
+        <li><b>Api &amp; Udara — hotspot:</b> jarak ke aset hanya titik awal (≤ 0,5 km = 4 · ≤ 1 km = 3 · ≤ 3 km = 2 · ≤ 5 km = 1), lalu dikoreksi keyakinan satelit (±1), kondisi kering (+1), hujan (−1), klaster ≥ 3 titik (+1), berulang ≥ 3 hari (−2) dan tutupan lahan (vegetasi lebat +1; kawasan terbangun/terbuka/air = sumber panas non-vegetasi, P maks. 2). Pipa tertanam K = 2, fasilitas ≤ 1 km K = 4. <b>Verifikasi lapangan:</b> bukan titik api → P = 1 (flare & kegiatan industri: semua deteksi dalam 750 m selama 180 hari; lainnya hanya deteksi yang sudah ada saat dicek), terverifikasi titik api → P minimal 4 selama 3 hari. Kualitas udara tidak sehat K = 2.</li>
         <li><b>Tanah &amp; Longsor — model terpadu per titik 250 m:</b> kerentanan (geologi zona PVMBG, lereng Copernicus DEM, tutupan lahan ESA WorldCover; bobot SNI 13-7124-2005) × pemicu hujan anteseden (model LHASA), dengan zona prakiraan PVMBG sebagai tingkat minimum saat hujan memicu. Sangat tinggi P 5 · tinggi 4 · sedang 3 · rendah 2 · zona PVMBG belum terpicu 1; pipa K = 3, fasilitas K = 4.</li>
         <li><b>Hujan, Petir &amp; Banjir:</b> peringatan dini BMKG yang poligonnya mengenai aset P = 3 (<i>Severe/Extreme</i> 4), K = 2 · banjir sungai model GloFAS di sel sungai yang dilalui pipa: tinggi/sedang/rendah P = 4/3/2, K = 3 · potensi petir model <b>hanya di stasiun kompresor, metering &amp; booster</b>: tinggi P = 3, K = 2 · siklon tropis GDACS P = 3–5, K = 3 · hujan lebat/angin kencang K = 2. Modul ini tidak ikut aturan kenaikan gabungan.</li>
         <li><b>Gempa &amp; Tsunami:</b> gempa M ≥ 5 dalam 72 jam menurut jarak ke aset (P 1–5), berpotensi tsunami P = 5, K = 3; gunung api GDACS dekat aset P 1–3.</li>
@@ -668,6 +714,18 @@ div.tile{cursor:default}
       <button type="button" data-k="semua">≤ 25 km · semua tersimpan</button>
     </div>
     <div class="tbl"><table id="hsTable"></table></div>
+    </div>
+  </details>
+  <details class="card sec fold" id="vfCard" open>
+    <summary><h3 id="vfTitle">Verifikasi lapangan hotspot</h3><span class="chev" aria-hidden="true"></span></summary>
+    <div class="fold-body">
+    <div class="note" id="vfNote"></div>
+    <section class="kpis tiles vf-kpi" id="vfKpi"></section>
+    <div class="sub-tabs" id="vfTabs">
+      <button type="button" data-k="tunggu" class="on">Menunggu verifikasi</button>
+      <button type="button" data-k="riwayat">Riwayat laporan</button>
+    </div>
+    <div class="tbl"><table id="vfTable"></table></div>
     </div>
   </details>
     <details class="card sec fold" id="aqCard" open>
@@ -806,7 +864,7 @@ div.tile{cursor:default}
     <details class="klas-info"><summary>Cara status dihitung</summary>
       <ul>
         <li><b>Skor risiko R = P × K.</b> P (1–5) = peluang bahaya benar-benar mengenai aset dalam 24–72 jam; K (1–5) = konsekuensi bila aset terkena. Kritis R 15–25 · Waspada 8–14 · Pantau 3–7 · Normal 1–2. Status area = skor tertinggi di area itu; status satu area tidak memengaruhi area lain. Bila ≥ 2 jenis bahaya berstatus Waspada berdekatan (≤ 5 km), status naik satu tingkat.</li>
-        <li><b>Api &amp; Udara — hotspot:</b> jarak ke aset hanya titik awal (≤ 0,5 km = 4 · ≤ 1 km = 3 · ≤ 3 km = 2 · ≤ 5 km = 1), lalu dikoreksi keyakinan satelit (±1), kondisi kering (+1), hujan (−1), klaster ≥ 3 titik (+1), berulang ≥ 3 hari (−2) dan tutupan lahan (vegetasi lebat +1; kawasan terbangun/terbuka/air = sumber panas non-vegetasi, P maks. 2). Pipa tertanam K = 2, fasilitas ≤ 1 km K = 4. Sumber panas yang sudah diverifikasi (config/sumber_panas_dikenal.json) P = 1. Kualitas udara tidak sehat K = 2.</li>
+        <li><b>Api &amp; Udara — hotspot:</b> jarak ke aset hanya titik awal (≤ 0,5 km = 4 · ≤ 1 km = 3 · ≤ 3 km = 2 · ≤ 5 km = 1), lalu dikoreksi keyakinan satelit (±1), kondisi kering (+1), hujan (−1), klaster ≥ 3 titik (+1), berulang ≥ 3 hari (−2) dan tutupan lahan (vegetasi lebat +1; kawasan terbangun/terbuka/air = sumber panas non-vegetasi, P maks. 2). Pipa tertanam K = 2, fasilitas ≤ 1 km K = 4. <b>Verifikasi lapangan:</b> bukan titik api → P = 1 (flare & kegiatan industri: semua deteksi dalam 750 m selama 180 hari; lainnya hanya deteksi yang sudah ada saat dicek), terverifikasi titik api → P minimal 4 selama 3 hari. Kualitas udara tidak sehat K = 2.</li>
         <li><b>Tanah &amp; Longsor — model terpadu per titik 250 m:</b> kerentanan (geologi zona PVMBG, lereng Copernicus DEM, tutupan lahan ESA WorldCover; bobot SNI 13-7124-2005) × pemicu hujan anteseden (model LHASA), dengan zona prakiraan PVMBG sebagai tingkat minimum saat hujan memicu. Sangat tinggi P 5 · tinggi 4 · sedang 3 · rendah 2 · zona PVMBG belum terpicu 1; pipa K = 3, fasilitas K = 4.</li>
         <li><b>Hujan, Petir &amp; Banjir:</b> peringatan dini BMKG yang poligonnya mengenai aset P = 3 (<i>Severe/Extreme</i> 4), K = 2 · banjir sungai model GloFAS di sel sungai yang dilalui pipa: tinggi/sedang/rendah P = 4/3/2, K = 3 · potensi petir model <b>hanya di stasiun kompresor, metering &amp; booster</b>: tinggi P = 3, K = 2 · siklon tropis GDACS P = 3–5, K = 3 · hujan lebat/angin kencang K = 2. Modul ini tidak ikut aturan kenaikan gabungan.</li>
         <li><b>Gempa &amp; Tsunami:</b> gempa M ≥ 5 dalam 72 jam menurut jarak ke aset (P 1–5), berpotensi tsunami P = 5, K = 3; gunung api GDACS dekat aset P 1–3.</li>
@@ -828,6 +886,25 @@ div.tile{cursor:default}
   <footer id="foot"></footer>
 </div>
 
+<dialog id="vfDlg" class="vf-dlg" aria-labelledby="vfDlgTitle">
+  <form method="dialog" class="vf-dlg-in" onsubmit="return false">
+    <div class="vf-dlg-hd"><h3 id="vfDlgTitle">Hasil verifikasi lapangan</h3><button type="button" class="vf-x" aria-label="Tutup" onclick="this.closest('dialog').close()">×</button></div>
+    <div id="vfDlgBody"></div>
+    <div class="vf-dlg-ft"><button type="button" onclick="this.closest('dialog').close()">Batal</button><button type="button" id="vfKirim" class="vf-primary">Kirim laporan</button></div>
+  </form>
+</dialog>
+<dialog id="vfBatalDlg" class="vf-dlg" aria-labelledby="vfBatalTitle">
+  <form method="dialog" class="vf-dlg-in" onsubmit="return false">
+    <div class="vf-dlg-hd"><h3 id="vfBatalTitle">Batalkan laporan verifikasi (HSSE)</h3><button type="button" class="vf-x" aria-label="Tutup" onclick="this.closest('dialog').close()">×</button></div>
+    <div id="vfBatalInfo" class="vf-hs"></div>
+    <div class="vf-meta" style="margin:6px 0 10px">Setelah dibatalkan, hotspot di lokasi ini kembali dinilai seperti biasa. Laporan tetap tercatat di Google Sheet.</div>
+    <label class="vf-lbl" for="vfBatalOleh">Nama / jabatan HSSE</label><input id="vfBatalOleh" maxlength="60">
+    <label class="vf-lbl" for="vfBatalAlasan">Alasan pembatalan</label><input id="vfBatalAlasan" maxlength="200" placeholder="mis. salah titik, flare sudah tidak beroperasi">
+    <label class="vf-lbl" for="vfBatalPin">PIN HSSE</label><input id="vfBatalPin" type="password" autocomplete="off">
+    <div class="vf-msg" id="vfBatalMsg" role="status"></div>
+    <div class="vf-dlg-ft"><button type="button" onclick="this.closest('dialog').close()">Tutup</button><button type="button" id="vfBatalKirim" class="vf-primary danger">Batalkan laporan</button></div>
+  </form>
+</dialog>
 <script>
 const AREA_COLORS=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
 const STATUS={
@@ -853,7 +930,7 @@ const LOADERR={};          // berkas data yang gagal dimuat → ditampilkan, tid
 const LIVE={gempa:null,gempaErr:null,wx:{},wxErr:null};  // hasil cek langsung dari browser (opsional)
 const GT_LV=['tinggi','bandang','menengah','rendah','sangat_rendah'];
 const GT_INFO={tinggi:{label:'Tinggi',v:'--critical'},bandang:{label:'Berpotensi banjir bandang',v:'--quake'},menengah:{label:'Menengah',v:'--serious'},rendah:{label:'Rendah',v:'--warning'},sangat_rendah:{label:'Sangat rendah',v:'--axis'}};
-const state={tab:OV,hal:'ikhtisar',conf:'all',eqTab:'terkini',hsRad:'nilai',ls:'hari_ini',gtSeg:'prakiraan',mgt:'hari_ini',pt:'hari_ini'};
+const state={tab:OV,hal:'ikhtisar',conf:'all',eqTab:'terkini',hsRad:'nilai',ls:'hari_ini',gtSeg:'prakiraan',mgt:'hari_ini',pt:'hari_ini',vf:'tunggu'};
 const LS_LV=['tinggi','sedang','rendah'];
 const LS_INFO={tinggi:{label:'Tinggi',icon:'▲',v:'--critical'},sedang:{label:'Sedang',icon:'◆',v:'--serious'},rendah:{label:'Rendah',icon:'●',v:'--warning'}};
 const LS_PROD={hari_ini:'hari ini',besok:'besok'};
@@ -873,7 +950,7 @@ async function loadData(){
    DIKENAL=(dk&&Array.isArray(dk.lokasi))?dk.lokasi:[];TL={ring:tr,koridor:tk};}
   [PD,PDG,BJ,GD,GDG,PT,TP,TPR,RIW]=await Promise.all([getJSON('data/peringatan_cuaca/peringatan.json'),getJSON('data/peringatan_cuaca/poligon.geojson'),
     getJSON('data/banjir/banjir.json'),getJSON('data/gdacs/gdacs.json'),getJSON('data/gdacs/geometri.geojson'),getJSON('data/petir_model/petir.json'),
-    getJSON('data/lhasa/terpadu.json'),getJSON('data/lhasa/terpadu_ruas.geojson'),getJSON('data/history/status_area.json')]);
+    getJSON('data/lhasa/terpadu.json'),getJSON('data/lhasa/terpadu_ruas.geojson'),getJSON('data/history/status_area.json'),vfMuat()]);
   // lewat tengah malam sebelum workflow berikutnya: produk "besok" sudah menjadi hari ini
   [LS,TP,PT].forEach(geserHari);
   for(const [X,F] of [[LS,LSR],[TP,TPR]])if(X?._geser&&F?.features)F.features=F.features.filter(f=>f.properties?.produk==='besok').map(f=>({...f,properties:{...f.properties,produk:'hari_ini'}}));
@@ -888,8 +965,7 @@ async function loadData(){
   AREAS=Object.keys(DATA.areas||ASSETS.areas||{});
   if(!DATA.areas)DATA.areas=ASSETS.areas||{};
   AREAS.forEach((k,i)=>areaColor[k]=AREA_COLORS[i%AREA_COLORS.length]);
-  try{KLAS=window.KlasifikasiWaspada?KlasifikasiWaspada.hitung({data:DATA,lhasa:LS,ruasLhasa:LSR,terpadu:TP,dikenal:DIKENAL,now:new Date(),tambahan:{peringatan:PD,banjir:BJ,petir:PT,gdacs:GD}}):null;}
-  catch(e){console.error('klasifikasi',e);KLAS=null;LOADERR['klasifikasi status (klasifikasi.js)']=e.message;}
+  hitungKlas();
 }
 function geserHari(X){
   const P=X&&X.produk,h=P&&P.hari_ini,b=P&&P.besok,today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jakarta'});
@@ -1102,14 +1178,14 @@ function initMap(){
   layers.gtZona=L.layerGroup();layers.gtPrak=L.layerGroup().addTo(map);
   layers.bj=L.layerGroup().addTo(map);layers.pd=L.layerGroup().addTo(map);layers.gd=L.layerGroup().addTo(map);
   layers.ls=L.layerGroup();layers.hs=L.layerGroup().addTo(map);layers.eq=L.layerGroup().addTo(map);layers.wx=L.layerGroup().addTo(map);
-  layers.mgt=L.layerGroup().addTo(map);layers.pt=L.layerGroup().addTo(map);
+  layers.mgt=L.layerGroup().addTo(map);layers.pt=L.layerGroup().addTo(map);layers.vf=L.layerGroup().addTo(map);
   // Tutupan lahan: peta ESA WorldCover 10 m (WMS Terrascope), ruas koridor pipa per kelas, dan penutupan lahan KLHK bila layanannya tersedia
   map.createPane('lc');map.getPane('lc').style.zIndex=250;
   const wms=TL.ring?.wms||{url:'https://services.terrascope.be/wms/v2',layer:'WORLDCOVER_2021_MAP',layer_cadangan:'WORLDCOVER_2020_MAP'};
   layers.wc=L.tileLayer.wms(wms.url,{layers:wms.layer,format:'image/png',transparent:true,opacity:.6,maxZoom:18,pane:'lc',attribution:'ESA WorldCover 2021 (CC BY 4.0) · Terrascope'});
   {let err=0;layers.wc.on('tileerror',()=>{if(++err===4&&wms.layer_cadangan&&layers.wc.wmsParams.layers!==wms.layer_cadangan)layers.wc.setParams({layers:wms.layer_cadangan});});}
   layers.tlKor=L.layerGroup();
-  const ov={'Jalur pipa':layers.pipa,'Fasilitas':layers.fas,'Hotspot':layers.hs,'Gempa':layers.eq,
+  const ov={'Jalur pipa':layers.pipa,'Fasilitas':layers.fas,'Hotspot':layers.hs,'Verifikasi lapangan hotspot':layers.vf,'Gempa':layers.eq,
     'Gerakan tanah terpadu (model)':layers.mgt,'Prakiraan gerakan tanah PVMBG (bulan ini)':layers.gtPrak,'Zona kerentanan gerakan tanah PVMBG':layers.gtZona,'Indikasi longsor LHASA (rincian)':layers.ls,'Label cuaca':layers.wx,
     'Peringatan dini cuaca (BMKG)':layers.pd,'Petir di stasiun (model)':layers.pt,'Banjir sungai (model GloFAS)':layers.bj,'Siklon & gunung api (GDACS)':layers.gd,
     'Tutupan lahan — peta ESA WorldCover 10 m':layers.wc,'Tutupan lahan — sepanjang koridor pipa':layers.tlKor};
@@ -1151,7 +1227,7 @@ function fitArea(anim){if(map&&lastBounds&&lastBounds.isValid())map.fitBounds(la
 // Leaflet mengabaikan setView/fitBounds selama animasi zoom berjalan → tunggu selesai; ukur ulang wadah (peta bisa baru dipindah halaman)
 function petaSiap(fn){if(!map)return;map.invalidateSize({pan:false});if(map._animatingZoom)map.once('zoomend',()=>fn());else fn();}
 // Filter cepat lapisan peta (sinkron dengan kontrol lapisan Leaflet)
-const QUICK=[['pipa','Jalur pipa',['pipa']],['fas','Aset/fasilitas',['fas']],['hs','Hotspot',['hs']],['mgt','Gerakan tanah terpadu',['mgt']],['gt','Zona PVMBG',['gtPrak','gtZona']],['ls','Longsor LHASA',['ls']],['pd','Peringatan BMKG',['pd']],['pt','Petir stasiun',['pt']],['bj','Banjir sungai',['bj']],['eq','Gempa',['eq']],['gd','Siklon/GDACS',['gd']],['lc','Tutupan lahan',['wc','tlKor']]];
+const QUICK=[['pipa','Jalur pipa',['pipa']],['fas','Aset/fasilitas',['fas']],['hs','Hotspot',['hs','vf']],['mgt','Gerakan tanah terpadu',['mgt']],['gt','Zona PVMBG',['gtPrak','gtZona']],['ls','Longsor LHASA',['ls']],['pd','Peringatan BMKG',['pd']],['pt','Petir stasiun',['pt']],['bj','Banjir sungai',['bj']],['eq','Gempa',['eq']],['gd','Siklon/GDACS',['gd']],['lc','Tutupan lahan',['wc','tlKor']]];
 function renderMapTools(){
   if(!map){$('#mapTools').innerHTML='';return;}
   const on=keys=>keys.some(k=>layers[k]&&map.hasLayer(layers[k]));
@@ -1210,9 +1286,10 @@ function drawMap(fit){
   const order={luar:0,normal:1,pantau:2,waspada:3,kritis:4};
   hotspots().slice().sort((a,b)=>order[hsSt(a)]-order[hsSt(b)]).forEach(h=>{
     // hotspot berulang: cincin putus-putus gelap · non-vegetasi: isian pucat (sumber panas industri/kota)
-    const st=hsSt(h),nv=h.risiko?.nonVegetasi;
-    L.circleMarker([h.lat,h.lon],{radius:st==='luar'?4:7,weight:h.persisten?2.5:2,color:h.persisten?css('--ink'):css('--surface'),dashArray:h.persisten?'3 2':null,fillColor:css((STATUS[st]||STATUS.luar).v),fillOpacity:nv?.45:.95})
-      .bindPopup(hsPopup(h)).addTo(layers.hs);
+    // terverifikasi bukan api: pucat + cincin hijau · terverifikasi api: cincin merah tebal
+    const st=hsSt(h),nv=h.risiko?.nonVegetasi,vf=h.risiko?.verif;
+    L.circleMarker([h.lat,h.lon],{radius:st==='luar'?4:7,weight:vf?3:h.persisten?2.5:2,color:vf?css(vf.hasil==='api'?'--critical':'--good'):h.persisten?css('--ink'):css('--surface'),dashArray:!vf&&h.persisten?'3 2':null,fillColor:css((STATUS[st]||STATUS.luar).v),fillOpacity:vf?.hasil==='bukan_api'?.35:nv?.45:.95})
+      .bindPopup(()=>hsPopup(h),{maxWidth:360}).addTo(layers.hs);
   });
   quakes('all').forEach(g=>{
     const c=css(g.tsunami?'--critical':'--quake'),old=(eqAge(g)??1e9)>GEMPA_BARU_JAM;
@@ -1224,6 +1301,7 @@ function drawMap(fit){
   });
   safe('lapisan tambahan',drawTambahan);
   safe('lapisan terpadu & petir',drawW2);
+  safe('lapisan verifikasi',drawVF);
   {const b=pipa.getBounds();layers.fas.eachLayer(l=>b.extend(l.getLatLng()));lastBounds=b;}
   if(fit)fitArea();
   let lg=(isOV()?AREAS:[state.tab]).map(k=>`<span><i class="line" style="background:${css(areaColor[k])}"></i>${k}</span>`).join('');
@@ -1435,7 +1513,7 @@ function hsPopup(h){
     ['Fasilitas terdekat',h.fasilitas?`${esc(h.fasilitas)} (${fmt(h.jarak_fasilitas_km,1)} km)`:''],
     ['Lokasi',esc([h.desa,h.kec,h.kab,h.prov].filter(x=>x&&x!=='-').join(', '))],
     ['Koordinat',`${h.lat}, ${h.lon} · <a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${+h.lat},${+h.lon}">Google Maps</a>`],
-    ['Sumber data',esc(DATA.hotspot?.sumber||'')]])+
+    ['Sumber data',esc(DATA.hotspot?.sumber||'')]])+vfBlokPopup(h)+
     `<div class="warn">Titik panas dari satelit — <b>bukan konfirmasi kebakaran</b>.${h.risiko?.nonVegetasi?' Lokasi didominasi lahan non-vegetasi: kemungkinan sumber panas industri/kota — cukup konfirmasi, bukan mobilisasi.':' Verifikasi lapangan sesuai status.'}${h.persisten?' Titik ini berulang di lokasi sama; periksa apakah sumber panas tetap (flare/industri) atau kebakaran berkelanjutan.':''}</div></div>`;
 }
 function eqPopup(g){
@@ -1515,9 +1593,9 @@ function renderHsTable(){
   $('#hsTitle').textContent=`Hotspot dekat aset${isOV()?'':' '+state.tab}`;
   $('#hsNote').textContent=`${fmt(dekat.length)} hotspot ≤ ${rp} km (dinilai risiko${nnv?` · ${nnv} di lahan non-vegetasi`:''}${nrep?` · ${nrep} berulang di lokasi sama`:''}) · ${fmt(all.length)} hotspot ≤ ${keep} km · `+
     `${nilai?'urut skor risiko':'urut jarak'} · ${DATA.hotspot?.periode_jam||24} jam s.d. ${when(DATA.hotspot?.diperbarui)}. Klik baris untuk menuju lokasi di peta.`;
-  $('#hsTable').innerHTML=`<thead><tr><th>Status</th><th class="num">R</th><th class="num">Jarak (km)</th>${isOV()?'<th>Wilayah</th>':''}<th>Tutupan lahan</th><th>Aset terdekat</th><th>Fasilitas terdekat</th><th>Lokasi</th><th>Satelit</th><th>Kepercayaan</th><th>Akuisisi (WIB)</th><th>Berulang</th><th>Koordinat</th></tr></thead><tbody>`+
-    (hs.length?hs.map((h,i)=>`<tr data-i="${i}" style="cursor:pointer"><td>${badge(hsSt(h))}</td><td class="num">${hsR(h)??'–'}</td><td class="num">${fmt(h.jarak_km,2)}</td>${isOV()?`<td>${esc(h.area)}</td>`:''}<td>${h.tutupan?lahanTxt(h.tutupan):'–'}</td><td>${esc(h.aset)}</td><td>${h.fasilitas?`${esc(h.fasilitas)} (${fmt(h.jarak_fasilitas_km,1)} km)`:'–'}</td><td>${esc([h.desa,h.kec,h.kab,h.prov].filter(x=>x&&x!=='-').join(', '))}</td><td>${esc(h.sumber)}</td><td>${esc(h.conf)}</td><td style="white-space:nowrap">${esc(hsTime(h))}</td><td>${h.persisten?`↻ ${h.berulang_hari} hari`:(h.berulang_hari>1?`${h.berulang_hari} hari`:'–')}</td><td>${+h.lat}, ${+h.lon}</td></tr>`).join('')
-    :`<tr><td colspan="13" class="empty">✓ Tidak ada hotspot dalam radius ${nilai?rp:keep} km dari aset${isOV()?'':' '+state.tab} pada periode ini.</td></tr>`)+'</tbody>';
+  $('#hsTable').innerHTML=`<thead><tr><th>Status</th><th class="num">R</th><th class="num">Jarak (km)</th>${isOV()?'<th>Wilayah</th>':''}<th>Tutupan lahan</th><th>Aset terdekat</th><th>Fasilitas terdekat</th><th>Lokasi</th><th>Satelit</th><th>Kepercayaan</th><th>Akuisisi (WIB)</th><th>Berulang</th><th>Koordinat</th><th>Verifikasi lapangan</th></tr></thead><tbody>`+
+    (hs.length?hs.map((h,i)=>`<tr data-i="${i}" style="cursor:pointer"><td>${badge(hsSt(h))}</td><td class="num">${hsR(h)??'–'}</td><td class="num">${fmt(h.jarak_km,2)}</td>${isOV()?`<td>${esc(h.area)}</td>`:''}<td>${h.tutupan?lahanTxt(h.tutupan):'–'}</td><td>${esc(h.aset)}</td><td>${h.fasilitas?`${esc(h.fasilitas)} (${fmt(h.jarak_fasilitas_km,1)} km)`:'–'}</td><td>${esc([h.desa,h.kec,h.kab,h.prov].filter(x=>x&&x!=='-').join(', '))}</td><td>${esc(h.sumber)}</td><td>${esc(h.conf)}</td><td style="white-space:nowrap">${esc(hsTime(h))}</td><td>${h.persisten?`↻ ${h.berulang_hari} hari`:(h.berulang_hari>1?`${h.berulang_hari} hari`:'–')}</td><td>${+h.lat}, ${+h.lon}</td><td>${vfTombol(h,{kecil:true})||'–'}</td></tr>`).join('')
+    :`<tr><td colspan="14" class="empty">✓ Tidak ada hotspot dalam radius ${nilai?rp:keep} km dari aset${isOV()?'':' '+state.tab} pada periode ini.</td></tr>`)+'</tbody>';
   document.querySelectorAll('#hsTable tbody tr[data-i]').forEach(el=>el.onclick=()=>{const h=hs[+el.dataset.i];focusMap(h.lat,h.lon,13,hsPopup(h));});
 }
 
@@ -1798,7 +1876,7 @@ function pindahPeta(){
   if(mc.parentElement!==slot){slot.appendChild(mc);if(map)setTimeout(()=>{map.invalidateSize();},30);}
 }
 // lapisan peta mengikuti halaman (tetap bisa diubah lewat tombol lapisan)
-const PRESET={ikhtisar:['pipa','fas','hs','eq','mgt','pd','bj','gd','pt'],api:['pipa','fas','hs','wx'],air:['pipa','fas','pd','bj','gd','pt','wx'],tanah:['pipa','fas','mgt','gtPrak'],gempa:['pipa','fas','eq','gd']};
+const PRESET={ikhtisar:['pipa','fas','hs','vf','eq','mgt','pd','bj','gd','pt'],api:['pipa','fas','hs','vf','wx'],air:['pipa','fas','pd','bj','gd','pt','wx'],tanah:['pipa','fas','mgt','gtPrak'],gempa:['pipa','fas','eq','gd']};
 function terapkanPreset(){
   if(!map)return;const on=PRESET[state.hal];if(!on)return;
   for(const [k,l] of Object.entries(layers)){if(['wc','tlKor','klhk'].includes(k)||!l)continue;
@@ -1822,7 +1900,8 @@ function semuaTemuan(area){
 function saran(t){
   const s=t.status,cepat=s==='kritis'?'≤ 6 jam':'≤ 24 jam';
   switch(t.jenis){
-    case 'hotspot':return t.ref?.risiko?.nonVegetasi||t.ref?.persisten?`Konfirmasi sekali ${cepat}; bila sumber panas tetap (flare/industri), catat di daftar sumber panas dikenal.`:`Ground check ${cepat}; bila api nyata koordinasi Manggala Agni/BPBD, siagakan regu & APAR.`;
+    case 'hotspot':if(t.ref?.risiko?.verif)return t.ref.risiko.verif.hasil==='api'?'Api terkonfirmasi: koordinasi Manggala Agni/BPBD, siagakan regu & APAR, pantau jarak api ke ROW/fasilitas.':'Terverifikasi bukan titik api — tidak perlu tindakan; laporkan ulang bila kondisi berubah.';
+      return t.ref?.risiko?.nonVegetasi||t.ref?.persisten?`Konfirmasi sekali ${cepat}; bila sumber panas tetap (flare/industri), tekan "Bukan titik api".`:`Ground check ${cepat}; bila api nyata koordinasi Manggala Agni/BPBD, siagakan regu & APAR.`;
     case 'gerakan_tanah':return t.tingkat==='zona'?'Pantau curah hujan; siapkan patroli lereng bila hujan lebat.':`Patroli lereng/ROW ${cepat}: cek retakan, amblesan, patok miring, rembesan; dokumentasikan.`;
     case 'banjir':return 'Cek crossing sungai, erosi tebing & SBV terdampak; patroli saat puncak debit.';
     case 'cuaca_ekstrem':return 'Tunda pekerjaan luar ruang/ketinggian di wilayah peringatan sampai berakhir.';
@@ -2002,7 +2081,7 @@ function renderPrio(){
   if(!t.length){el.innerHTML='<div class="empty">✓ Tidak ada temuan berstatus Pantau ke atas.</div>';return;}
   el.innerHTML=tampil.map((x,i)=>{const f=x.fokus,ok=f&&Number.isFinite(+f.lat);
     return `<div class="pi ${stCls(x.status)}"><div class="top">${badge(x.status==='normal'?null:x.status)}<b>${x.area}</b>${IKON[x.klaster]||''}<span style="color:var(--ink-2)">${esc(JENIS_LBL[x.jenis]||x.jenis)}</span><span style="margin-left:auto;color:var(--muted)">R ${x.R}</span></div>
-      <div class="t">${esc(x.teks)}</div><div class="sar">${esc(saran(x))}</div>
+      <div class="t">${esc(x.teks)}</div><div class="sar">${esc(saran(x))}</div>${x.jenis==='hotspot'&&x.ref?`<div class="vf-row" style="margin-top:6px">${vfTombol(x.ref,{kecil:true})}</div>`:''}
       ${f?`<div class="loc">${ok?`<code>${(+f.lat).toFixed(5)}, ${(+f.lon).toFixed(5)}</code>`:''}<button type="button" class="go" data-i="${i}">↗ Peta</button>${ok?`<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${+f.lat},${+f.lon}" title="Buka di Google Maps">Maps ↗</a><a href="#" data-salin="${esc(lokasiUrl(f))}" title="Salin tautan lokasi untuk dibagikan">Salin tautan</a>`:''}</div>`:''}</div>`;}).join('');
   el.querySelectorAll('.go').forEach(b=>b.onclick=()=>fokusTemuan(tampil[+b.dataset.i]));
 }
@@ -2261,12 +2340,202 @@ async function liveChecks(){
   renderLive(g||w);
 }
 
+/* ================= Verifikasi lapangan hotspot =================
+ * Tombol cepat "Terverifikasi titik api" / "Bukan titik api" di popup hotspot, tabel hotspot, daftar prioritas
+ * dan kartu Verifikasi lapangan. Laporan dikirim ke Apps Script (config/verifikasi.json → endpoint), dicatat
+ * di Google Sheet, lalu disalin workflow ke data/verifikasi/verifikasi.json. Pengaruh ke status: klasifikasi.js. */
+const VF={endpoint:'',daftar:[],live:false,galat:null,diperbarui:null,lokal:[]};
+const VF_KAT={
+  bukan_api:[['flare','Flare','sumber tetap'],['industri','Kegiatan industri','pabrik, PLTU, kilang · sumber tetap'],['pembakaran_terkendali','Pembakaran terkendali','sampah/lahan yang diawasi'],['tidak_ditemukan','Tidak ditemukan api/asap',''],['lainnya','Lainnya','jelaskan di catatan']],
+  api:[['api_aktif','Api aktif',''],['padam','Sudah padam',''],['bekas_terbakar','Bekas terbakar','']]};
+const VF_HASIL={api:{lbl:'Terverifikasi titik api',ikon:'🔥',cls:'vf-api'},bukan_api:{lbl:'Bukan titik api',ikon:'✓',cls:'vf-bukan'}};
+const vfLS={get:k=>{try{return localStorage.getItem('waspada.vf.'+k)||'';}catch(e){return '';}},set:(k,v)=>{try{v?localStorage.setItem('waspada.vf.'+k,v):localStorage.removeItem('waspada.vf.'+k);}catch(e){}}};
+const vfKatLbl=k=>KlasifikasiWaspada.labelKategori(k);
+function vfTgl(iso,jamJuga){const t=Date.parse(iso);if(!Number.isFinite(t))return '–';
+  return new Date(t).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',...(jamJuga?{hour:'2-digit',minute:'2-digit'}:{})})+(jamJuga?' WIB':'');}
+
+async function vfMuat(){
+  const [cfg,repo]=await Promise.all([getJSON('config/verifikasi.json'),getJSON('data/verifikasi/verifikasi.json')]);
+  VF.endpoint=String(cfg?.endpoint||'').trim();
+  VF.daftar=(repo?.verifikasi)||[];VF.diperbarui=repo?.diperbarui||null;VF.live=false;VF.galat=null;
+  if(!VF.endpoint)return;
+  try{
+    const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),7000);
+    const r=await fetch(VF.endpoint+(VF.endpoint.includes('?')?'&':'?')+'aksi=daftar&_='+Date.now(),{signal:ctl.signal,cache:'no-store'});clearTimeout(t);
+    const js=await r.json();if(!js.ok)throw new Error(js.pesan||'ditolak');
+    VF.daftar=js.verifikasi||[];VF.diperbarui=js.diperbarui;VF.live=true;
+  }catch(e){VF.galat=e.name==='AbortError'?'waktu habis':(e.message||String(e));}
+}
+function vfSemua(){ // laporan server + yang baru dikirim dari perangkat ini (belum tersalin)
+  const ids=new Set(VF.daftar.map(v=>String(v.id)));
+  return [...VF.daftar,...VF.lokal.filter(v=>!ids.has(String(v.id)))];
+}
+function hitungKlas(){
+  try{KLAS=window.KlasifikasiWaspada?KlasifikasiWaspada.hitung({data:DATA,lhasa:LS,ruasLhasa:LSR,terpadu:TP,dikenal:DIKENAL,verifikasi:vfSemua(),now:new Date(),tambahan:{peringatan:PD,banjir:BJ,petir:PT,gdacs:GD}}):null;}
+  catch(e){console.error('klasifikasi',e);KLAS=null;LOADERR['klasifikasi status (klasifikasi.js)']=e.message;}
+}
+const vfId=h=>KlasifikasiWaspada.idHotspot(h);
+const vfCari=id=>hotspots().find(h=>vfId(h)===id);
+function vfStatusLaporan(v){
+  if(v.status==='dibatalkan')return {k:'batal',lbl:'Dibatalkan'};
+  const s=KlasifikasiWaspada.verifBerlakuSampai(v);
+  return s!=null&&Date.now()>s?{k:'habis',lbl:'Kedaluwarsa'}:{k:'aktif',lbl:'Berlaku s.d. '+vfTgl(new Date(s).toISOString())};
+}
+function vfChip(v,kecil){const H=VF_HASIL[v.hasil]||VF_HASIL.bukan_api;
+  return `<span class="vf-chip ${H.cls}${kecil?' sm':''}" title="${esc(H.lbl)} — ${esc(vfKatLbl(v.kategori))}${v.pelapor?' · '+esc(v.pelapor):''} · ${vfTgl(v.waktu,true)}">${H.ikon} ${kecil?(v.hasil==='api'?'Api':'Bukan api'):esc(H.lbl)} · ${esc(vfKatLbl(v.kategori))}</span>`;}
+/** Tombol cepat untuk satu hotspot (dipakai di popup, tabel, prioritas). */
+function vfTombol(h,opsi={}){
+  if(!h||h.status==='luar')return '';
+  const v=h.risiko?.verif,id=esc(vfId(h));
+  if(v)return `<span class="vf-done">${vfChip(v,opsi.kecil)}${opsi.kecil?'':` <span class="vf-meta">${esc(v.pelapor||'')} · ${vfTgl(v.waktu,true)}</span>`} <button type="button" class="vf-ulang" data-vf="ulang" data-hid="${id}" title="Kirim laporan baru bila kondisi berubah">ubah</button></span>`;
+  return `<span class="vf-btns${opsi.kecil?' sm':''}"><button type="button" class="vf-b vf-api" data-vf="api" data-hid="${id}" title="Hasil cek lapangan: ada titik api">🔥 ${opsi.kecil?'Api':'Terverifikasi titik api'}</button><button type="button" class="vf-b vf-bukan" data-vf="bukan_api" data-hid="${id}" title="Hasil cek lapangan: bukan titik api berbahaya (flare, kegiatan industri, dll.)">✓ ${opsi.kecil?'Bukan api':'Bukan titik api'}</button></span>`;
+}
+function vfBlokPopup(h){
+  if(!h||h.status==='luar')return '';
+  const v=h.risiko?.verif;
+  if(v){const s=vfStatusLaporan(v);
+    return `<div class="vf-pop done ${VF_HASIL[v.hasil]?.cls||''}"><div><b>${VF_HASIL[v.hasil]?.ikon} Verifikasi lapangan: ${esc(VF_HASIL[v.hasil]?.lbl||'')}</b> — ${esc(vfKatLbl(v.kategori))}</div>
+      <div class="vf-meta">${esc(v.pelapor||'')} · ${vfTgl(v.waktu,true)} · ${esc(s.lbl)}${v.tetap?' · sumber panas tetap (radius 750 m)':''}${v.catatan?`<br>“${esc(v.catatan)}”`:''}</div>
+      <div class="pop-act"><button type="button" class="vf-ulang" data-vf="ulang" data-hid="${esc(vfId(h))}">Kirim laporan baru</button></div></div>`;}
+  return `<div class="vf-pop"><b>Hasil cek lapangan</b> <span class="vf-meta">— satu klik setelah petugas memeriksa titik ini</span><div class="vf-row">${vfTombol(h)}</div></div>`;
+}
+
+/* ---------- dialog laporan ---------- */
+let vfDraft=null;
+function vfBuka(h,hasil){
+  if(!h){toast('Hotspot tidak ditemukan pada data saat ini');return;}
+  const prev=h.risiko?.verif;
+  vfDraft={h,hasil:hasil==='ulang'?(prev?.hasil||'bukan_api'):hasil,kategori:hasil==='api'?'api_aktif':null};
+  const d=$('#vfDlg');vfIsi();
+  if(d.showModal){if(!d.open)d.showModal();}else d.setAttribute('open','');
+}
+function vfEfek(){
+  const D=vfDraft,A=KlasifikasiWaspada.ATURAN.verifikasi,B=A.berlakuHari;
+  if(!D.kategori)return '<span class="vf-meta">Pilih keterangan di atas.</span>';
+  const sampai=d=>vfTgl(new Date(Date.now()+d*864e5).toISOString());
+  if(D.hasil==='api')return `<b>Skor hotspot naik</b> (P minimal ${A.Papi}) untuk deteksi dalam ${fmt(A.radiusKm.sesaat*1000)} m selama ${B.api} hari (s.d. ${sampai(B.api)}). Segera koordinasi Manggala Agni/BPBD bila api mendekati ROW/fasilitas.`;
+  if(A.kategoriTetap.includes(D.kategori))return `<b>Sumber panas tetap</b>: semua deteksi dalam ${fmt(A.radiusKm.tetap*1000)} m dari titik ini tidak lagi menaikkan status selama ${B.tetap} hari (s.d. ${sampai(B.tetap)}), lalu perlu dicek ulang. Deteksi di luar radius tetap dinilai normal.`;
+  return `<b>Hanya deteksi yang sudah ada saat ini</b> yang dianggap bukan titik api (${B.sesaat} hari). Deteksi baru sesudah laporan ini tetap memicu peringatan.`;
+}
+function vfIsi(){
+  const D=vfDraft,h=D.h,b=$('#vfDlgBody'),aktif=!!VF.endpoint;
+  b.innerHTML=`<div class="vf-hs"><b>${esc(h.area)}</b> · hotspot ${fmt(h.jarak_km,2)} km dari ${esc(h.aset)}${h.fasilitas?` · ${esc(h.fasilitas)} ${fmt(h.jarak_fasilitas_km,1)} km`:''}<br>
+      <span class="vf-meta">${esc(h.sumber)} · ${esc(hsTime(h))} · ${(+h.lat).toFixed(5)}, ${(+h.lon).toFixed(5)}${h.tutupan?' · '+esc(String(h.tutupan.label||'').split(' (')[0]):''}${h.persisten?` · berulang ${h.berulang_hari} hari`:''}</span></div>
+    <div class="vf-seg">${['api','bukan_api'].map(k=>`<button type="button" data-hasil="${k}" class="${VF_HASIL[k].cls}${D.hasil===k?' on':''}">${VF_HASIL[k].ikon} ${k==='api'?'Terverifikasi titik api':'Tidak terverifikasi / bukan titik api'}</button>`).join('')}</div>
+    <div class="vf-lbl">Keterangan</div>
+    <div class="vf-kat">${VF_KAT[D.hasil].map(([k,l,s])=>`<button type="button" data-kat="${k}" class="${D.kategori===k?'on':''}">${l}${s?`<small>${s}</small>`:''}</button>`).join('')}</div>
+    <div class="vf-efek">${vfEfek()}</div>
+    <label class="vf-lbl" for="vfCat">Catatan <span class="vf-meta">(opsional, mis. "flare SM Arun", "pembakaran sampah warga")</span></label>
+    <textarea id="vfCat" maxlength="300" rows="2"></textarea>
+    <div class="vf-2"><div><label class="vf-lbl" for="vfPel">Pelapor (nama / jabatan)</label><input id="vfPel" maxlength="60" autocomplete="name" placeholder="mis. Spv HSSE ONSA" value="${esc(vfLS.get('pelapor'))}"></div>
+      <div><label class="vf-lbl" for="vfPin">PIN petugas</label><input id="vfPin" type="password" inputmode="numeric" autocomplete="current-password" value="${esc(vfLS.get('pin'))}"><label class="vf-ingat"><input type="checkbox" id="vfIngat" ${vfLS.get('pin')?'checked':''}> ingat di perangkat ini</label></div></div>
+    ${aktif?'':`<div class="warn">Penerima laporan belum dipasang, jadi laporan belum bisa dikirim. Pemilik dashboard perlu memasang Apps Script (README bagian B8e) lalu mengisi <code>config/verifikasi.json</code>.</div>`}
+    <div class="vf-msg" id="vfMsg" role="status"></div>`;
+  $('#vfKirim').disabled=!aktif||!D.kategori;
+  b.querySelectorAll('[data-hasil]').forEach(x=>x.onclick=()=>{if(D.hasil!==x.dataset.hasil){D.hasil=x.dataset.hasil;D.kategori=D.hasil==='api'?'api_aktif':null;}vfSimpanIsian();vfIsi();});
+  b.querySelectorAll('[data-kat]').forEach(x=>x.onclick=()=>{D.kategori=x.dataset.kat;vfSimpanIsian();vfIsi();});
+  if(D.catatan)$('#vfCat').value=D.catatan;
+}
+function vfSimpanIsian(){const c=$('#vfCat');if(c)vfDraft.catatan=c.value;}
+async function vfPost(body){
+  const r=await fetch(VF.endpoint,{method:'POST',body:JSON.stringify(body)});   // text/plain → tanpa preflight CORS
+  const js=await r.json().catch(()=>({ok:false,pesan:'respons tidak terbaca (HTTP '+r.status+')'}));
+  if(!js.ok)throw new Error(js.pesan||'ditolak');return js;
+}
+async function vfKirim(){
+  const D=vfDraft,h=D.h,pel=$('#vfPel').value.trim(),pin=$('#vfPin').value.trim(),msg=$('#vfMsg');
+  if(!D.kategori){msg.textContent='Pilih keterangan dulu.';return;}
+  if(pel.length<3){msg.textContent='Isi nama/jabatan pelapor.';$('#vfPel').focus();return;}
+  if(!pin){msg.textContent='Isi PIN petugas.';$('#vfPin').focus();return;}
+  const btn=$('#vfKirim');btn.disabled=true;msg.textContent='Mengirim…';
+  try{
+    const js=await vfPost({aksi:'simpan',pin,area:h.area,lat:+h.lat,lon:+h.lon,hotspot_id:vfId(h),hotspot_waktu:h.waktu_utc||'',aset:h.aset||'',jarak_km:+h.jarak_km,
+      hasil:D.hasil,kategori:D.kategori,pelapor:pel,catatan:$('#vfCat').value.trim()});
+    vfLS.set('pelapor',pel);vfLS.set('pin',$('#vfIngat').checked?pin:'');
+    VF.lokal.push(js.item);$('#vfDlg').close();
+    hitungKlas();render(false);
+    toast(D.hasil==='api'?'Tercatat: terverifikasi titik api':'Tercatat: bukan titik api — status diperbarui');
+  }catch(e){msg.textContent='Gagal: '+(e.message||e);btn.disabled=false;}
+}
+async function vfBatalkan(id){
+  const v=vfSemua().find(x=>String(x.id)===String(id));if(!v)return;
+  const d=$('#vfBatalDlg');$('#vfBatalInfo').innerHTML=`${vfChip(v)} · ${esc(v.area)} · ${esc(v.aset||'')}<br><span class="vf-meta">${esc(v.pelapor||'')} · ${vfTgl(v.waktu,true)}</span>`;
+  $('#vfBatalMsg').textContent='';$('#vfBatalOleh').value=vfLS.get('hsse');d.dataset.id=id;
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
+}
+async function vfBatalKirim(){
+  const d=$('#vfBatalDlg'),msg=$('#vfBatalMsg'),pin=$('#vfBatalPin').value.trim(),oleh=$('#vfBatalOleh').value.trim(),alasan=$('#vfBatalAlasan').value.trim();
+  if(!pin||oleh.length<3||alasan.length<3){msg.textContent='Isi nama, alasan, dan PIN HSSE.';return;}
+  msg.textContent='Mengirim…';
+  try{await vfPost({aksi:'batalkan',pin,id:d.dataset.id,oleh,alasan});vfLS.set('hsse',oleh);
+    for(const L of [VF.daftar,VF.lokal]){const v=L.find(x=>String(x.id)===d.dataset.id);if(v){v.status='dibatalkan';v.dibatalkan_oleh=oleh;v.alasan_batal=alasan;v.dibatalkan_waktu=new Date().toISOString();}}
+    d.close();hitungKlas();render(false);toast('Laporan dibatalkan — hotspot dinilai ulang');
+  }catch(e){msg.textContent='Gagal: '+(e.message||e);}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-vf]');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.vf==='batal')return vfBatalkan(b.dataset.id);
+  if(b.dataset.vf==='peta'){const h=vfCari(b.dataset.hid);if(h)focusMap(h.lat,h.lon,14,hsPopup(h));return;}
+  vfBuka(vfCari(b.dataset.hid),b.dataset.vf);
+},true);
+
+/* ---------- kartu modul ---------- */
+function vfMenunggu(sc){return hotspots().filter(h=>h.status!=='luar'&&(!sc||h.area===sc)&&!h.risiko?.verif&&(h.risiko?.R||0)>=3)
+  .sort((a,b)=>(b.risiko?.R||0)-(a.risiko?.R||0)||a.jarak_km-b.jarak_km);}
+function renderVF(){
+  const sc=isOV()?null:state.tab,semua=vfSemua(),dlm=semua.filter(v=>!sc||v.area===sc).sort((a,b)=>String(b.waktu).localeCompare(String(a.waktu)));
+  const aktif=dlm.filter(v=>vfStatusLaporan(v).k==='aktif'),tunggu=vfMenunggu(sc);
+  const tetap=aktif.filter(v=>KlasifikasiWaspada.verifTetap(v));
+  const d90=dlm.filter(v=>v.status!=='dibatalkan'&&Date.now()-Date.parse(v.waktu)<=90*864e5),nb=d90.filter(v=>v.hasil==='bukan_api').length;
+  $('#vfTitle').textContent=`Verifikasi lapangan hotspot${sc?' — '+sc:''}`;
+  $('#vfNote').innerHTML=`Hasil cek petugas di titik hotspot. <b>Bukan titik api</b> (flare, kegiatan industri, pembakaran terkendali, tidak ditemukan) menurunkan skor hotspot itu menjadi P 1; <b>terverifikasi titik api</b> menaikkannya (P ≥ 4). `+
+    `Flare & kegiatan industri dicatat sebagai sumber panas tetap (radius 750 m, 180 hari); lainnya hanya untuk deteksi yang sudah ada — deteksi baru tetap memicu peringatan. Laporan langsung berlaku dan bisa dibatalkan HSSE (PIN HSSE). `+
+    (VF.endpoint?(VF.live?`<span class="tag">tersambung</span> data langsung dari Google Sheet${VF.diperbarui?' · '+when(VF.diperbarui):''}.`:`<span class="tag" style="color:var(--critical)">tidak tersambung</span> memakai salinan repositori${VF.diperbarui?' ('+when(VF.diperbarui)+')':''}${VF.galat?' — '+esc(VF.galat):''}.`)
+      :`<span class="tag">belum aktif</span> penerima laporan belum dipasang (README B8e).`);
+  $('#vfKpi').innerHTML=[
+    ['Menunggu verifikasi',tunggu.length,tunggu.length?'pantau':'normal','hotspot Pantau ke atas tanpa laporan'],
+    ['Bukan titik api (berlaku)',aktif.filter(v=>v.hasil==='bukan_api').length,'normal','flare, industri, pembakaran terkendali, tidak ditemukan'],
+    ['Terverifikasi titik api (berlaku)',aktif.filter(v=>v.hasil==='api').length,aktif.some(v=>v.hasil==='api')?'waspada':'normal','3 hari sejak laporan'],
+    ['Sumber panas tetap terdaftar',tetap.length+DIKENAL.length,'normal',d90.length?`90 hari: ${nb} dari ${d90.length} laporan bukan titik api (${fmt(nb/d90.length*100)}%)`:'flare & kegiatan industri']]
+    .map(([l,n,st,hint])=>`<div class="card tile ${stCls(st)}"><div class="lbl">${l}</div><div class="val">${fmt(n)}</div><div class="hint">${hint}</div></div>`).join('');
+  document.querySelectorAll('#vfTabs button').forEach(b=>{b.classList.toggle('on',b.dataset.k===state.vf);b.textContent=b.dataset.k==='tunggu'?`Menunggu verifikasi (${tunggu.length})`:`Riwayat laporan (${dlm.length})`;});
+  const t=$('#vfTable');
+  if(state.vf==='tunggu'){
+    t.innerHTML=`<thead><tr><th>Status</th><th class="num">R</th>${sc?'':'<th>Wilayah</th>'}<th>Hotspot</th><th>Tutupan lahan</th><th>Deteksi (WIB)</th><th>Hasil cek lapangan</th><th></th></tr></thead><tbody>`+
+      (tunggu.length?tunggu.map(h=>`<tr><td>${badge(hsSt(h))}</td><td class="num">${h.risiko?.R??'–'}</td>${sc?'':`<td>${esc(h.area)}</td>`}<td class="vf-full">${fmt(h.jarak_km,2)} km dari ${esc(h.aset)}${h.fasilitas?`<br><span class="vf-meta">${esc(h.fasilitas)} ${fmt(h.jarak_fasilitas_km,1)} km</span>`:''}${h.persisten?` <span class="tag">↻ ${h.berulang_hari} hari</span>`:''}</td>
+        <td>${h.tutupan?esc(String(h.tutupan.label||'').split(' (')[0]):'–'}</td><td style="white-space:nowrap" class="vf-meta">${esc(hsTime(h))}</td><td class="vf-full">${vfTombol(h,{kecil:true})}</td>
+        <td><button type="button" class="lnk" data-vf="peta" data-hid="${esc(vfId(h))}">↗ Peta</button></td></tr>`).join('')
+      :`<tr><td colspan="8" class="empty">✓ Tidak ada hotspot berstatus Pantau ke atas yang menunggu verifikasi${sc?' di '+sc:''}.</td></tr>`)+'</tbody>';
+  }else{
+    t.innerHTML=`<thead><tr><th>Dilaporkan</th>${sc?'':'<th>Wilayah</th>'}<th>Hasil</th><th>Lokasi</th><th>Pelapor</th><th>Catatan</th><th>Status</th><th></th></tr></thead><tbody>`+
+      (dlm.length?dlm.slice(0,60).map(v=>{const s=vfStatusLaporan(v);
+        return `<tr class="${s.k!=='aktif'?'vf-mati':''}"><td style="white-space:nowrap">${vfTgl(v.waktu,true)}</td>${sc?'':`<td>${esc(v.area)}</td>`}<td>${vfChip(v,true)}${KlasifikasiWaspada.verifTetap(v)?' <span class="tag">sumber tetap</span>':''}</td>
+          <td class="vf-full">${v.aset?esc(v.aset)+(v.jarak_km!=null?` (${fmt(v.jarak_km,2)} km)`:'')+'<br>':''}<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${+v.lat},${+v.lon}">${(+v.lat).toFixed(5)}, ${(+v.lon).toFixed(5)} ↗</a></td>
+          <td>${esc(v.pelapor||'')}</td><td class="vf-full">${esc(v.catatan||'')}${v.status==='dibatalkan'?`<br><span class="vf-meta">Dibatalkan ${esc(v.dibatalkan_oleh||'')}: ${esc(v.alasan_batal||'')}</span>`:''}</td>
+          <td>${esc(s.lbl)}</td><td>${s.k==='aktif'&&VF.endpoint?`<button type="button" class="lnk" data-vf="batal" data-id="${esc(v.id)}" title="Khusus HSSE (PIN HSSE)">Batalkan</button>`:''}</td></tr>`;}).join('')
+      :`<tr><td colspan="8" class="empty">Belum ada laporan verifikasi${sc?' di '+sc:''}.</td></tr>`)+'</tbody>';
+  }
+}
+/** Lapisan peta: lokasi laporan verifikasi yang masih berlaku (lingkaran radius untuk sumber panas tetap). */
+function drawVF(){
+  if(!layers.vf)return;layers.vf.clearLayers();
+  for(const v of vfSemua()){
+    if(isOV()?false:v.area!==state.tab)continue;
+    if(vfStatusLaporan(v).k!=='aktif'||!Number.isFinite(+v.lat))continue;
+    const api=v.hasil==='api',tetap=KlasifikasiWaspada.verifTetap(v),c=css(api?'--critical':'--muted');
+    const r=(tetap?KlasifikasiWaspada.ATURAN.verifikasi.radiusKm.tetap:KlasifikasiWaspada.ATURAN.verifikasi.radiusKm.sesaat)*1000;
+    L.circle([+v.lat,+v.lon],{radius:r,color:c,weight:1.5,dashArray:tetap?null:'4 4',fillColor:c,fillOpacity:api?.12:.06,interactive:false}).addTo(layers.vf);
+    L.marker([+v.lat,+v.lon],{icon:L.divIcon({className:'',html:`<div class="vf-pin ${api?'api':''}" title="${esc(VF_HASIL[v.hasil]?.lbl||'')}">${api?'🔥':'✓'}</div>`,iconSize:[20,20],iconAnchor:[10,10]}),zIndexOffset:-100})
+      .bindPopup(`<div class="pop"><b>Verifikasi lapangan</b> ${vfChip(v)}`+popRows([['Area',esc(v.area)],['Aset',esc(v.aset||'')],['Pelapor',esc(v.pelapor||'')],['Waktu',vfTgl(v.waktu,true)],['Berlaku',esc(vfStatusLaporan(v).lbl)+(tetap?' · sumber panas tetap, radius '+fmt(r)+' m':' · hanya deteksi yang sudah ada saat dicek')],['Catatan',esc(v.catatan||'')]])+`</div>`).addTo(layers.vf);
+  }
+}
+
 function render(fit){
   [['status',renderStatus],['tab',renderTabs],['halaman',renderPages],['judul',renderTitle,'#viewTitle'],['briefing',renderBrief,'#brief'],['ubin',renderTiles,'#kpis'],['ubin halaman',renderPageTiles],
    ['matriks',renderMatrix,'#matrixBody'],['prioritas',renderPrio,'#prioList'],['perubahan',renderChanges,'#chgBody'],['riwayat',renderHist,'#histBody'],['status area',renderRisk,'#riskTable'],
    ['peta',()=>drawMap(fit)],['daftar',renderLists,'#eqList'],['cuaca',renderWeather,'#wxGrid'],['udara',renderAQ,'#aqTable'],['peringatan BMKG',renderPD,'#pdBody'],['petir',renderPT,'#ptBody'],['banjir sungai',renderBJ,'#bjBody'],['GDACS',renderGD,'#gdBody'],
    ['gerakan tanah terpadu',renderMGT,'#mgtBody'],['gerakan tanah',renderGT,'#gtBody'],['longsor',renderLS,'#lsBody'],
-   ['grafik',renderCharts],['tabel hotspot',renderHsTable,'#hsTable'],['sumber data',renderSources,'#srcTable'],['footer',renderFoot]].forEach(([n,f,el])=>safe(n,f,el));
+   ['grafik',renderCharts],['tabel hotspot',renderHsTable,'#hsTable'],['verifikasi lapangan',renderVF,'#vfTable'],['sumber data',renderSources,'#srcTable'],['footer',renderFoot]].forEach(([n,f,el])=>safe(n,f,el));
   safe('halaman aktif',renderHal);
   safe('catatan',clampNotes);
 }
@@ -2309,6 +2578,8 @@ $('#btnTheme').onclick=()=>{const cur=document.documentElement.dataset.theme||(m
   const nx=cur==='dark'?'light':'dark';document.documentElement.dataset.theme=nx;try{localStorage.setItem('pg-theme',nx)}catch(e){};render(false)};
 document.querySelectorAll('#lsTabs button').forEach(b=>b.onclick=()=>{state.ls=b.dataset.k;safe('longsor',renderLS,'#lsBody');safe('peta',()=>drawMap(false))});
 document.querySelectorAll('#hsTabs button').forEach(b=>b.onclick=()=>{state.hsRad=b.dataset.k;safe('tabel hotspot',renderHsTable,'#hsTable')});
+document.querySelectorAll('#vfTabs button').forEach(b=>b.onclick=()=>{state.vf=b.dataset.k;safe('verifikasi lapangan',renderVF,'#vfTable')});
+$('#vfKirim').onclick=vfKirim;$('#vfBatalKirim').onclick=vfBatalKirim;
 document.querySelectorAll('#mgtTabs button').forEach(b=>b.onclick=()=>{state.mgt=b.dataset.k;safe('gerakan tanah terpadu',renderMGT,'#mgtBody');safe('peta',()=>drawMap(false))});
 document.querySelectorAll('#ptTabs button').forEach(b=>b.onclick=()=>{state.pt=b.dataset.k;safe('petir',renderPT,'#ptBody')});
 document.querySelectorAll('#eqTabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#eqTabs button').forEach(x=>x.classList.toggle('on',x===b));state.eqTab=b.dataset.k;safe('daftar',renderLists,'#eqList')});

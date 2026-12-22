@@ -487,8 +487,10 @@
   }
   function rekomendasiArea(X, R) {
     const out = [], A = R.A, top = (A.temuan || []).filter(t => t.R >= 8);
-    const hsTop = kelompok(top.filter(t => t.jenis === 'hotspot' && t.ref)).slice(0, 3);
-    if (hsTop.length) out.push(`**Verifikasi lapangan hotspot** di ${hsTop.map(t => `${t.ref.kec ? bersih(t.ref.kec) + ', ' + bersih(t.ref.kab) : lokasiHs(t.ref)} (${t.n > 1 ? `${t.n} titik, ` : ''}${nf(t.jMin ?? t.ref.jarak_km, 2)} km dari ${bersih(t.ref.aset)})`).join('; ')}; koordinasikan dengan Manggala Agni/Daops dan BPBD setempat bila api terkonfirmasi.`);
+    const hsApi = top.filter(t => t.jenis === 'hotspot' && t.ref && t.ref.risiko?.verif?.hasil === 'api');
+    if (hsApi.length) out.push(`**Api terkonfirmasi di lapangan** ${hsApi.slice(0, 3).map(t => `${nf(t.ref.jarak_km, 2)} km dari ${bersih(t.ref.aset)} (${koor(t.ref.lat, t.ref.lon)})`).join('; ')}: koordinasikan pemadaman dengan Manggala Agni/Daops dan BPBD, siagakan regu & APAR, pantau jarak api ke ROW/fasilitas.`);
+    const hsTop = kelompok(top.filter(t => t.jenis === 'hotspot' && t.ref && !t.ref.risiko?.verif)).slice(0, 3);
+    if (hsTop.length) out.push(`**Verifikasi lapangan hotspot** di ${hsTop.map(t => `${t.ref.kec ? bersih(t.ref.kec) + ', ' + bersih(t.ref.kab) : lokasiHs(t.ref)} (${t.n > 1 ? `${t.n} titik, ` : ''}${nf(t.jMin ?? t.ref.jarak_km, 2)} km dari ${bersih(t.ref.aset)})`).join('; ')}; koordinasikan dengan Manggala Agni/Daops dan BPBD setempat bila api terkonfirmasi, lalu laporkan hasilnya lewat tombol verifikasi di dashboard.`);
     if (top.some(t => t.jenis === 'gempa')) out.push(`**Cek visual ROW dan fasilitas** di sekitar ${R.q ? bersih(R.q.per_area[R.k].aset) : 'aset terdekat'} pasca gempa.`);
     const gtT = (A.temuan || []).filter(t => t.jenis === 'gerakan_tanah' && t.R >= 6).sort((a, b) => b.R - a.R)[0];
     if (gtT) out.push(`**Siagakan patroli lereng/ROW** ${gtT.fokus && gtT.fokus.judul ? `di ${bersih(gtT.fokus.judul)}${Number.isFinite(+gtT.fokus.lat) ? ` (${koor(gtT.fokus.lat, gtT.fokus.lon)})` : ''}` : 'pada ruas berindikasi gerakan tanah'}: cek retakan, amblesan, patok miring dan rembesan, terutama saat/sesudah hujan lebat.`);
@@ -576,10 +578,12 @@
       L.tabel(['#', 'Status', 'Jarak (km)', 'Aset / fasilitas terdekat', 'Lokasi', 'Lahan', 'Satelit · waktu', 'Koordinat'],
         tampil.map((h, i) => [String(i + 1), { badge: X.hsSt(h) === 'luar' ? 'normal' : X.hsSt(h) }, `${nf(h.jarak_km, 2)}${h.risiko?.R ? `\nR ${h.risiko.R}` : ''}`,
           `${bersih(h.aset)}${h.fasilitas ? `\n${bersih(h.fasilitas)} ${nf(h.jarak_fasilitas_km, 1)} km` : ''}`, lokasiHs(h),
-          `${h.tutupan ? bersih(String(h.tutupan.label || '').split(' (')[0]) : '–'}${h.persisten ? `\nberulang ${h.berulang_hari} hari` : ''}`,
+          `${h.tutupan ? bersih(String(h.tutupan.label || '').split(' (')[0]) : '–'}${h.persisten ? `\nberulang ${h.berulang_hari} hari` : ''}${h.risiko?.verif ? `\n${h.risiko.verif.hasil === 'api' ? 'TERKONFIRMASI API' : 'Verifikasi: bukan api'} (${bersih(VFK(h.risiko.verif.kategori))})` : ''}`,
           `${bersih(String(h.sumber || '').replace('NASA-', ''))} ${h.conf || ''}\n${waktu(h.waktu_utc)}`, koor(h.lat, h.lon)]),
         [6, 23, 14, 36, 0, 24, 24, 19], { size: 7.6, sorot: i => X.hsSt(tampil[i]) === 'kritis' });
       if (hs.length > tampil.length) L.catatan(`Ditampilkan ${tampil.length} dari ${hs.length} titik (prioritas status risiko tertinggi). Daftar lengkap ada di dashboard.`);
+      const nv = hs.filter(h => h.risiko?.verif);
+      if (nv.length) L.catatan(`${nv.length} titik sudah diverifikasi petugas lapangan (${nv.filter(h => h.risiko.verif.hasil === 'api').length} terkonfirmasi api, ${nv.filter(h => h.risiko.verif.hasil !== 'api').length} bukan titik api). Hotspot yang terverifikasi bukan titik api (flare, kegiatan industri, dll.) tidak menaikkan status.`);
     } else L.para('Tidak ada hotspot dalam radius 5 km dari aset wilayah ini.');
 
     // 5. GEMPA
@@ -806,6 +810,7 @@
   const stMax = arr => arr.reduce((a, b) => (URUT[b] > URUT[a] ? b : a), 'normal');
   const mapsUrl = (la, lo) => `https://www.google.com/maps?q=${(+la).toFixed(5)},${(+lo).toFixed(5)}`;
   const kecil = s => s ? s[0].toLowerCase() + s.slice(1) : s;
+  const VFK = k => (window.KlasifikasiWaspada ? window.KlasifikasiWaspada.labelKategori(k) : String(k || ''));
   const daftarKata = a => a.length <= 1 ? (a[0] || '') : `${a.slice(0, -1).join(', ')} dan ${a[a.length - 1]}`;
   const angka = s => String(s).replace(/(\d)\.(\d)/g, '$1,$2');
 
@@ -909,6 +914,9 @@
   };
   function tindakan(t) {
     const j = jenisV2(t), s = t.status, o = urai(t);
+    if (j === 'hotspot' && t.ref?.risiko?.verif) return t.ref.risiko.verif.hasil === 'api'
+      ? 'Api sudah terkonfirmasi petugas lapangan: agar mengoordinasikan pemadaman dengan Manggala Agni/BPBD dan menyiagakan regu serta APAR di ROW/fasilitas terdekat.'
+      : 'Sudah diverifikasi petugas lapangan bukan titik api berbahaya; tidak perlu tindakan selama kondisi tidak berubah.';
     if (j === 'hotspot') return o.bangun ? 'Agar memastikan sumber panasnya (industri/permukiman) dan mencatatnya sebagai sumber panas tetap bila memang bukan kebakaran.'
       : s === 'kritis' ? 'Agar segera mengirim tim ke lokasi untuk memastikan ada tidaknya api; bila ada, koordinasikan pemadaman dengan Manggala Agni/BPBD setempat.'
         : s === 'waspada' ? 'Agar tim patroli ROW mengecek lokasi dan melaporkan apakah ada api.' : 'Cukup dipantau; cek sekilas saat patroli rutin.';

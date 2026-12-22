@@ -40,6 +40,7 @@ Datanya diperbarui otomatis oleh GitHub Actions dan ditampilkan lewat GitHub Pag
 | `scripts/gerakan_tanah_terpadu.py` | Model gerakan tanah & longsor terpadu (PVMBG + LHASA + tutupan lahan, bobot SNI 13-7124-2005) → `data/lhasa/terpadu.json` |
 | `scripts/petir_model.py` | Potensi petir per jam, khusus stasiun kompresor, metering/regulasi & booster → `data/petir_model/petir.json` |
 | `scripts/rekam_status.js` | Merekam status akhir harian tiap area & jenis bahaya → `data/history/status_area.json` (90 hari) |
+| `scripts/verifikasi/` | Verifikasi lapangan hotspot: penerima laporan (Google Apps Script) dan penyalin ke `data/verifikasi/verifikasi.json` |
 | `lhasa_statis/` | Ambang hujan ARI95 resmi NASA (potongan Indonesia) dan, opsional, peta kerentanan manual `kerentanan.tif` |
 | `gerakan_tanah_raw/` | (Opsional) file peta gerakan tanah manual bila layanan online tidak bisa diakses |
 | `.github/workflows/` | Jadwal otomatis (update harian & build aset) |
@@ -319,6 +320,31 @@ Google memicu antara 06:00–06:30, data diperbarui, lalu workflow menunggu samp
 
 PDF tidak disimpan di GitHub karena repositori ini publik.
 
+### B8e. Verifikasi lapangan hotspot (tombol "Terverifikasi titik api" / "Bukan titik api")
+
+Satelit tidak bisa membedakan kebakaran lahan dari **flare**, cerobong pabrik atau pembakaran yang diawasi. Setelah petugas mengecek titik hotspot, hasilnya dilaporkan **langsung dari dashboard** dengan satu klik:
+
+- **Di mana tombolnya:** popup hotspot di peta, kolom *Verifikasi lapangan* di tabel hotspot, kartu *Prioritas & lokasi* di Ikhtisar, dan kartu **Verifikasi lapangan hotspot** di halaman Api & Udara (daftar *Menunggu verifikasi* + *Riwayat laporan*).
+- **Isi laporan:** hasil (🔥 terverifikasi titik api / ✓ bukan titik api), keterangan (flare · kegiatan industri · pembakaran terkendali · tidak ditemukan api/asap · lainnya; atau api aktif · sudah padam · bekas terbakar), catatan opsional, nama/jabatan pelapor dan PIN. Pelapor & PIN bisa diingat di perangkat, jadi laporan berikutnya cukup 3 ketukan.
+
+| Hasil | Pengaruh ke status (klasifikasi.js → `ATURAN.verifikasi`) |
+|---|---|
+| Bukan titik api — **flare / kegiatan industri** | Dicatat sebagai **sumber panas tetap**: semua deteksi dalam **750 m** diberi P = 1 selama **180 hari**, lalu perlu dicek ulang |
+| Bukan titik api — pembakaran terkendali / tidak ditemukan / lainnya | P = 1 hanya untuk deteksi yang **sudah ada saat dicek** (≤ 500 m, 3 hari). Deteksi baru sesudah laporan tetap memicu peringatan |
+| Terverifikasi titik api | P minimal **4** (kepastian lapangan) untuk deteksi ≤ 500 m selama **3 hari**; rekomendasi berubah menjadi koordinasi pemadaman |
+
+Laporan **langsung berlaku** dan tercatat di Google Sheet (jejak audit). HSSE kantor pusat dapat **membatalkannya** dari tab *Riwayat laporan* (PIN HSSE) atau dengan mengubah kolom `status` di Sheet menjadi `dibatalkan`. Bila ada beberapa laporan untuk lokasi yang sama, yang terbaru berlaku. Laporan PDF dan laporan Telegram ikut memakai hasil verifikasi.
+
+**Pemasangan (sekali, ±10 menit).** Dashboard ini statis, jadi laporan diterima oleh Google Apps Script milik akun Pertagas Anda:
+1. Buka proyek Apps Script pemicu Telegram (B8d langkah 5) → **+ → Script**, beri nama `verifikasi`, tempel isi `scripts/verifikasi/verifikasi_apps_script.gs`, simpan. (Proyek baru juga bisa; isi `GITHUB_TOKEN` agar salinan di repositori langsung diperbarui.)
+2. **Project Settings → Script Properties**: `PIN_LAPANGAN` (PIN petugas semua area), opsional `PIN_ONSA`, `PIN_ORA`, … (PIN khusus per area), dan `PIN_HSSE` (PIN HSSE pusat — satu-satunya yang bisa membatalkan). Gunakan minimal 6 digit; 10 PIN salah dalam 15 menit mengunci penerimaan selama 15 menit.
+3. Pilih fungsi **siapkanVerifikasi** → **Run** → setujui izin. Google Sheet *Verifikasi WASPADA* dibuat di Drive Anda (alamatnya ada di *Execution log*).
+4. **Deploy → New deployment → Web app**: *Execute as* **Me**, *Who has access* **Anyone** → **Deploy**. Salin URL yang berakhiran `/exec`.
+5. Tempel URL itu di `config/verifikasi.json` → `"endpoint"`, lalu commit. Tombol verifikasi langsung aktif.
+6. Fine-grained token `GITHUB_TOKEN` cukup izin **Actions: Read and write** (sama seperti B8d): setiap laporan memicu workflow **Sinkron Verifikasi Lapangan** yang menyalin laporan ke `data/verifikasi/verifikasi.json` (juga berjalan tiap 3 jam sebagai cadangan).
+
+Bila skrip diubah, gunakan **Deploy → Manage deployments → Edit → New version** agar URL tetap sama. Data yang tampil publik: area, koordinat, hasil, keterangan, nama/jabatan pelapor dan catatan — tuliskan jabatan, bukan nama lengkap, bila perlu. PIN tidak pernah tersimpan di repositori.
+
 ---
 
 ### B9. Waktu, cek langsung & uji otomatis
@@ -359,8 +385,9 @@ Status satu area tidak memengaruhi area lain. Penjelasan lengkap ada di dashboar
   **ESA WorldCover 10 m 2021** dalam radius 500 m (`scripts/tutupan_lahan.py`, dijalankan oleh *Update Data Harian*).
   Hotspot di kawasan terbangun/terbuka/air = **sumber panas non-vegetasi**: tetap tampil (penanda pucat), tetapi
   peluang maksimal P = 2 sehingga tidak bisa memicu Kritis.
-* **Lokasi sumber panas yang sudah diverifikasi** (flare, kilang, PLTU) dicatat di `config/sumber_panas_dikenal.json`
-  → hotspot di sekitarnya diberi P = 1 sampai tanggal berlaku.
+* **Verifikasi lapangan hotspot** (B8e): bukan titik api → P = 1 (flare/industri: radius 750 m, 180 hari; lainnya hanya
+  deteksi yang sudah ada saat dicek); terverifikasi titik api → P minimal 4 selama 3 hari. Daftar manual lama
+  `config/sumber_panas_dikenal.json` tetap dibaca.
 * **Peta tutupan lahan:** lapisan "Tutupan lahan — peta ESA WorldCover 10 m" (WMS Terrascope) dan
   "Tutupan lahan — sepanjang koridor pipa" (ruas pipa diwarnai kelas dominan dalam radius 250 m). Klik peta untuk
   identifikasi. Bila layanan *Penutupan Lahan* KLHK dapat diakses, lapisannya ditambahkan otomatis.

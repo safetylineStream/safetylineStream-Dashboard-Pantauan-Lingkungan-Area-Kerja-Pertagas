@@ -23,6 +23,14 @@
  * terbangun/terbuka/air (ESA WorldCover) = sumber panas non-vegetasi: P maks. 2, tidak bisa memicu Kritis.
  * Api permukaan jarang merusak pipa tertanam → K hotspot = 2 untuk pipa, 4 untuk fasilitas ≤ 1 km.
  *
+ * Verifikasi lapangan hotspot (data/verifikasi/verifikasi.json, diisi dari tombol cepat di dashboard):
+ *   - "Bukan titik api" kategori sumber tetap (flare, kegiatan industri) → P = 1 untuk SEMUA deteksi dalam
+ *     radius kecil sampai masa berlakunya habis (180 hari, lalu perlu dicek ulang).
+ *   - "Bukan titik api" sesaat (pembakaran terkendali, tidak ditemukan, lainnya) → P = 1 hanya untuk deteksi
+ *     yang SUDAH ada saat dicek. Deteksi baru sesudah waktu verifikasi tetap dinilai normal (alarm kembali).
+ *   - "Terverifikasi titik api" → P minimal 4 (kepastian lapangan) untuk deteksi di sekitarnya selama 3 hari.
+ *   - Laporan yang dibatalkan HSSE diabaikan; bila ada beberapa laporan, yang terbaru berlaku.
+ *
  * Dipakai di index.html (browser) dan diuji dengan Node (tests/klasifikasi.test.js).
  */
 (function (root, factory) {
@@ -57,6 +65,13 @@
     petir: { P: { tinggi: 3 }, K: 2 },                        // prakiraan model di stasiun kompresor/metering/booster; hanya Tinggi
     gdacs: { K: 3 },                                          // P dihitung pipeline (scripts/gdacs.py)
     tanpaGabungan: ['cuaca', 'cuaca_ekstrem', 'banjir', 'petir', 'gdacs'],
+    // Verifikasi lapangan hotspot
+    verifikasi: {
+      kategoriTetap: ['flare', 'industri'],
+      radiusKm: { tetap: 0.75, sesaat: 0.5 },     // ketidakpastian posisi VIIRS ±375 m, MODIS ±1 km
+      berlakuHari: { tetap: 180, sesaat: 3, api: 3 },
+      Papi: 4,
+    },
     gabungan: { radiusKm: 5 },
   };
   const URUT = { normal: 0, pantau: 1, waspada: 2, kritis: 3 };
@@ -132,12 +147,59 @@
       P = A.nonVegetasiMaksP;
     }
     if (!kat) faktor.push({ teks: 'tutupan lahan belum diketahui', nilai: 0 });
-    const kenal = (ctx.dikenal || []).find(s => num(s.lat) != null && hav(+h.lat, +h.lon, +s.lat, +s.lon) <= (num(s.radius_km) ?? 1));
-    if (kenal) { faktor.push({ teks: `sumber panas dikenal: ${kenal.nama || 'terverifikasi'}`, nilai: 1 - P }); P = 1; }
+    const verif = cocokVerifikasi(h, ctx.verifikasi, ctx.now);
+    const kenal = verif ? null : (ctx.dikenal || []).find(s => num(s.lat) != null && hav(+h.lat, +h.lon, +s.lat, +s.lon) <= (num(s.radius_km) ?? 1));
+    if (verif && verif.hasil === 'bukan_api') {
+      faktor.push({ teks: `verifikasi lapangan: bukan titik api (${labelKategori(verif.kategori)}${verif.pelapor ? ` — ${verif.pelapor}` : ''}, ${tglPendek(verif.waktu)})`, nilai: 1 - P }); P = 1;
+    } else if (verif && verif.hasil === 'api') {
+      const Pv = Math.max(P, ATURAN.verifikasi.Papi);
+      faktor.push({ teks: `terverifikasi titik api di lapangan (${labelKategori(verif.kategori)}${verif.pelapor ? ` — ${verif.pelapor}` : ''}, ${tglPendek(verif.waktu)})`, nilai: Pv - P }); P = Pv;
+    } else if (kenal) { faktor.push({ teks: `sumber panas dikenal: ${kenal.nama || 'terverifikasi'}`, nilai: 1 - P }); P = 1; }
     const fasKm = num(h.jarak_fasilitas_km);
     const K = fasKm != null && fasKm <= A.K.fasilitasKm ? A.K.fasilitas : A.K.pipa;
     const R = P * K;
-    return { P, K, R, status: statusDariR(R), faktor, lahan: kat, nonVegetasi: kat === 'non_vegetasi', dikenal: !!kenal };
+    return { P, K, R, status: statusDariR(R), faktor, lahan: kat, nonVegetasi: kat === 'non_vegetasi', dikenal: !!kenal || verif?.hasil === 'bukan_api', verif: verif || null };
+  }
+
+  /* ------------------------------------------------------------ verifikasi lapangan */
+  const KATEGORI_VERIF = {
+    flare: 'flare', industri: 'kegiatan industri', pembakaran_terkendali: 'pembakaran terkendali',
+    tidak_ditemukan: 'tidak ditemukan api/asap', lainnya: 'lainnya',
+    api_aktif: 'api aktif', padam: 'sudah padam', bekas_terbakar: 'bekas terbakar',
+  };
+  const labelKategori = k => KATEGORI_VERIF[k] || String(k || 'tanpa keterangan').replace(/_/g, ' ');
+  function tglPendek(iso) {
+    const t = Date.parse(iso); if (!Number.isFinite(t)) return '';
+    return new Date(t + 7 * 3.6e6).toISOString().slice(0, 10).split('-').reverse().slice(0, 2).join('/');
+  }
+  /** ID stabil satu deteksi hotspot: sumber satelit + waktu deteksi + koordinat (4 desimal ≈ 11 m). */
+  function idHotspot(h) {
+    return `${h.sumber || '?'}|${h.waktu_utc || h.waktu || '?'}|${(+h.lat).toFixed(4)},${(+h.lon).toFixed(4)}`;
+  }
+  function verifTetap(v) { return v.hasil === 'bukan_api' && ATURAN.verifikasi.kategoriTetap.includes(v.kategori); }
+  function verifBerlakuSampai(v) {
+    const B = ATURAN.verifikasi.berlakuHari, t = Date.parse(v.waktu);
+    if (!Number.isFinite(t)) return null;
+    return t + (v.hasil === 'api' ? B.api : verifTetap(v) ? B.tetap : B.sesaat) * 864e5;
+  }
+  /** Laporan verifikasi terbaru yang berlaku untuk hotspot h (atau null). */
+  function cocokVerifikasi(h, daftar, now) {
+    if (!daftar || !daftar.length || num(h.lat) == null) return null;
+    const V = ATURAN.verifikasi, id = idHotspot(h), tH = Date.parse(h.waktu_utc || '');
+    let best = null;
+    for (const v of daftar) {
+      if (!v || v.status === 'dibatalkan' || num(v.lat) == null) continue;
+      const tV = Date.parse(v.waktu), sampai = verifBerlakuSampai(v);
+      if (!Number.isFinite(tV) || sampai == null || now > sampai) continue;
+      let cocok = v.hotspot_id && v.hotspot_id === id;
+      if (!cocok) {
+        const d = hav(+h.lat, +h.lon, +v.lat, +v.lon), tetap = verifTetap(v);
+        const r = num(v.radius_km) ?? (tetap ? V.radiusKm.tetap : V.radiusKm.sesaat);
+        if (d <= r) cocok = tetap || v.hasil === 'api' || (Number.isFinite(tH) && tH <= tV);  // sesaat: hanya deteksi yang sudah ada saat dicek
+      }
+      if (cocok && (!best || tV > Date.parse(best.waktu))) best = v;
+    }
+    return best && { ...best, tetap: verifTetap(best), berlaku_sampai: new Date(verifBerlakuSampai(best)).toISOString() };
   }
 
   /* ------------------------------------------------------------ gempa */
@@ -166,7 +228,7 @@
   }
 
   /* ------------------------------------------------------------ utama */
-  function hitung({ data, lhasa, ruasLhasa, terpadu, dikenal, now, tambahan }) {
+  function hitung({ data, lhasa, ruasLhasa, terpadu, dikenal, verifikasi, now, tambahan }) {
     data = data || {};
     now = now instanceof Date ? now.getTime() : (now || Date.now());
     const hs = (data.hotspot && data.hotspot.dekat_aset) || [];
@@ -175,6 +237,7 @@
     const ctx = {
       cuaca: data.cuaca || [], hotspot: hs,
       dikenal: (dikenal || []).filter(s => !s.berlaku_sampai || String(s.berlaku_sampai) >= today),
+      verifikasi: Array.isArray(verifikasi) ? verifikasi : (verifikasi && verifikasi.verifikasi) || [], now,
     };
     const temuan = Object.fromEntries(areas.map(a => [a, []]));
     const tambah = (a, t) => { (temuan[a] = temuan[a] || []).push({ ...t, klaster: t.klaster || klasterDari(t), R: t.P * t.K, status: statusDariR(t.P * t.K) }); };
@@ -187,7 +250,8 @@
       const lahan = h.tutupan ? `, ${String(h.tutupan.label || '').split(' (')[0].toLowerCase()}` : '';
       tambah(h.area, { jenis: 'hotspot', P: r.P, K: r.K, lokasi: [[+h.lat, +h.lon]], ref: h,
         fokus: { lat: +h.lat, lon: +h.lon, zoom: 14, judul: `Hotspot ${f(+h.jarak_km, 2)} km dari ${h.aset}` },
-        teks: `Hotspot ${f(+h.jarak_km, 2)} km dari ${h.aset}${lahan}${h.persisten ? `, berulang ${h.berulang_hari} hari` : ''}` });
+        verif: r.verif ? { hasil: r.verif.hasil, kategori: r.verif.kategori, pelapor: r.verif.pelapor, waktu: r.verif.waktu } : null,
+        teks: `Hotspot ${f(+h.jarak_km, 2)} km dari ${h.aset}${lahan}${h.persisten ? `, berulang ${h.berulang_hari} hari` : ''}${r.verif ? (r.verif.hasil === 'api' ? ' — terverifikasi titik api' : ` — terverifikasi bukan titik api (${labelKategori(r.verif.kategori)})`) : ''}` });
     }
     // B. Gempa & tsunami
     for (const q of gempaDihitung(data, now)) {
@@ -371,5 +435,6 @@
     return { aturan: ATURAN, area, rekap };
   }
 
-  return { ATURAN, URUT, KLASTER, hitung, nilaiHotspot, statusDariR, pGempa, klasterDari };
+  return { ATURAN, URUT, KLASTER, hitung, nilaiHotspot, statusDariR, pGempa, klasterDari,
+    idHotspot, cocokVerifikasi, labelKategori, KATEGORI_VERIF, verifTetap, verifBerlakuSampai };
 });

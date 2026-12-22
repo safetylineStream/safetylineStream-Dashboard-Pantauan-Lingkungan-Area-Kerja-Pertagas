@@ -123,4 +123,48 @@ assert.strictEqual(K.klasterDari({ jenis: 'cuaca', teks: 'Kualitas udara tidak s
 assert.strictEqual(K.klasterDari({ jenis: 'cuaca', teks: 'Prakiraan hujan 60 mm' }), 'air');
 assert.strictEqual(K.klasterDari({ jenis: 'gdacs', gdJenis: 'VO' }), 'gempa');
 
+// 13. Verifikasi lapangan hotspot
+{
+  const tNow = typeof now === 'number' ? now : +now;
+  const iso = ms => new Date(ms).toISOString();
+  const h0 = hs({ tutupan: { kategori: 'vegetasi_lebat' }, sumber: 'NASA-NOAA20', waktu_utc: iso(tNow - 6 * 3.6e6), jarak_fasilitas_km: 0.4 });
+  const dasar = run([h0]).area.A;
+  assert.ok(dasar.R >= 15, 'tanpa verifikasi: hotspot dekat fasilitas di lahan bervegetasi = Kritis ' + dasar.R);
+  assert.strictEqual(K.idHotspot(h0), `NASA-NOAA20|${h0.waktu_utc}|-1.0010,117.0010`);
+  const v = (o) => ({ id: 'v1', waktu: iso(tNow - 2 * 3.6e6), area: 'A', lat: -1.001, lon: 117.001, hasil: 'bukan_api', kategori: 'flare', pelapor: 'Spv HSSE A', status: 'aktif', ...o });
+  // flare (sumber tetap) → P 1 → Pantau (K 4), alasan tercatat
+  let r = run([h0], { args: { verifikasi: [v()] } });
+  assert.strictEqual(r.area.A.R, 4); assert.strictEqual(r.area.A.status, 'pantau');
+  assert.ok(/bukan titik api \(flare\)/.test(r.area.A.pemicu.teks), r.area.A.pemicu.teks);
+  assert.strictEqual(h0.risiko.verif.hasil, 'bukan_api'); assert.strictEqual(h0.risiko.verif.tetap, true);
+  // sumber tetap juga menutup deteksi BARU di radius 0,75 km …
+  const hBaru = hs({ ...h0, lat: -1.004, waktu_utc: iso(tNow - 1 * 3.6e6) });
+  r = run([hBaru], { args: { verifikasi: [v()] } }); assert.strictEqual(r.area.A.R, 4);
+  // … tetapi tidak di luar radius
+  const hJauh = hs({ ...h0, lat: -1.012 });
+  r = run([hJauh], { args: { verifikasi: [v()] } }); assert.ok(r.area.A.R >= 15, 'di luar radius tetap dinilai normal');
+  // sesaat (tidak ditemukan): hanya deteksi yang sudah ada saat dicek; deteksi sesudahnya → alarm kembali
+  r = run([h0], { args: { verifikasi: [v({ kategori: 'tidak_ditemukan' })] } }); assert.strictEqual(r.area.A.R, 4);
+  r = run([hBaru], { args: { verifikasi: [v({ kategori: 'tidak_ditemukan', lat: -1.004 })] } });
+  assert.ok(r.area.A.R >= 15, 'deteksi baru sesudah verifikasi sesaat dinilai ulang');
+  // kedaluwarsa: sesaat 3 hari, tetap 180 hari
+  r = run([h0], { args: { verifikasi: [v({ kategori: 'tidak_ditemukan', hotspot_id: K.idHotspot(h0), waktu: iso(tNow - 4 * 864e5) })] } });
+  assert.ok(r.area.A.R >= 15, 'verifikasi sesaat kedaluwarsa');
+  r = run([h0], { args: { verifikasi: [v({ waktu: iso(tNow - 100 * 864e5) })] } }); assert.strictEqual(r.area.A.R, 4, 'flare masih berlaku 100 hari');
+  r = run([h0], { args: { verifikasi: [v({ waktu: iso(tNow - 181 * 864e5) })] } }); assert.ok(r.area.A.R >= 15, 'flare > 180 hari perlu dicek ulang');
+  // dibatalkan HSSE → diabaikan
+  r = run([h0], { args: { verifikasi: [v({ status: 'dibatalkan' })] } }); assert.ok(r.area.A.R >= 15);
+  // terverifikasi api → P minimal 4 (hotspot jauh di lahan basah yang semula Pantau)
+  const hLemah = hs({ ...h0, jarak_km: 2.5, jarak_fasilitas_km: 5, conf: 'low', tutupan: { kategori: 'non_vegetasi', label: 'Terbangun' } });
+  const sebelum = run([hLemah]).area.A.R;
+  r = run([hLemah], { args: { verifikasi: [v({ hasil: 'api', kategori: 'api_aktif' })] } });
+  assert.strictEqual(r.area.A.R, 8, `api terkonfirmasi: P 4 × K 2 (sebelumnya R ${sebelum})`); assert.strictEqual(r.area.A.status, 'waspada');
+  assert.ok(/terverifikasi titik api/.test(r.area.A.pemicu.teks));
+  // laporan terbaru menang (api lalu dikoreksi bukan api)
+  r = run([h0], { args: { verifikasi: [v({ hasil: 'api', kategori: 'api_aktif', waktu: iso(tNow - 5 * 3.6e6) }), v({ id: 'v2' })] } });
+  assert.strictEqual(r.area.A.R, 4);
+  // format berkas {verifikasi:[...]} juga diterima
+  r = run([h0], { args: { verifikasi: { verifikasi: [v()] } } }); assert.strictEqual(r.area.A.R, 4);
+}
+
 console.log('klasifikasi.test.js: semua uji lulus');
