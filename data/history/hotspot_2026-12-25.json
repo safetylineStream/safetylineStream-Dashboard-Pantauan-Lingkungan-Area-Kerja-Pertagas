@@ -1,0 +1,104 @@
+[
+{
+"lat": -7.20475,
+"lon": 111.46645,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-24T05:46:00.000000Z",
+"waktu": "Kamis, 24 Desember 2026 12:46:00",
+"prov": "Jawa Tengah",
+"kab": "Blora",
+"kec": "Kradenan",
+"desa": "Sumber",
+"jarak_km": 0.78,
+"area": "OEJA",
+"aset": "Pipa OEJA 28\"",
+"jenis_aset": "pipa",
+"fasilitas": "ADK Pig Launcher",
+"jarak_fasilitas_km": 19.9,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 40,
+"label": "Lahan pertanian (sawah/tegalan)",
+"porsi": 0.858,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"40": 0.858,
+"50": 0.072,
+"30": 0.04,
+"80": 0.015
+}
+}
+},
+{
+"lat": 4.51207,
+"lon": 97.93612,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-24T06:31:00.000000Z",
+"waktu": "Kamis, 24 Desember 2026 13:31:00",
+"prov": "Aceh",
+"kab": "Kota Langsa",
+"kec": "Langsa Baro",
+"desa": "Timbang Langsa",
+"jarak_km": 1.19,
+"area": "ONSA",
+"aset": "Jalur Pipa ONSA #54",
+"jenis_aset": "pipa",
+"fasilitas": "SKG Rantau Panjang - KP128",
+"jarak_fasilitas_km": 32.0,
+"status": "waspada",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.665,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.665,
+"30": 0.211,
+"50": 0.123,
+"40": 0.0
+}
+}
+},
+{
+"lat": -6.0098,
+"lon": 105.98359,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-23T18:49:00.000000Z",
+"waktu": "Kamis, 24 Desember 2026 01:49:00",
+"prov": "Banten",
+"kab": "Kota Cilegon",
+"kec": "Ciwandan",
+"desa": "Kubangsari",
+"jarak_km": 2.81,
+"area": "OWJA",
+"aset": "Jalur Pipa OWJA #26",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 22 Cisem",
+"jarak_fasilitas_km": 241.0,
+"status": "waspada",
+"berulang_hari": 2,
+"persisten": false,
+"tutupan": {
+"kode": 50,
+"label": "Lahan terbangun (permukiman/industri)",
+"porsi": 0.818,
+"kategori": "non_vegetasi",
+"kategori_label": "Non-vegetasi (terbangun, terbuka, air)",
+"persen": {
+"50": 0.818,
+"10": 0.091,
+"40": 0.065,
+"30": 0.024
+}
+}
+}
+]
