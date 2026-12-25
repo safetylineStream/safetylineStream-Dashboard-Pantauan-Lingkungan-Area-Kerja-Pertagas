@@ -21,6 +21,7 @@
     terpadu: ['data/lhasa/terpadu.json', false, 'gerakan tanah'],
     dikenal: ['config/sumber_panas_dikenal.json', false, 'sumber panas dikenal'],
     peringatan: ['data/peringatan_cuaca/peringatan.json', false, 'peringatan BMKG'],
+    poligon: ['data/peringatan_cuaca/poligon.geojson', false, 'wilayah peringatan BMKG'],
     banjir: ['data/banjir/banjir.json', false, 'banjir sungai'],
     petir: ['data/petir_model/petir.json', false, 'potensi petir'],
     gdacs: ['data/gdacs/gdacs.json', false, 'GDACS'],
@@ -139,6 +140,45 @@
     }
   }
 
+  /* ---------- simbol dan lokasi bahaya ---------- */
+  function simbol(t) {
+    const s = String(t.teks || '');
+    switch (t.jenis) {
+      case 'hotspot': return 'api';
+      case 'gerakan_tanah': return 'longsor';
+      case 'banjir': return 'banjir';
+      case 'petir': return 'petir';
+      case 'cuaca_ekstrem': return /petir/i.test(s) ? 'petir' : /angin/i.test(s) && !/hujan/i.test(s) ? 'angin' : 'hujan';
+      case 'cuaca': return /AQI/.test(s) ? 'udara' : /^Angin/.test(s) ? 'angin' : 'hujan';
+      case 'gempa': return 'gempa';
+      case 'gdacs': return t.gdJenis === 'VO' ? 'gunung' : 'siklon';
+      default: return 'umum';
+    }
+  }
+  const dalam = (ring, x, y) => { let d = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) if ((ring[i][1] > y) !== (ring[j][1] > y) && x < (ring[j][0] - ring[i][0]) * (y - ring[i][1]) / (ring[j][1] - ring[i][1]) + ring[i][0]) d = !d; return d; };
+  const diPoligon = (g, x, y) => (g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : []).some(p => dalam(p[0], x, y) && !p.slice(1).some(l => dalam(l, x, y)));
+
+  // semua titik satu temuan, titik utama paling depan: [{ nama, lat, lon }]
+  function lokasi(t, a, R) {
+    const F = t.fokus || {}, utama = num(F.lat) != null && num(F.lon) != null ? { lat: +F.lat, lon: +F.lon } : null;
+    const depan = L => { const i = utama ? L.findIndex(q => q.lat === utama.lat && q.lon === utama.lon) : -1; return i > 0 ? [L[i], ...L.slice(0, i), ...L.slice(i + 1)] : i < 0 && utama ? [{ nama: '', ...utama }, ...L] : L; };
+    const rapi = L => L.filter(q => num(q.lat) != null && num(q.lon) != null).map(q => ({ nama: q.nama ? kapital(aset(q.nama)) : '', lat: +q.lat, lon: +q.lon }));
+    if (t.jenis === 'banjir' && R.banjir) { const lv = ((R.banjir.per_area || {})[a] || {}).terburuk;
+      return depan(rapi((R.banjir.sel || []).filter(s => s.level === lv && (s.area || []).includes(a)).sort((x, y) => (y.rasio || 0) - (x.rasio || 0)).map(s => ({ nama: ((s.aset || []).find(q => q.area === a) || {}).aset, lat: s.lat, lon: s.lon })))); }
+    if (t.jenis === 'gerakan_tanah') { const v = (((R.terpadu || {}).produk || {})[t.produk] || {}).per_area, w = (v && v[a]) || {};
+      return depan(rapi([...(w.fasilitas || []), ...(w.ruas || [])].filter(q => q.level === t.tingkat).map(q => ({ nama: q.aset, lat: q.lat, lon: q.lon })))); }
+    if (t.jenis === 'cuaca_ekstrem') { // peringatan berupa wilayah: pakai titik pipa di tengah bagian yang masuk wilayah peringatan
+      const g = ((R.poligon && R.poligon.features) || []).filter(x => x.properties && x.properties.kode === F.pd && x.geometry).map(x => x.geometry), T = [];
+      if (g.length) for (const ft of R.aset.features) { if (ft.properties.area !== a || !ft.geometry) continue; const c = ft.geometry.type === 'Point' ? [ft.geometry.coordinates] : garis(ft.geometry).flat(); for (const q of c) if (g.some(p => diPoligon(p, q[0], q[1]))) T.push([q[0], q[1], ft.properties.name]); }
+      if (!T.length) return [];
+      const mx = T.reduce((s, q) => s + q[0], 0) / T.length, my = T.reduce((s, q) => s + q[1], 0) / T.length, q = T.reduce((b, x) => ((x[0] - mx) ** 2 + (x[1] - my) ** 2 < (b[0] - mx) ** 2 + (b[1] - my) ** 2 ? x : b));
+      return [{ nama: `Tengah wilayah peringatan, ${aset(q[2])}`, lat: q[1], lon: q[0] }]; }
+    if (!utama) return [];
+    const nama = t.jenis === 'hotspot' ? 'Titik panas satelit' : t.jenis === 'gempa' ? 'Pusat gempa' : t.jenis === 'gdacs' ? 'Pusat kejadian' : t.jenis === 'cuaca' ? 'Titik pantau cuaca' : (F.judul || '').split(' — ')[0];
+    return [{ nama, ...utama }];
+  }
+  const koord = q => `${q.lat.toFixed(5)}, ${q.lon.toFixed(5)}`;
+
   /* ---------- gempa terakhir (data terjadwal + cek langsung BMKG) ---------- */
   function gempaDariBMKG(js, G) {
     const g = js && js.Infogempa && js.Infogempa.gempa; if (!g) return null;
@@ -168,8 +208,8 @@
       const A = H.area[id], st = KODE[A.status], hist = tgl.map((d, i) => (i === 29 ? st : KODE[hari[d] && hari[d].area && hari[d].area[id] && hari[d].area[id].status] || 'x'));
       let ke = 0; while (ke < 30 && hist[29 - ke] === st) ke++;
       const t = A.temuan.filter(x => x.status !== 'normal');
-      t.forEach((x, i) => { const F = x.fokus || {};
-        f_.push({ id: [id, x.jenis, x.tingkat || '', t.slice(0, i).filter(y => y.jenis === x.jenis).length].join('-'), a: id, kl: x.klaster, st: KODE[x.status], R: x.R, jenis: x.jenis, lat: num(F.lat), lon: num(F.lon), ...ringkas(x, id, R) }); });
+      t.forEach((x, i) => {
+        f_.push({ id: [id, x.jenis, x.tingkat || '', t.slice(0, i).filter(y => y.jenis === x.jenis).length].join('-'), a: id, kl: x.klaster, st: KODE[x.status], R: x.R, jenis: x.jenis, ik: simbol(x), lok: lokasi(x, id, R), ...ringkas(x, id, R) }); });
       // hujan 3 hari dicocokkan dengan tanggalnya; null bila prakiraan untuk hari itu belum ada
       const wx = [0, 1, 2].map(i => { const d = tglWIB(now + i * 864e5), v = (D.cuaca || []).filter(w => w.area === id).map(w => num(((w.prakiraan || []).find(p => p.tanggal === d) || {}).hujan_mm)).filter(x => x != null); return v.length ? Math.round(Math.max(...v)) : null; });
       return { id, nm: String((areas[id] && areas[id].nama) || id), st, R: A.R, eskalasi: !!A.eskalasi, hari: ke, hist, wx, n: t.length,
@@ -215,7 +255,10 @@
       for (const c of garis(ft.geometry)) { if (c.length < 2) continue; c.forEach((q, i) => { const z = px(q[0], q[1]); pipa += (i ? 'L' : 'M') + r2(z[0]) + ' ' + r2(z[1]); masuk(kotak, a, q[0], q[1]); masuk(batas, a, q[0], q[1]); }); }
     }
     const titik = {};
-    for (const x of V.f) { if (x.lat == null) continue; const b = batas[x.a], q = px(x.lon, x.lat); if (b && x.lon > b[0] - 1 && x.lon < b[2] + 1 && x.lat > b[1] - 1 && x.lat < b[3] + 1) { titik[x.id] = q; if (kotak[x.a]) masuk(kotak, x.a, x.lon, x.lat); } }
+    for (const x of V.f) { // titik di luar sekitar area (misalnya pusat gempa jauh) tetap tertulis koordinatnya, tetapi tidak digambar
+      const b = batas[x.a], T = b ? x.lok.filter(q => q.lon > b[0] - 1 && q.lon < b[2] + 1 && q.lat > b[1] - 1 && q.lat < b[3] + 1) : [];
+      if (T.length) { titik[x.id] = T.map(q => px(q.lon, q.lat)); if (kotak[x.a]) masuk(kotak, x.a, T[0].lon, T[0].lat); }
+    }
     const lihat = {}, label = {};
     for (const s of V.area) {
       const b = kotak[s.id] || batas[s.id]; if (!b) continue;
@@ -227,5 +270,5 @@
     return { darat, pipa, titik, lihat, label };
   }
 
-  return { BERKAS, NAMA, BATAS, geserHari, asetTerdekat, gempaDariBMKG, ringkas, siapkan, judul, peta, daftar, f };
+  return { BERKAS, NAMA, BATAS, geserHari, asetTerdekat, gempaDariBMKG, ringkas, lokasi, koord, siapkan, judul, peta, daftar, f };
 });
