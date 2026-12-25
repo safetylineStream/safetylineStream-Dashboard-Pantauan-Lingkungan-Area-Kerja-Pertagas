@@ -239,7 +239,7 @@ Sebelumnya prakiraan PVMBG dan model LHASA dinilai **per area** lalu digabung, s
 4. **Lantai resmi PVMBG**: prakiraan bulanan berlaku "bila curah hujan di atas normal", maka dipicu PH — zona tinggi/banjir bandang: PH ≥ 2 → tinggi, PH 1 → sedang, PH 0 → **zona** (potensi, belum terpicu); zona menengah: PH ≥ 2 → sedang, PH 1 → rendah. Di lahan datar (kecuali alur banjir bandang) hanya PH ≥ 2 yang dinaikkan, maks. rendah — mencegah alarm palsu di rawa/dataran karena poligon PVMBG berskala regional.
 5. **Tingkat akhir** = yang terberat dari 3 dan 4; **sangat tinggi** bila model harian tinggi *dan* titik berada di zona prakiraan tinggi PVMBG (dua penilaian independen sepakat di tempat yang sama).
 
-- **Pengaruh ke status:** P = 5/4/3/2/1 untuk sangat tinggi/tinggi/sedang/rendah/zona; K = 3 (pipa) atau 4 (fasilitas). Ruas atau fasilitas terburuk hari ini/besok menjadi temuan, lengkap dengan koordinat dan garis ruasnya.
+- **Pengaruh ke status:** P = 5/4/3/2/1 untuk sangat tinggi/tinggi/sedang/rendah/zona; K = 3 (pipa) atau 4 (fasilitas), kecuali tingkat rendah yang selalu K = 3 (paling tinggi Pantau). Ruas atau fasilitas terburuk hari ini/besok menjadi temuan, lengkap dengan koordinat dan garis ruasnya.
 - **Keluaran:** `data/lhasa/terpadu.json` (ringkasan per wilayah: km pipa per tingkat, km per kelas SK/lereng/geologi/lahan, ruas & fasilitas berindikasi dengan faktor penyebab) dan `data/lhasa/terpadu_ruas.geojson` (lapisan peta *Gerakan tanah terpadu*).
 - **Pengaturan:** `config/monitoring.json` → `gerakan_tanah_terpadu` (bobot, batas pemicu, matriks, jarak maks. ke data tutupan lahan).
 - **Mengapa bukan LHASA 2.0?** LHASA 2.0 (Stanley dkk. 2021) memakai kelembapan tanah dan model *machine learning* yang dilatih pada katalog longsor global; data kelembapan tanah yang tersedia gratis memiliki bias musiman dan model terlatihnya tidak dapat dijalankan dari GitHub Actions. Parameter yang paling berpengaruh di LHASA 2.0 (lereng, hujan anteseden, geologi, tutupan lahan) sudah tercakup di model ini dengan data resmi Indonesia (PVMBG).
@@ -349,6 +349,9 @@ Status satu area tidak memengaruhi area lain. Penjelasan lengkap ada di dashboar
 
 * **Gerakan tanah & longsor** dinilai oleh model terpadu (B8a). Bila `terpadu.json` belum ada, dipakai rumusan
   lama per area (prakiraan PVMBG + LHASA).
+* **Arti Waspada** (ditetapkan HSSE 25 Des 2026): *wajib cek lapangan ≤ 24 jam*. Temuan yang lebih ringan masuk Pantau dan dicek
+  saat patroli rutin: gerakan tanah tingkat rendah (R ≤ 6) dan banjir model tingkat sedang (P 2 × K 3 = R 6). Banjir P = 4/2/1 untuk
+  tinggi/sedang/rendah.
 * **Petir** hanya untuk stasiun: tingkat Tinggi hari ini → P 3 × K 2 = R 6 (Pantau).
 * Setiap temuan membawa **lokasi fokus** (titik/garis ruas) untuk tombol ↗ Peta dan tautan lokasi.
 * **Riwayat status:** `scripts/rekam_status.js` (langkah terakhir *Update Data Harian*) menyimpan status akhir harian tiap

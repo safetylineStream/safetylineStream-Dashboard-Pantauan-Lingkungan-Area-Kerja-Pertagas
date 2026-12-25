@@ -5,6 +5,8 @@
  *     P (1–5) = peluang bahaya benar-benar mengenai aset dalam 24–72 jam (jarak hanya titik awal)
  *     K (1–5) = konsekuensi bila aset terkena (jenis aset)
  *   Status: Kritis R 15–25 · Waspada 8–14 · Pantau 3–7 · Normal 1–2
+ *   Arti Waspada (ditetapkan HSSE 25 Des 2026): WAJIB cek lapangan ≤ 24 jam. Temuan yang belum perlu dicek
+ *   langsung — gerakan tanah tingkat rendah & banjir model tingkat sedang — cukup Pantau.
  *   Status AREA = R tertinggi di area itu (+ eskalasi bila ≥ 2 jenis bahaya Waspada berdekatan).
  *   Status satu area tidak memengaruhi area lain.
  *
@@ -47,13 +49,14 @@
       K: { pipa: 2, fasilitas: 4, fasilitasKm: 1 },
     },
     gempa: { magMin: 5, jam: 72, K: 3 },
-    gerakanTanah: { K: { pipa: 3, fasilitas: 4 }, hujanPemicuMm: 50,
+    gerakanTanah: { K: { pipa: 3, fasilitas: 4, rendah: 3 },     // tingkat rendah maks. R 6 (Pantau), juga di fasilitas
+      hujanPemicuMm: 50,
       // model terpadu: tingkat → P (zona = di zona prakiraan PVMBG tinggi, hujan belum memicu)
       Pterpadu: { sangat_tinggi: 5, tinggi: 4, sedang: 3, rendah: 2, zona: 1 } },
     cuaca: { K: 2 },
     // Modul tambahan (semua berbasis lokasi aset). Tidak ikut aturan gabungan.
     peringatan: { P: { biasa: 3, parah: 4 }, K: 2 },          // peringatan dini BMKG aktif yang poligonnya mengenai aset
-    banjir: { P: { tinggi: 4, sedang: 3, rendah: 2 }, K: 3 }, // model GloFAS di sel sungai yang dilintasi pipa
+    banjir: { P: { tinggi: 4, sedang: 2, rendah: 1 }, K: 3 }, // model GloFAS di sel sungai yang dilintasi pipa; hanya Tinggi → Waspada
     petir: { P: { tinggi: 3 }, K: 2 },                        // prakiraan model di stasiun kompresor/metering/booster; hanya Tinggi
     gdacs: { K: 3 },                                          // P dihitung pipeline (scripts/gdacs.py)
     tanpaGabungan: ['cuaca', 'cuaca_ekstrem', 'banjir', 'petir', 'gdacs'],
@@ -214,10 +217,12 @@
           const r0 = (v.ruas || [])[0];
           if (r0 && G.Pterpadu[r0.level]) kand.push({ jenisAset: 'pipa', lv: r0.level, item: r0, P: G.Pterpadu[r0.level], K: G.K.pipa });
           const f0 = (v.fasilitas || [])[0];
-          if (f0 && G.Pterpadu[f0.level]) kand.push({ jenisAset: 'fasilitas', lv: f0.level, item: f0, P: G.Pterpadu[f0.level], K: G.K.fasilitas });
+          if (f0 && G.Pterpadu[f0.level]) kand.push({ jenisAset: 'fasilitas', lv: f0.level, item: f0, P: G.Pterpadu[f0.level], K: f0.level === 'rendah' ? G.K.rendah : G.K.fasilitas });
           for (const k of kand) {
             k.prod = prod; k.v = k.v || v; k.R = k.P * k.K;
-            if (!best || k.R > best.R || (k.R === best.R && LV_RANK[k.lv] < LV_RANK[best.lv])) best = k;
+            // skor & tingkat sama pada hari yang sama: sebut fasilitasnya (km pipa tetap ikut di teks)
+            if (!best || k.R > best.R || (k.R === best.R && (LV_RANK[k.lv] < LV_RANK[best.lv] ||
+              (k.lv === best.lv && k.prod === best.prod && k.jenisAset === 'fasilitas' && best.jenisAset === 'pipa')))) best = k;
           }
         }
         if (!best) continue;

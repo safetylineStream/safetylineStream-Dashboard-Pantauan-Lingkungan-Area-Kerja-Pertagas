@@ -75,7 +75,10 @@ assert.strictEqual(r.area.A.R, 8);
 r = tb({ banjir: { per_area: { A: { terburuk: 'tinggi', sel: { tinggi: 2 }, pipa_km: { tinggi: 4.5 }, rasio_maks: 1.2 }, B: { terburuk: null } } } });
 assert.strictEqual(r.area.A.R, 12); assert.strictEqual(r.area.A.status, 'waspada'); assert.strictEqual(r.area.B.status, 'normal');
 r = tb({ banjir: { per_area: { A: { terburuk: 'rendah', sel: { rendah: 1 }, pipa_km: { rendah: 1 } } } } });
-assert.strictEqual(r.area.A.R, 6);
+assert.strictEqual(r.area.A.R, 3);
+// banjir sedang: belum wajib cek lapangan → Pantau, bukan Waspada
+r = tb({ banjir: { per_area: { A: { terburuk: 'sedang', sel: { sedang: 4 }, pipa_km: { sedang: 21.5 } } } } });
+assert.strictEqual(r.area.A.R, 6); assert.strictEqual(r.area.A.status, 'pantau');
 // potensi petir (model) — hanya stasiun kompresor/metering/booster, hanya tingkat Tinggi, hanya hari ini
 const petir = { fasilitas: [{ area: 'A', aset: 'SKG X', lat: -1.1, lon: 117.2 }],
   produk: { hari_ini: { per_area: { A: { terburuk: 'tinggi', fasilitas: { tinggi: ['SKG X'] }, jam_rawan: '13–17 WIB' } } }, besok: { per_area: { B: { terburuk: 'tinggi' } } } } };
@@ -103,7 +106,13 @@ assert.ok(/LBCV 2/.test(r.area.A.pemicu.teks) && /belum memicu/.test(r.area.A.pe
 // rumusan lama tidak ikut dihitung bila data terpadu ada (gt per area 'tinggi' + LHASA tinggi seharusnya 15)
 r = run([], { data: { gerakan_tanah: gt }, args: { lhasa: { produk: { hari_ini: { per_area: { A: { terburuk: 'tinggi' } } } } }, terpadu: tp({ terburuk: null, pipa_km: {}, ruas: [], fasilitas: [] }) } });
 assert.strictEqual(r.area.A.status, 'normal');
-// sedang di pipa (3 × 3 = 9) vs rendah di fasilitas (2 × 4 = 8) → yang R-nya tertinggi
+// rendah di fasilitas (2 × 3 = 6): Pantau, dan nama fasilitasnya tetap disebut walau ada ruas pipa setingkat
+r = run([], { args: { terpadu: tp({ terburuk: 'rendah', pipa_km: { rendah: 1 }, ruas: [ruas('rendah')], fasilitas: [{ aset: 'MS Y', level: 'rendah', lat: -1, lon: 117 }] }) } });
+assert.strictEqual(r.area.A.R, 6); assert.strictEqual(r.area.A.status, 'pantau'); assert.ok(/MS Y/.test(r.area.A.pemicu.teks), r.area.A.pemicu.teks);
+// sedang di fasilitas tetap Waspada (3 × 4 = 12)
+r = run([], { args: { terpadu: tp({ terburuk: 'sedang', pipa_km: {}, ruas: [], fasilitas: [{ aset: 'MS Y', level: 'sedang', lat: -1, lon: 117 }] }) } });
+assert.strictEqual(r.area.A.R, 12); assert.strictEqual(r.area.A.status, 'waspada');
+// sedang di pipa (3 × 3 = 9) vs rendah di fasilitas (2 × 3 = 6) → yang R-nya tertinggi
 r = run([], { args: { terpadu: tp({ terburuk: 'sedang', pipa_km: { sedang: 2.5 }, ruas: [ruas('sedang')], fasilitas: [{ aset: 'MS Y', level: 'rendah', lat: -1, lon: 117 }] }) } });
 assert.strictEqual(r.area.A.R, 9); assert.strictEqual(r.area.A.pemicu.klaster, 'tanah');
 assert.strictEqual(r.area.A.pemicu.fokus.lat, -1.05, 'temuan menunjuk ke ruas pipa'); assert.ok(Array.isArray(r.area.A.pemicu.fokus.garis));

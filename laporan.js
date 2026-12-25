@@ -796,7 +796,7 @@
   const URUT = { normal: 0, pantau: 1, waspada: 2, kritis: 3 };
   const ARTI = {
     kritis: { arti: 'Ada ancaman nyata terhadap aset atau pekerja.', aksi: 'Perlu tindakan segera dan laporan hari ini.', target: 'Hari ini (maks. 6 jam)' },
-    waspada: { arti: 'Ada potensi ancaman di dekat aset.', aksi: 'Perlu dicek di lapangan dan disiapkan langkah antisipasi.', target: 'Dalam 24 jam' },
+    waspada: { arti: 'Ada potensi ancaman di dekat aset.', aksi: 'Wajib dicek di lapangan dan disiapkan langkah antisipasi.', target: 'Dalam 24 jam' },
     pantau: { arti: 'Ada hal yang perlu diperhatikan, tetapi belum mengancam.', aksi: 'Cukup dipantau melalui dashboard dan patroli rutin.', target: 'Pemantauan rutin' },
     normal: { arti: 'Tidak ada ancaman berarti.', aksi: 'Operasi berjalan seperti biasa.', target: '–' },
   };
@@ -915,7 +915,7 @@
     if (j === 'gempa') return 'Agar melakukan pengecekan visual ROW dan fasilitas terdekat, serta memastikan tekanan dan aliran gas normal.';
     if (j === 'gerakan_tanah') return o.bandang ? 'Agar mengecek alur sungai dan saluran air di sekitar ruas tersebut dan memastikan tidak tersumbat.'
       : s === 'pantau' ? 'Perhatikan tanda retakan atau amblesan tanah saat patroli rutin.' : 'Agar menjadwalkan patroli lereng di ruas rawan, terutama setelah hujan lebat, dan melaporkan bila ada retakan atau amblesan.';
-    if (j === 'banjir') return 'Agar mengecek kondisi perlintasan sungai dan tanggul ROW, serta menyiapkan langkah antisipasi bila air naik.';
+    if (j === 'banjir') return s === 'pantau' ? 'Perhatikan kondisi perlintasan sungai dan tanggul ROW saat patroli rutin.' : 'Agar mengecek kondisi perlintasan sungai dan tanggul ROW, serta menyiapkan langkah antisipasi bila air naik.';
     if (j === 'petir') return `Agar menjadwalkan pekerjaan panas dan pekerjaan di ketinggian di luar jam rawan${o.jam ? ` (${o.jam})` : ''}, menerapkan aturan 30-30, dan memastikan sistem proteksi petir stasiun berfungsi.`;
     if (j === 'gdacs_vo') return 'Agar mengikuti informasi PVMBG/BPBD setempat serta menyiapkan masker dan rencana evakuasi pekerja.';
     if (j === 'gerakan_tanah' && o.zona && !o.bandang) return 'Perhatikan tanda retakan atau amblesan tanah saat patroli rutin, terutama setelah hujan lebat.';
