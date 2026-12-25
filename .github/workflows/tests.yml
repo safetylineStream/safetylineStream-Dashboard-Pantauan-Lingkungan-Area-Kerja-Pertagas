@@ -10,6 +10,7 @@ on:
       - "config/**"
       - "requirements.txt"
       - "klasifikasi.js"
+      - "sederhana/**"
   workflow_dispatch:
 
 permissions:
@@ -29,3 +30,5 @@ jobs:
       - run: python -m pytest tests -q
       - name: Uji rumusan klasifikasi multi-bahaya (klasifikasi.js)
         run: node tests/klasifikasi.test.js
+      - name: Uji data Mode sederhana (sederhana/data.js)
+        run: node tests/sederhana.test.js
