@@ -46,6 +46,17 @@ uji('riwayat 30 hari: hari tanpa rekaman tidak dianggap Normal', () => {
   const V = S.siapkan({ ...dasar(), banjir: banjir('tinggi'), riwayat: { hari: { '2026-12-24': { area: { ORA: { status: 'waspada' } } }, '2026-12-22': { area: { ORA: { status: 'waspada' } } } } } }, K, NOW), a = V.area[0];
   assert.strictEqual(a.hist.length, 30); assert.strictEqual(a.hist.slice(-4).join(''), 'wxww'); assert.strictEqual(a.hari, 2);
 });
+uji('lokasi: titik puncak paling depan, semua titik setingkat ikut, area lain tidak', () => {
+  const b = banjir('tinggi'), sel = (lat, lon, level, area, rasio) => ({ lat, lon, level, area: [area], rasio, aset: [{ area, aset: 'Pipa A' }] });
+  b.sel = [sel(1.1, 101.1, 'tinggi', 'ORA', 1.1), sel(1.2, 101.2, 'tinggi', 'ORA', 1.2), sel(1.3, 101.3, 'sedang', 'ORA', .8), sel(0, 117, 'tinggi', 'OKA', 2)];
+  const x = S.siapkan({ ...dasar(), banjir: b }, K, NOW).f[0];
+  assert.deepStrictEqual(x.lok.map(S.koord), ['1.20000, 101.20000', '1.10000, 101.10000']); assert.strictEqual(x.ik, 'banjir');
+});
+uji('lokasi peringatan BMKG: titik pipa yang memang berada di dalam wilayah peringatan', () => {
+  const r = { ...dasar(), peringatan: { aktif: [{ kode: 'A', event: 'Hujan Lebat dan Petir', berakhir: '2026-12-26T02:00+07:00', per_area: { ORA: { pipa_km: 3 } } }] } }, kotak = (a, b) => ({ features: [{ properties: { kode: 'A' }, geometry: { type: 'Polygon', coordinates: [[[a, b], [a + .3, b], [a + .3, b + .3], [a, b + .3], [a, b]]] } }] });
+  const x = S.siapkan({ ...r, poligon: kotak(101.4, 1.4) }, K, NOW).f[0]; assert.strictEqual(S.koord(x.lok[0]), '1.50000, 101.50000'); assert.strictEqual(x.ik, 'petir');
+  assert.deepStrictEqual(S.siapkan({ ...r, poligon: kotak(110, -5) }, K, NOW).f[0].lok, []);
+});
 uji('data utama tidak ada → galat, bukan "Normal"', () => assert.throws(() => S.siapkan({ ...dasar(), utama: null }, K, NOW)));
 uji('data asli repositori: status & skor sama dengan klasifikasi.js, semua kalimat utuh, titik ada di peta', () => {
   const raw = {}; for (const [k, [b]] of Object.entries(S.BERKAS)) { try { raw[k] = JSON.parse(fs.readFileSync(path.join(AKAR, b), 'utf8')); } catch (e) { raw[k] = null; } }
@@ -54,6 +65,7 @@ uji('data asli repositori: status & skor sama dengan klasifikasi.js, semua kalim
   for (const a of V.area) assert.deepStrictEqual([a.st, a.R], [H.area[a.id].status[0], H.area[a.id].R], a.id);
   for (const x of V.f) for (const k of ['j', 'pd', 's', 'c']) assert.ok(x[k] && !/undefined|NaN|null/.test(x[k]), `${x.id}.${k}: ${x[k]}`);
   const P = S.peta(raw, V, { lon0: 93.6, lat0: 6.6, k: 43, w: 1440, h: 650, cx: .5, cy: .5, fw: .4, fh: .7, maks: 13, label: {} });
+  for (const x of V.f) for (const q of x.lok) assert.ok(Math.abs(q.lat) <= 90 && Math.abs(q.lon) <= 180 && /^-?\d+\.\d{5}, \d+\.\d{5}$/.test(S.koord(q)), x.id);
   assert.ok(P.pipa.length > 1000 && !/NaN/.test(P.pipa + P.darat)); assert.strictEqual(Object.keys(P.lihat).length, V.area.length);
 });
 console.log(`${n} uji lulus`);
