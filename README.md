@@ -57,6 +57,16 @@ Jalur pipa dan fasilitas adalah **data objek vital**. Pada repositori **Public**
 
 ---
 
+## Mode sederhana (Des 2026)
+
+`sederhana.html` adalah pemantauan ringkas yang dibuka lewat tombol **Mode sederhana** di kepala dashboard. Dashboard lengkap (`index.html`) tidak berubah.
+
+- Dua tampilan dengan tombol ganti: `sederhana.html#ruang-kendali` (peta penuh + **Mode TV** yang menggilir area tiap 6 detik) dan `sederhana.html#gen-z`. Pilihan terakhir diingat di browser.
+- Status, skor, dan temuan dihitung dengan `klasifikasi.js` dan berkas data yang sama, jadi selalu sama dengan dashboard lengkap. `sederhana/data.js` hanya meringkas kalimat dan menyiapkan peta; `sederhana/tampilan.js` + `sederhana/gaya.css` untuk tampilannya.
+- Data dimuat ulang tiap 15 menit. Sumber yang gagal dimuat disebut di layar.
+- Centang "Misi" di tampilan Gen Z hanya catatan di perangkat itu, mulai dari nol tiap hari, dan tidak mengubah status.
+- Uji: `node tests/sederhana.test.js`.
+
 ## Bagian A — Memasang dashboard ke GitHub (sekali saja, ±20 menit)
 
 ### A1. Buat repositori
