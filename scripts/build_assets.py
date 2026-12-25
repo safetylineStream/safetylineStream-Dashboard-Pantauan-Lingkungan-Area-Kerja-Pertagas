@@ -128,11 +128,12 @@ def main():
     feats = []
     seen_pts = set()
     summary = {}
+    # Berkas sumber tidak lengkap -> berhenti SEBELUM menulis, supaya data aset yang ada tidak tertimpa data kosong/kurang
+    hilang = sorted({s["file"] for s in CFG["files"] if not (RAW / s["file"]).exists()})
+    if hilang:
+        sys.exit(f"Dibatalkan, data aset tidak diubah. {len(hilang)} berkas tidak ditemukan di assets_raw/: " + ", ".join(hilang))
     for spec in CFG["files"]:
         p = RAW / spec["file"]
-        if not p.exists():
-            print(f"[LEWATI] {spec['file']} tidak ditemukan di assets_raw/")
-            continue
         area = spec["area"]
         if p.suffix.lower() == ".zip":
             raw = features_from_shp_zip(p, spec.get("name_field"))
@@ -195,12 +196,12 @@ def main():
         f["geometry"]["coordinates"] = rnd(f["geometry"]["coordinates"])
 
     fc = {"type": "FeatureCollection", "areas": CFG["areas"], "features": feats}
+    if not feats:
+        sys.exit("Tidak ada aset yang terbaca, data aset tidak diubah — periksa config/assets_sources.json")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(fc, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
     print(f"\nTersimpan: {OUT.relative_to(ROOT)} ({OUT.stat().st_size/1024:.0f} KB), {len(feats)} fitur")
     print(json.dumps(summary, indent=1))
-    if not feats:
-        sys.exit("Tidak ada aset yang terbaca — periksa config/assets_sources.json")
 
 
 if __name__ == "__main__":

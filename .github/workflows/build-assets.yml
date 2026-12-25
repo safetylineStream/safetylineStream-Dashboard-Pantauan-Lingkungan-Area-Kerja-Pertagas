@@ -1,10 +1,8 @@
 name: Build Aset (KMZ/SHP)
 
+# Hanya dijalankan manual (Actions -> Build Aset -> Run workflow), tidak lagi otomatis saat berkas sumber berubah.
+# Bila ada berkas sumber yang tidak ditemukan, proses berhenti dan data aset yang ada tidak disentuh.
 on:
-  push:
-    paths:
-      - "assets_raw/**"
-      - "config/assets_sources.json"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +30,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Konversi KMZ/SHP ke data aset
+        id: aset
         run: python scripts/build_assets.py
 
       - name: Hitung ulang hotspot, gempa & cuaca terhadap aset
@@ -55,7 +54,7 @@ jobs:
         continue-on-error: true
 
       - name: Simpan hasil ke repositori
-        if: always()
+        if: ${{ !cancelled() && steps.aset.outcome == 'success' }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

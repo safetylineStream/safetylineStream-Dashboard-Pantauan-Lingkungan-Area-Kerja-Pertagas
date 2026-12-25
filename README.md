@@ -202,7 +202,7 @@ Jika BMKG gagal diakses, sistem otomatis kembali memakai Open-Meteo. PM2.5 tetap
      ```
      `lines` dan `points` diisi **nama folder** di Google Earth yang berisi jalur pipa dan fasilitas. `"*"` berarti semua.
      Jika satu folder berisi campuran ruas baru dan ruas yang sudah ada di file lain, tambahkan `"line_names": ["NAMA RUAS 1", "NAMA RUAS 2"]` agar hanya ruas tersebut yang diambil (contoh: `OSSA_Peta_Pipa_Gas_Pendopo.kmz`).
-3. Commit. Workflow **Build Aset** akan berjalan otomatis dan memperbarui peta.
+3. Commit, lalu jalankan **Actions → Build Aset → Run workflow** untuk memperbarui peta (tidak lagi otomatis). Semua berkas di `config/assets_sources.json` harus ada; bila ada yang kurang, proses berhenti dan data aset lama tetap dipakai.
 4. Di `config/monitoring.json`, tambahkan titik cuaca area baru (`titik_cuaca`) dan provinsinya (`provinsi_area`). Tab wilayah baru akan muncul otomatis.
 
 ### B7. Gerakan tanah: cara kerja & cadangan manual
