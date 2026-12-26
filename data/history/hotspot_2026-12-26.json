@@ -1,5 +1,70 @@
 [
 {
+"lat": -0.03427,
+"lon": 117.41302,
+"conf": "medium",
+"sumber": "NASA-MODIS",
+"waktu_utc": "2026-12-26T07:54:00.000000Z",
+"waktu": "Sabtu, 26 Desember 2026 14:54:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Semangko",
+"jarak_km": 0.76,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 115.0,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.932,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.932,
+"30": 0.067,
+"50": 0.001
+}
+}
+},
+{
+"lat": 0.19175,
+"lon": 117.43048,
+"conf": "medium",
+"sumber": "NASA-MODIS",
+"waktu_utc": "2026-12-26T07:54:00.000000Z",
+"waktu": "Sabtu, 26 Desember 2026 14:54:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Timur",
+"kec": "Teluk Pandan",
+"desa": "Martadinata",
+"jarak_km": 3.47,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #4",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 139.7,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.992,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.992,
+"30": 0.008
+}
+}
+},
+{
 "lat": -6.34264,
 "lon": 107.56123,
 "conf": "medium",
