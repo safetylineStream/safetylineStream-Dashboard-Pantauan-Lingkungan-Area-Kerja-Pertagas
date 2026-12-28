@@ -1,5 +1,73 @@
 [
 {
+"lat": -3.10174,
+"lon": 104.70342,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-28T18:55:00.000000Z",
+"waktu": "Selasa, 29 Desember 2026 01:55:00",
+"prov": "Sumatera Selatan",
+"kab": "Ogan Ilir",
+"kec": "Indralaya Utara",
+"desa": "Soak Batok",
+"jarak_km": 0.01,
+"area": "OSSA",
+"aset": "[SBS] SIMPANGY - SRIMULYO",
+"jenis_aset": "pipa",
+"fasilitas": "Meter Feed & Lean OBP",
+"jarak_fasilitas_km": 0.1,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 30,
+"label": "Padang rumput/alang-alang",
+"porsi": 0.639,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"30": 0.639,
+"10": 0.155,
+"50": 0.149,
+"40": 0.033
+}
+}
+},
+{
+"lat": -3.10114,
+"lon": 104.70401,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-28T18:55:00.000000Z",
+"waktu": "Selasa, 29 Desember 2026 01:55:00",
+"prov": "Sumatera Selatan",
+"kab": "Ogan Ilir",
+"kec": "Indralaya Utara",
+"desa": "Soak Batok",
+"jarak_km": 0.03,
+"area": "OSSA",
+"aset": "[SBS] SIMPANG Y - PULAU LAYANG",
+"jenis_aset": "pipa",
+"fasilitas": "Kantor Distrik Palembang",
+"jarak_fasilitas_km": 0.1,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 30,
+"label": "Padang rumput/alang-alang",
+"porsi": 0.647,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"30": 0.647,
+"10": 0.154,
+"50": 0.141,
+"40": 0.035
+}
+}
+},
+{
 "lat": 0.04695,
 "lon": 117.42342,
 "conf": "medium",
