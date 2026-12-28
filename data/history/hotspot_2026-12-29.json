@@ -1,0 +1,136 @@
+[
+{
+"lat": 0.04695,
+"lon": 117.42342,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-28T05:16:00.000000Z",
+"waktu": "Senin, 28 Desember 2026 12:16:00",
+"prov": "Kalimantan Timur",
+"kab": "Kota Bontang",
+"kec": "Bontang Selatan",
+"desa": "Kelurahan Bontang Lestari",
+"jarak_km": 3.73,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #18",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 124.0,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.609,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.609,
+"30": 0.391,
+"40": 0.0
+}
+}
+},
+{
+"lat": 0.04293,
+"lon": 117.424,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-28T05:16:00.000000Z",
+"waktu": "Senin, 28 Desember 2026 12:16:00",
+"prov": "Kalimantan Timur",
+"kab": "Kota Bontang",
+"kec": "Bontang Selatan",
+"desa": "Kelurahan Bontang Lestari",
+"jarak_km": 3.82,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #18",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 123.6,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.7,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.7,
+"30": 0.3,
+"40": 0.0
+}
+}
+},
+{
+"lat": -0.03793,
+"lon": 117.44321,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-28T05:16:00.000000Z",
+"waktu": "Senin, 28 Desember 2026 12:16:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Ulu",
+"jarak_km": 4.08,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 115.6,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.718,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.718,
+"30": 0.277,
+"60": 0.005,
+"40": 0.001
+}
+}
+},
+{
+"lat": -0.04065,
+"lon": 117.44308,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-28T06:12:00.000000Z",
+"waktu": "Senin, 28 Desember 2026 13:12:00",
+"prov": "Kalimantan Timur",
+"kab": "Kutai Kartanegara",
+"kec": "Marang Kayu",
+"desa": "Santan Ulu",
+"jarak_km": 4.14,
+"area": "OKA",
+"aset": "Jalur Pipa OKA #19",
+"jenis_aset": "pipa",
+"fasilitas": "LBCV 1 SENBAL",
+"jarak_fasilitas_km": 115.4,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.857,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.857,
+"30": 0.135,
+"60": 0.007,
+"40": 0.001
+}
+}
+}
+]
