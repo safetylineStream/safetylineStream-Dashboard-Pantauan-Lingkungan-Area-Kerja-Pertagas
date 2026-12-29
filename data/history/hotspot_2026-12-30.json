@@ -1,0 +1,134 @@
+[
+{
+"lat": -3.10174,
+"lon": 104.70342,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-28T18:55:00.000000Z",
+"waktu": "Selasa, 29 Desember 2026 01:55:00",
+"prov": "Sumatera Selatan",
+"kab": "Ogan Ilir",
+"kec": "Indralaya Utara",
+"desa": "Soak Batok",
+"jarak_km": 0.01,
+"area": "OSSA",
+"aset": "[SBS] SIMPANGY - SRIMULYO",
+"jenis_aset": "pipa",
+"fasilitas": "Meter Feed & Lean OBP",
+"jarak_fasilitas_km": 0.1,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 30,
+"label": "Padang rumput/alang-alang",
+"porsi": 0.639,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"30": 0.639,
+"10": 0.155,
+"50": 0.149,
+"40": 0.033
+}
+}
+},
+{
+"lat": -3.10114,
+"lon": 104.70401,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-28T18:55:00.000000Z",
+"waktu": "Selasa, 29 Desember 2026 01:55:00",
+"prov": "Sumatera Selatan",
+"kab": "Ogan Ilir",
+"kec": "Indralaya Utara",
+"desa": "Soak Batok",
+"jarak_km": 0.03,
+"area": "OSSA",
+"aset": "[SBS] SIMPANG Y - PULAU LAYANG",
+"jenis_aset": "pipa",
+"fasilitas": "Kantor Distrik Palembang",
+"jarak_fasilitas_km": 0.1,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 30,
+"label": "Padang rumput/alang-alang",
+"porsi": 0.647,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"30": 0.647,
+"10": 0.154,
+"50": 0.141,
+"40": 0.035
+}
+}
+},
+{
+"lat": -2.89316,
+"lon": 104.32538,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-29T06:35:00.000000Z",
+"waktu": "Selasa, 29 Desember 2026 13:35:00",
+"prov": "Sumatera Selatan",
+"kab": "Banyuasin",
+"kec": "Suak Tapeh",
+"desa": "Talang Ipuh",
+"jarak_km": 3.87,
+"area": "OSSA",
+"aset": "20 Grisik - Pusri",
+"jenis_aset": "pipa",
+"fasilitas": "2°51'22.7\"S 104°20'15.0\"E",
+"jarak_fasilitas_km": 4.3,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.998,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.998,
+"30": 0.002
+}
+}
+},
+{
+"lat": -2.89385,
+"lon": 104.32501,
+"conf": "medium",
+"sumber": "NASA-NOAA21",
+"waktu_utc": "2026-12-29T06:35:00.000000Z",
+"waktu": "Selasa, 29 Desember 2026 13:35:00",
+"prov": "Sumatera Selatan",
+"kab": "Banyuasin",
+"kec": "Suak Tapeh",
+"desa": "Talang Ipuh",
+"jarak_km": 3.95,
+"area": "OSSA",
+"aset": "20 Grisik - Pusri",
+"jenis_aset": "pipa",
+"fasilitas": "2°51'22.7\"S 104°20'15.0\"E",
+"jarak_fasilitas_km": 4.4,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.998,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.998,
+"30": 0.002
+}
+}
+}
+]
