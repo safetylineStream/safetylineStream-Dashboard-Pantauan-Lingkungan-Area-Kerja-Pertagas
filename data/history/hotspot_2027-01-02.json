@@ -1,0 +1,70 @@
+[
+{
+"lat": -7.20324,
+"lon": 111.4671,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-31T18:00:00.000000Z",
+"waktu": "Jumat, 01 Januari 2027 01:00:00",
+"prov": "Jawa Tengah",
+"kab": "Blora",
+"kec": "Kradenan",
+"desa": "Sumber",
+"jarak_km": 0.61,
+"area": "OEJA",
+"aset": "Pipa OEJA 28\"",
+"jenis_aset": "pipa",
+"fasilitas": "ADK Pig Launcher",
+"jarak_fasilitas_km": 19.7,
+"status": "kritis",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 40,
+"label": "Lahan pertanian (sawah/tegalan)",
+"porsi": 0.777,
+"kategori": "vegetasi_rendah",
+"kategori_label": "Vegetasi rendah (pertanian, rumput)",
+"persen": {
+"40": 0.777,
+"50": 0.094,
+"30": 0.085,
+"10": 0.027
+}
+}
+},
+{
+"lat": -7.62093,
+"lon": 112.71492,
+"conf": "medium",
+"sumber": "NASA-NOAA20",
+"waktu_utc": "2026-12-31T18:00:00.000000Z",
+"waktu": "Jumat, 01 Januari 2027 01:00:00",
+"prov": "Jawa Timur",
+"kab": "Pasuruan",
+"kec": "Pandaan",
+"desa": "Kemirisewu",
+"jarak_km": 4.38,
+"area": "OEJA",
+"aset": "Pipa OEJA 18\"",
+"jenis_aset": "pipa",
+"fasilitas": "Stasiun Porong",
+"jarak_fasilitas_km": 9.6,
+"status": "pantau",
+"berulang_hari": 1,
+"persisten": false,
+"tutupan": {
+"kode": 10,
+"label": "Tutupan pohon (hutan/kebun berkayu)",
+"porsi": 0.611,
+"kategori": "vegetasi_lebat",
+"kategori_label": "Vegetasi lebat (hutan, kebun, semak, rawa, mangrove)",
+"persen": {
+"10": 0.611,
+"50": 0.205,
+"30": 0.145,
+"40": 0.038
+}
+}
+}
+]
